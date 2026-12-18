@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Blueprint - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Blueprint";
+        var mkdocs_page_input_path = "pedestrian/blueprint.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Blueprint</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/pedestrian/blueprint.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h2 id="_1">行人的实现分析</h2>
+<h2 id="_2">调用过程</h2>
+<p>使用 <a href="https://github.com/OpenHUTB/hutb/blob/3cc9770572f1b531f0eed69a5dc3e0e4f186a876/PythonAPI/examples/manual_control.py#L257">manual_control.py</a> 生成行人：
+</p><div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">try_spawn_actor</span><span class="p">(</span><span class="n">blueprint</span><span class="p">,</span> <span class="n">spawn_point</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://github.com/OpenHUTB/hutb/blob/3cc9770572f1b531f0eed69a5dc3e0e4f186a876/PythonAPI/carla/source/libcarla/World.cpp#L331">hutb/PythonAPI/carla/source/libcarla/World.cpp</a> 中定义了 try_spawn_action() 调用 TrySpawnActor。</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="s">"try_spawn_actor"</span><span class="p">,</span><span class="w"> </span><span class="n">SPAWN_ACTOR_WITHOUT_GIL</span><span class="p">(</span><span class="n">TrySpawnActor</span><span class="p">))</span>
+</code></pre></div>
+<hr>
+<p>然后调用 <strong>LibCarla</strong>/source/carla/client/World.cpp 的 <a href="https://github.com/OpenHUTB/hutb/blob/3cc9770572f1b531f0eed69a5dc3e0e4f186a876/LibCarla/source/carla/client/World.cpp#L136">TrySpawnActor()</a> ：
+</p><div class="highlight"><pre><span></span><code><span class="n">SharedPtr</span><span class="o">&lt;</span><span class="n">Actor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">World</span><span class="o">::</span><span class="n">TrySpawnActor</span><span class="p">(</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">SpawnActor</span><span class="p">(</span><span class="n">blueprint</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">,</span><span class="w"> </span><span class="n">parent_actor</span><span class="p">,</span><span class="w"> </span><span class="n">attachment_type</span><span class="p">,</span><span class="w"> </span><span class="n">socket_name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div>
+然后调用 World.cpp 的 <a href="https://github.com/OpenHUTB/hutb/blob/3cc9770572f1b531f0eed69a5dc3e0e4f186a876/LibCarla/source/carla/client/World.cpp#L127">SpawnActor()</a> ：
+<div class="highlight"><pre><span></span><code><span class="n">SharedPtr</span><span class="o">&lt;</span><span class="n">Actor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">World</span><span class="o">::</span><span class="n">SpawnActor</span><span class="p">(</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">_episode</span><span class="p">.</span><span class="n">Lock</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">SpawnActor</span><span class="p">(</span><span class="n">blueprint</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">,</span><span class="w"> </span><span class="n">parent_actor</span><span class="p">,</span><span class="w"> </span><span class="n">attachment_type</span><span class="p">,</span><span class="w"> </span><span class="n">GarbageCollectionPolicy</span><span class="o">::</span><span class="n">Inherit</span><span class="p">,</span><span class="w"> </span><span class="n">socket_name</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+调用了 client/detail/EpisodeProxy.cpp 的 Lock()，返回 EpisodeProxyImpl
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">typename</span><span class="w"> </span><span class="nc">EpisodeProxyImpl</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">SharedPtrType</span><span class="w"> </span><span class="n">EpisodeProxyImpl</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">Lock</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Load</span><span class="p">(</span><span class="n">_simulator</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ptr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">throw_exception</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"trying to operate on a destroyed actor; an actor's function "</span>
+<span class="w">        </span><span class="s">"was called, but the actor is already destroyed."</span><span class="p">));</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">ptr</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+获得模拟器 _simulator 的指针。并调用 client/detail/Simulator.cpp 的 SpawnActor() 
+<div class="highlight"><pre><span></span><code><span class="n">SharedPtr</span><span class="o">&lt;</span><span class="n">Actor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Simulator</span><span class="o">::</span><span class="n">SpawnActor</span><span class="p">(</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">ActorBlueprint</span><span class="w"> </span><span class="o">&amp;</span><span class="n">blueprint</span><span class="p">,</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">geom</span><span class="o">::</span><span class="n">Transform</span><span class="w"> </span><span class="o">&amp;</span><span class="n">transform</span><span class="p">,</span>
+<span class="w">  </span><span class="n">Actor</span><span class="w"> </span><span class="o">*</span><span class="n">parent</span><span class="p">,</span>
+<span class="w">  </span><span class="n">rpc</span><span class="o">::</span><span class="n">AttachmentType</span><span class="w"> </span><span class="n">attachment_type</span><span class="p">,</span>
+<span class="w">  </span><span class="n">GarbageCollectionPolicy</span><span class="w"> </span><span class="n">gc</span><span class="p">,</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">socket_name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rpc</span><span class="o">::</span><span class="n">Actor</span><span class="w"> </span><span class="n">actor</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">parent</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="n">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_client</span><span class="p">.</span><span class="n">SpawnActorWithParent</span><span class="p">(</span>
+<span class="w">              </span><span class="n">blueprint</span><span class="p">.</span><span class="n">MakeActorDescription</span><span class="p">(),</span>
+<span class="w">              </span><span class="n">transform</span><span class="p">,</span>
+<span class="w">              </span><span class="n">parent</span><span class="o">-&gt;</span><span class="n">GetId</span><span class="p">(),</span>
+<span class="w">              </span><span class="n">attachment_type</span><span class="p">,</span>
+<span class="w">              </span><span class="n">socket_name</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="n">actor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_client</span><span class="p">.</span><span class="n">SpawnActor</span><span class="p">(</span>
+<span class="w">              </span><span class="n">blueprint</span><span class="p">.</span><span class="n">MakeActorDescription</span><span class="p">(),</span>
+<span class="w">              </span><span class="n">transform</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">...</span>
+</code></pre></div>
+<hr>
+<p>调用 <strong>CarlaUE4</strong> Server 模块的 <a href="https://github.com/OpenHUTB/hutb/blob/3cc9770572f1b531f0eed69a5dc3e0e4f186a876/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Server/CarlaServer.cpp#L731">CarlaServer.cpp</a> 的：
+</p><div class="highlight"><pre><span></span><code><span class="n">BIND_SYNC</span><span class="p">(</span><span class="n">spawn_actor</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">[</span><span class="k">this</span><span class="p">](</span>
+<span class="w">    </span><span class="n">cr</span><span class="o">::</span><span class="n">ActorDescription</span><span class="w"> </span><span class="n">Description</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">cr</span><span class="o">::</span><span class="n">Transform</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Transform</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">R</span><span class="o">&lt;</span><span class="n">cr</span><span class="o">::</span><span class="n">Actor</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">REQUIRE_CARLA_EPISODE</span><span class="p">();</span>
+
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Episode</span><span class="o">-&gt;</span><span class="n">SpawnActorWithInfo</span><span class="p">(</span><span class="n">Transform</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">Description</span><span class="p">));</span>
+<span class="w">  </span><span class="p">...</span>
+</code></pre></div>
+<p>调用 Game 模块的 CarlaEpisode.h 中的 <a href="https://github.com/OpenHUTB/hutb/blob/3cc9770572f1b531f0eed69a5dc3e0e4f186a876/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Game/CarlaEpisode.h#L235">SpawnActor()</a> ：
+</p><div class="highlight"><pre><span></span><code><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">)</span>
+<span class="n">AActor</span><span class="w"> </span><span class="o">*</span><span class="n">SpawnActor</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">FTransform</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Transform</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FActorDescription</span><span class="w"> </span><span class="n">ActorDescription</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">SpawnActorWithInfo</span><span class="p">(</span><span class="n">Transform</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">ActorDescription</span><span class="p">)).</span><span class="n">Value</span><span class="o">-&gt;</span><span class="n">GetActor</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>调用 CarlaEpisode.cpp 中的 <a href="https://github.com/OpenHUTB/hutb/blob/3cc9770572f1b531f0eed69a5dc3e0e4f186a876/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Game/CarlaEpisode.cpp#L464">SpawnActorWithInfo()</a> ：
+</p><div class="highlight"><pre><span></span><code><span class="n">TPair</span><span class="o">&lt;</span><span class="n">EActorSpawnResultStatus</span><span class="p">,</span><span class="w"> </span><span class="n">FCarlaActor</span><span class="o">*&gt;</span><span class="w"> </span><span class="n">UCarlaEpisode</span><span class="o">::</span><span class="n">SpawnActorWithInfo</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">FTransform</span><span class="w"> </span><span class="o">&amp;</span><span class="n">Transform</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FActorDescription</span><span class="w"> </span><span class="n">thisActorDescription</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FCarlaActor</span><span class="o">::</span><span class="n">IdType</span><span class="w"> </span><span class="n">DesiredId</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ActorDispatcher</span><span class="o">-&gt;</span><span class="n">SpawnActor</span><span class="p">(</span><span class="n">LocalTransform</span><span class="p">,</span><span class="w"> </span><span class="n">thisActorDescription</span><span class="p">,</span><span class="w"> </span><span class="n">DesiredId</span><span class="p">);</span>
+</code></pre></div>
+<p>ActorDispatcher 的声明位于 CarlaEpisode.h
+</p><div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">VisibleAnywhere</span><span class="p">)</span>
+<span class="n">UActorDispatcher</span><span class="w"> </span><span class="o">*</span><span class="n">ActorDispatcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<h2 id="_3">行人蓝图</h2>
+<p>所有行人相关的蓝图都位于虚幻编辑器<code>内容浏览器</code>中的<code>内容/Carla/Blueprints/Walkers/</code>目录下。
+每个蓝图都是一个<strong>胶囊体组件(CollisionCylinder)</strong> ，即一个 <a href="https://ww2.mathworks.cn/help/nav/ref/collisioncylinder.html">圆柱碰撞几何体</a> ，该集合体与其固定身体框架的 z 轴对齐，并且固定身体框架的原点位于圆柱体的中心。</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

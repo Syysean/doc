@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Recorder - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Recorder";
+        var mkdocs_page_input_path = "modules/Recorder.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Recorder</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/modules/Recorder.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><hr>
+<h1 id="recorder">Recorder 模块说明文档</h1>
+<p>本文档详细介绍了人车模拟器中 CarlaRecorder 模块的主要功能、核心类与方法定义及其模块间依赖关系，旨在帮助开发者理解其记录与回放机制，并把握模块层次结构。</p>
+<hr>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#%E6%A8%A1%E5%9D%97%E6%A6%82%E8%BF%B0">模块概述</a></li>
+<li><a href="#%E4%B8%BB%E8%A6%81%E7%B1%BB%E4%B8%8E%E8%81%8C%E8%B4%A3">主要类与职责</a></li>
+<li><a href="#%E5%8A%9F%E8%83%BD%E8%AF%B4%E6%98%8E">功能说明</a></li>
+<li><a href="#%E5%88%9D%E5%A7%8B%E5%8C%96">初始化</a></li>
+<li><a href="#%E8%AE%B0%E5%BD%95%E6%8E%A7%E5%88%B6">记录控制</a></li>
+<li><a href="#%E5%9B%9E%E6%94%BE%E6%8E%A7%E5%88%B6">回放控制</a></li>
+<li><a href="#%E6%9F%A5%E8%AF%A2%E5%8A%9F%E8%83%BD">查询功能</a></li>
+<li><a href="#%E5%85%B3%E9%94%AE%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">关键数据结构</a></li>
+<li><a href="#%E4%BE%9D%E8%B5%96%E6%A8%A1%E5%9D%97%E4%B8%8E%E5%B1%82%E7%BA%A7%E6%B5%81%E7%A8%8B">依赖模块与层级流程</a></li>
+<li><a href="#%E9%99%84%E5%BD%95%E5%8C%85%E7%BB%93%E6%9E%84">附录：包结构</a></li>
+<li><a href="#%E9%99%84%E5%8A%A0%E6%A8%A1%E5%9D%97carlarecorderanimbiker">附加模块：CarlaRecorderAnimBiker</a></li>
+<li><a href="#%E9%99%84%E5%8A%A0%E6%A8%A1%E5%9D%97CarlaRecorderAnimVehicles">附加模块：CarlaRecorderAnimVehicles</a></li>
+<li><a href="#%E9%99%84%E5%8A%A0%E6%A8%A1%E5%9D%97CarlaRecorderAnimVehiclesWheels">附加模块：CarlaRecorderAnimVehiclesWheels</a></li>
+<li><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E4%B8%8E%E8%B0%83%E8%AF%95%E5%BB%BA%E8%AE%AE">常见问题与调试建议</a></li>
+</ol>
+<hr>
+<h2 id="_2">模块概述</h2>
+<p>CarlaRecorder 模块是人车模拟器中实现仿真状态完整复现的关键组件。它负责在仿真运行时对车辆、行人、光照条件、碰撞等状态数据进行高效记录，并支持后续的精准回放。其核心功能包括数据采集、压缩编码、文件读写、时间控制及信息查询等。该模块特别适用于实验复现、调试定位及行为重构等应用场景。</p>
+<hr>
+<h2 id="_3">主要类与职责</h2>
+<table>
+<thead>
+<tr>
+<th>类名</th>
+<th>文件</th>
+<th>说明</th>
+<th>调用位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ACarlaRecorder</code></td>
+<td><code>CarlaRecorder.h / CarlaRecorder.cpp</code></td>
+<td>主要控制类，继承自 Unreal <code>AActor</code>，提供记录/回放接口。</td>
+<td>在主控制器（如 GameMode）中启动</td>
+</tr>
+<tr>
+<td><code>CarlaReplayer</code></td>
+<td><code>CarlaReplayer.h</code></td>
+<td>实现回放控制，包括时间倍率、忽略特定角色等设置。</td>
+<td>由 ACarlaRecorder::ReplayFile() 触发</td>
+</tr>
+<tr>
+<td><code>CarlaRecorderQuery</code></td>
+<td><code>CarlaRecorderQuery.h</code></td>
+<td>用于分析已录制文件的数据，如碰撞信息、阻塞信息等。</td>
+<td>用于脚本分析或命令行查询工具</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_4">功能说明</h2>
+<h3 id="_5">初始化</h3>
+<div class="highlight"><pre><span></span><code><span class="n">ACarlaRecorder</span><span class="o">::</span><span class="n">ACarlaRecorder</span><span class="p">()</span>
+</code></pre></div>
+<p>设置 TickGroup 为 <code>TG_PrePhysics</code></p>
+<p>默认禁用记录功能</p>
+<h3 id="_6">记录控制</h3>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="n">Enable</span><span class="p">()</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">Disable</span><span class="p">()</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">Ticking</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">DeltaSeconds</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// 记录流程</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Recorder</span><span class="p">.</span><span class="n">IsEnabled</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Recorder</span><span class="p">.</span><span class="n">Ticking</span><span class="p">(</span><span class="n">DeltaSeconds</span><span class="p">);</span>
+<span class="w">        </span><span class="err">└──</span><span class="o">&gt;</span><span class="w"> </span><span class="n">调用</span><span class="w"> </span><span class="n">Snapshot</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">记录实体状态</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">写入数据包</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>Ticking()</code> 方法被定期调用以采集仿真状态</p>
+<p>使用 <code>PlatformTime</code> 与 <code>VisualTime</code> 跟踪物理时间与视觉时间</p>
+<p>与 <code>CarlaEpisode</code> 和 <code>FActorRegistry</code> 联动获取仿真环境信息</p>
+<h3 id="_7">示例：如何开始一次记录</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// 开启记录</span>
+<span class="n">CarlaRecorder</span><span class="p">.</span><span class="n">Enable</span><span class="p">();</span>
+<span class="c1">// 运行一段时间后关闭</span>
+<span class="n">CarlaRecorder</span><span class="p">.</span><span class="n">Disable</span><span class="p">();</span>
+</code></pre></div>
+<h3 id="_8">回放控制</h3>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">ReplayFile</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">TimeStart</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">Duration</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">FollowId</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">ReplaySensors</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">SetReplayerTimeFactor</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">TimeFactor</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">SetReplayerIgnoreHero</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">IgnoreHero</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">SetReplayerIgnoreSpectator</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">IgnoreSpectator</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">StopReplayer</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">KeepActors</span><span class="p">)</span>
+</code></pre></div>
+<p>通过 <code>ReplayFile()</code> 加载文件并控制回放参数</p>
+<p>支持设置时间倍率与忽略特定角色
+<code>SetReplayerTimeFactor()</code>：设置播放倍速
+<code>StopReplayer()</code> 控制是否保留回放后生成的角色对象</p>
+<h3 id="_9">查询功能</h3>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">ShowFileInfo</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bShowAll</span><span class="p">)</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">ShowFileCollisions</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">Type1</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">Type2</span><span class="p">)</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">ShowFileActorsBlocked</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">MinTime</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">MinDistance</span><span class="p">)</span>
+</code></pre></div>
+<p><code>ShowFileInfo()</code>：查看录制文件的基础信息</p>
+<p><code>ShowFileCollisions()</code>：查询特定对象类型之间的碰撞事件</p>
+<p><code>ShowFileActorsBlocked()</code>：查找因距离/时间被阻挡的实体</p>
+<hr>
+<h2 id="_10">关键数据结构</h2>
+<table>
+<thead>
+<tr>
+<th>结构体</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CarlaRecorderPlatformTime</code></td>
+<td>记录平台物理时间信息，用于时间对齐</td>
+</tr>
+<tr>
+<td><code>CarlaRecorderVisualTime</code></td>
+<td>存储视觉时间戳，与画面帧同步</td>
+</tr>
+<tr>
+<td><code>CarlaRecorderPacketId</code></td>
+<td>枚举各类数据包标识，如 FrameStart、Collision、EventAdd 等</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_11">依赖模块与层级流程</h2>
+<h3 id="_12">模块依赖流程图</h3>
+<p><img alt="模块依赖关系图" src="../../img/Recorder_dependency_V2.png"></p>
+<h3 id="_13">各级说明</h3>
+<p><strong>ACarlaRecorder（顶层控制器）</strong>
+  提供记录和回放的主要接口，是模块的入口类。它控制 Replayer 和 Query 子模块的使用。</p>
+<p><strong>CarlaReplayer（回放控制器）</strong>
+  管理回放过程，控制时间倍率、跟踪 ID、忽略设置等，依赖多个状态与动画模块：</p>
+<p><strong>CarlaRecorderState</strong>：保存每一帧的对象状态信息</p>
+<p><strong>CarlaRecorderAnimVehicle</strong>：记录车辆动画数据（速度、油门、转向等）</p>
+<p><strong>CarlaRecorderAnimBiker</strong>：记录骑行者动画数据</p>
+<p><strong>CarlaRecorderQuery（数据查询器）</strong>
+  用于从录制文件中分析碰撞、阻塞等行为，依赖：</p>
+<p><strong>CarlaRecorderCollision</strong>：存储碰撞事件</p>
+<p><strong>CarlaRecorderWalkerBones</strong>：记录行人骨骼信息</p>
+<p><strong>CarlaRecorderAnimBiker</strong>：查询骑行者动画行为</p>
+<p><strong>CarlaRecorderInfo / Event 系列</strong></p>
+<p>CarlaRecorderInfo：包含帧开始、结束、平台时间等全局信息</p>
+<p>EventAdd/EventDel/EventParent：记录实体的创建、销毁与父子关系</p>
+<p><strong>CarlaRecorderHelper</strong>
+  提供通用辅助函数，如读取头信息、数据解码、ID 映射等</p>
+<hr>
+<h2 id="_14">附录：包结构</h2>
+<div class="highlight"><pre><span></span><code>Carla/
+ ├── Source/
+ │   └── Carla/
+ │       └── Recorder/
+ │            ├── CarlaRecorder.cpp
+ │            ├── CarlaRecorder.h
+ │            ├── CarlaRecorderQuery.h
+ │            ├── CarlaRecorder[模块].h (多个)
+ │            └── CarlaReplayer.h
+</code></pre></div>
+<hr>
+<h2 id="carlarecorderanimbiker">附加模块：CarlaRecorderAnimBiker</h2>
+<p>该模块用于记录骑行者（骑车人）的动画数据，是 <code>Recorder</code> 系统中专门处理骑行者运动状态的子模块。</p>
+<h3 id="_15">主要结构体与类</h3>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CarlaRecorderAnimBiker</code></td>
+<td><code>struct</code></td>
+<td>表示单个骑行者的动画状态记录，包含速度、引擎转速等属性</td>
+</tr>
+<tr>
+<td><code>CarlaRecorderAnimBikers</code></td>
+<td><code>class</code></td>
+<td>管理多个骑行者动画记录集合，支持批量读写与清空操作</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_16">核心方法说明</h3>
+<h4 id="carlarecorderanimbiker_1"><code>CarlaRecorderAnimBiker</code></h4>
+<p><code>void Write(std::ostream &amp;OutFile) const</code>
+  将 <code>DatabaseId</code>、<code>ForwardSpeed</code>、<code>EngineRotation</code> 写入输出流</p>
+<p><code>void Read(std::istream &amp;InFile)</code>
+  从输入流读取上述属性以恢复对象状态</p>
+<h4 id="carlarecorderanimbikers"><code>CarlaRecorderAnimBikers</code></h4>
+<p><code>void Add(const CarlaRecorderAnimBiker &amp;Biker)</code>
+  添加单个动画记录项到内部容器</p>
+<p><code>void Clear()</code>
+  清空所有骑行者记录</p>
+<p><code>void Write(std::ostream &amp;OutFile) const</code>
+  写入数据包头、记录数量及所有骑行者对象数据到输出流</p>
+<p><code>void Read(std::istream &amp;InFile)</code>
+  从输入流批量读取骑行者记录数据</p>
+<p><code>const std::vector&lt;CarlaRecorderAnimBiker&gt;&amp; GetBikers()</code>
+  提供访问骑行者记录集合的只读引用</p>
+<h3 id="_17">数据格式规范</h3>
+<p>该模块使用的数据包类型标识为 <code>CarlaRecorderPacketId::AnimBiker</code>，在录制/回放过程中可通过该标识对包类型进行分类处理。</p>
+<hr>
+<h1 id="carlarecorderanimvehicles">附加模块：CarlaRecorderAnimVehicles</h1>
+<hr>
+<h2 id="_18">模块概览</h2>
+<p>该模块用于记录和管理多个车辆的动画信息，支持序列化读写操作，主要用于仿真环境中的数据回放、状态还原等功能场景。</p>
+<hr>
+<h2 id="carlarecorderanimvehicle">CarlaRecorderAnimVehicle 结构体</h2>
+<p>用于表示单个车辆在某一时刻的动画状态信息。</p>
+<h3 id="_19">成员变量说明</h3>
+<table>
+<thead>
+<tr>
+<th>成员名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DatabaseId</code></td>
+<td><code>uint32_t</code></td>
+<td>数据库中该车辆的唯一标识符</td>
+</tr>
+<tr>
+<td><code>Steering</code></td>
+<td><code>float</code></td>
+<td>转向角度值（如方向盘偏转）</td>
+</tr>
+<tr>
+<td><code>Throttle</code></td>
+<td><code>float</code></td>
+<td>油门开度（0\~1）</td>
+</tr>
+<tr>
+<td><code>Brake</code></td>
+<td><code>float</code></td>
+<td>刹车开度（0\~1）</td>
+</tr>
+<tr>
+<td><code>bHandbrake</code></td>
+<td><code>bool</code></td>
+<td>手刹状态（true 表示已拉起）</td>
+</tr>
+<tr>
+<td><code>Gear</code></td>
+<td><code>int32_t</code></td>
+<td>当前挡位（如 -1 表示倒档）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_20">成员函数说明</h3>
+<table>
+<thead>
+<tr>
+<th>函数名</th>
+<th>参数类型</th>
+<th>返回值类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Read(std::istream&amp;)</code></td>
+<td>输入流</td>
+<td><code>void</code></td>
+<td>从输入流中读取该结构体内容</td>
+</tr>
+<tr>
+<td><code>Write(std::ostream&amp;)</code></td>
+<td>输出流</td>
+<td><code>void</code></td>
+<td>将该结构体内容写入输出流中</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="carlarecorderanimvehicles_1">CarlaRecorderAnimVehicles 类</h2>
+<p>用于管理多个车辆动画信息对象，并提供读写与集合操作功能。</p>
+<h3 id="_21">成员函数说明</h3>
+<table>
+<thead>
+<tr>
+<th>函数名</th>
+<th>参数类型</th>
+<th>返回值类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Add(const CarlaRecorderAnimVehicle&amp;)</code></td>
+<td>单个车辆信息对象</td>
+<td><code>void</code></td>
+<td>添加一个车辆动画信息到集合中</td>
+</tr>
+<tr>
+<td><code>Clear()</code></td>
+<td>无</td>
+<td><code>void</code></td>
+<td>清空集合</td>
+</tr>
+<tr>
+<td><code>Write(std::ostream&amp;)</code></td>
+<td>输出流</td>
+<td><code>void</code></td>
+<td>将所有车辆动画信息写入输出流（如文件）</td>
+</tr>
+<tr>
+<td><code>Read(std::istream&amp;)</code></td>
+<td>输入流</td>
+<td><code>void</code></td>
+<td>从输入流读取多个车辆动画信息</td>
+</tr>
+<tr>
+<td><code>GetVehicles()</code></td>
+<td>无</td>
+<td><code>const std::vector&lt;CarlaRecorderAnimVehicle&gt;&amp;</code></td>
+<td>获取只读车辆动画信息集合引用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_22">成员变量说明（私有）</h3>
+<table>
+<thead>
+<tr>
+<th>成员名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vehicles</code></td>
+<td><code>std::vector&lt;CarlaRecorderAnimVehicle&gt;</code></td>
+<td>用于存储所有车辆的动画信息结构体集合</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_23">内存与对齐优化</h2>
+<p>使用 <code>#pragma pack(push, 1)</code> 和 <code>#pragma pack(pop)</code> 精确控制结构体的字节对齐方式（1 字节对齐），以确保与二进制数据一致，便于持久化与传输。
+使用 <code>#pragma once</code> 避免头文件重复包含，保证编译效率与正确性。</p>
+<hr>
+<h2 id="_24">模块功能总结</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单车动画信息的读取与写入</td>
+<td>结构体支持从/向文件流中高效读取或写入车辆动画状态</td>
+</tr>
+<tr>
+<td>多车数据集合管理</td>
+<td>类封装 vector 操作，支持添加、清空、读取与输出多个车辆状态</td>
+</tr>
+<tr>
+<td>二进制数据对齐</td>
+<td>使用 1 字节对齐方式确保跨平台或跨系统的二进制数据兼容性</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="carlarecorderanimvehicleswheels">附加模块CarlaRecorderAnimVehiclesWheels</h1>
+<p>该模块属于 <strong>HUTB 模拟器</strong> 车辆动画记录系统的一部分，主要用于序列化和反序列化车辆 <strong>车轮动画信息</strong>（如方向盘角度、轮胎转速等），支持多车辆场景下的录制与回放。</p>
+<p>本模块包含以下关键组件：</p>
+<p><code>WheelInfo</code>: 单个车轮状态信息结构体</p>
+<p><code>CarlaRecorderAnimWheels</code>: 单辆车的轮胎状态记录</p>
+<p><code>CarlaRecorderAnimVehicleWheels</code>: 多辆车的轮胎状态集合与操作接口</p>
+<hr>
+<h2 id="1-struct-wheelinfo">1. <code>struct WheelInfo</code></h2>
+<p>表示单个车轮的动画状态。该结构体通过 <code>#pragma pack(push, 1)</code> 控制内存对齐为 1 字节，以便高效序列化。</p>
+<h3 id="_25">成员变量</h3>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>类型</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Location</code></td>
+<td><code>EVehicleWheelLocation</code></td>
+<td>枚举，表示车轮位置</td>
+</tr>
+<tr>
+<td><code>SteeringAngle</code></td>
+<td><code>float</code></td>
+<td>转向角（单位：角度）</td>
+</tr>
+<tr>
+<td><code>TireRotation</code></td>
+<td><code>float</code></td>
+<td>轮胎旋转角（单位：角度）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_26">方法</h3>
+<h4 id="void-writestdostream-outfile-const"><code>void Write(std::ostream &amp;OutFile) const</code></h4>
+<p>将 <code>WheelInfo</code> 写入二进制输出流。</p>
+<h4 id="void-readstdistream-infile"><code>void Read(std::istream &amp;InFile)</code></h4>
+<p>从输入流中读取数据，填充 <code>WheelInfo</code> 字段。</p>
+<hr>
+<h2 id="2-struct-carlarecorderanimwheels">2. <code>struct CarlaRecorderAnimWheels</code></h2>
+<p>表示单辆车的所有车轮动画状态集合。</p>
+<h3 id="_27">成员变量</h3>
+<table>
+<thead>
+<tr>
+<th>成员名</th>
+<th>类型</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DatabaseId</code></td>
+<td><code>uint32_t</code></td>
+<td>数据库中车辆唯一标识</td>
+</tr>
+<tr>
+<td><code>WheelValues</code></td>
+<td><code>std::vector&lt;WheelInfo&gt;</code></td>
+<td>所有车轮的信息集合</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_28">方法</h3>
+<h4 id="void-writestdostream-outfile"><code>void Write(std::ostream &amp;OutFile)</code></h4>
+<p>写入车辆 ID 和所有轮胎信息到输出流。</p>
+<h4 id="void-readstdistream-infile_1"><code>void Read(std::istream &amp;InFile)</code></h4>
+<p>读取车辆 ID 与车轮信息，构建完整对象。</p>
+<hr>
+<h2 id="3-class-carlarecorderanimvehiclewheels">3. <code>class CarlaRecorderAnimVehicleWheels</code></h2>
+<p>负责管理 <strong>多辆车的轮胎动画信息</strong>，可用于录制与回放。</p>
+<h3 id="_29">成员变量</h3>
+<table>
+<thead>
+<tr>
+<th>成员名</th>
+<th>类型</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VehicleWheels</code></td>
+<td><code>std::vector&lt;CarlaRecorderAnimWheels&gt;</code></td>
+<td>存储多辆车的轮胎数据</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_30">方法</h3>
+<h4 id="void-addconst-carlarecorderanimwheels-inobj"><code>void Add(const CarlaRecorderAnimWheels &amp;InObj)</code></h4>
+<p>添加一辆车的轮胎动画数据。</p>
+<h4 id="void-clearvoid"><code>void Clear(void)</code></h4>
+<p>清空所有记录。</p>
+<h4 id="void-writestdostream-outfile_1"><code>void Write(std::ostream &amp;OutFile)</code></h4>
+<p>按以下格式序列化写入数据：</p>
+<ol>
+<li>数据包 ID（枚举 <code>CarlaRecorderPacketId::AnimVehicleWheels</code>）</li>
+<li>占位区（写入后回填实际包大小）</li>
+<li>车辆数</li>
+<li>每辆车的 <code>CarlaRecorderAnimWheels</code></li>
+<li>回填实际包大小</li>
+</ol>
+<h4 id="void-readstdistream-infile_2"><code>void Read(std::istream &amp;InFile)</code></h4>
+<p>读取车辆数量与每辆车的轮胎信息。</p>
+<h4 id="const-stdvectorcarlarecorderanimwheels-getvehiclewheels"><code>const std::vector&lt;CarlaRecorderAnimWheels&gt;&amp; GetVehicleWheels()</code></h4>
+<p>返回所有车辆轮胎数据的引用。</p>
+<h2 id="_31">常见问题与调试建议</h2>
+<ul>
+<li><strong>问题：记录文件无法加载</strong></li>
+<li>请检查路径是否正确，录制时是否成功写入磁盘。</li>
+<li>
+<p>使用 <code>ShowFileInfo()</code> 方法检查文件结构是否完整。</p>
+</li>
+<li>
+<p><strong>问题：回放时某些角色未出现</strong></p>
+</li>
+<li>检查是否设置了 <code>IgnoreHero</code> 或 <code>IgnoreSpectator</code> 为 true。</li>
+<li>
+<p>确认相关角色在录制期间已生成并被记录。</p>
+</li>
+<li>
+<p><strong>调试建议：</strong></p>
+</li>
+<li>使用 <code>QueryCollisions()</code> 对回放数据进行验证，分析实体是否按预期交互。</li>
+</ul>
+<hr></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

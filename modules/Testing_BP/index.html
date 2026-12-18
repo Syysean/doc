@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>HUTB 仿真测试框架说明文档 - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "HUTB \u4eff\u771f\u6d4b\u8bd5\u6846\u67b6\u8bf4\u660e\u6587\u6863";
+        var mkdocs_page_input_path = "modules/Testing_BP.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">HUTB 仿真测试框架说明文档</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/modules/Testing_BP.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="hutb">HUTB 仿真测试框架说明文档</h1>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1-%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%BF%B0">项目概述</a></li>
+<li><a href="#2-%E6%A0%B8%E5%BF%83%E7%BB%84%E4%BB%B6%E4%B8%8E%E8%93%9D%E5%9B%BE%E7%BB%93%E6%9E%84">核心组件与蓝图结构</a></li>
+<li><a href="#21-%E6%A0%B8%E5%BF%83%E7%BB%84%E4%BB%B6">2.1 核心组件</a></li>
+<li><a href="#22-%E8%93%9D%E5%9B%BE%E7%BB%93%E6%9E%84">2.2 蓝图结构</a></li>
+<li><a href="#3-%E5%85%B3%E9%94%AE%E5%8A%9F%E8%83%BD%E5%AE%9E%E7%8E%B0">关键功能实现</a></li>
+<li><a href="#31-%E5%9C%BA%E6%99%AF%E6%B5%8B%E8%AF%95%E9%81%BF%E9%9A%9C%E9%AA%8C%E8%AF%81">3.1 场景测试（避障验证）</a></li>
+<li><a href="#32-%E4%BC%A0%E6%84%9F%E5%99%A8%E6%95%B0%E6%8D%AE%E9%AA%8C%E8%AF%81lidar%E7%82%B9%E4%BA%91">3.2 传感器数据验证（LiDAR点云）</a></li>
+<li><a href="#33-%E4%BA%A4%E9%80%9A%E6%B5%81%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95">3.3 交通流压力测试</a></li>
+<li><a href="#4-%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">工作流程</a></li>
+<li><a href="#5-%E4%BC%98%E5%8C%96%E4%B8%8E%E6%89%A9%E5%B1%95%E5%BB%BA%E8%AE%AE">优化与扩展建议</a></li>
+<li><a href="#51-%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96">5.1 性能优化</a></li>
+<li><a href="#52-%E6%89%A9%E5%B1%95%E5%BB%BA%E8%AE%AE">5.2 扩展建议</a></li>
+<li><a href="#6-%E6%80%BB%E7%BB%93">总结</a></li>
+</ol>
+<hr>
+<!-- 请在正文对应位置添加以下锚点声明 -->
+<!--
+## 1. 项目概述
+<span id="1-项目概述"></span>
+
+## 2. 核心组件与蓝图结构
+<span id="2-核心组件与蓝图结构"></span>
+
+### 2.1 核心组件
+<span id="21-核心组件"></span>
+
+### 2.2 蓝图结构
+<span id="22-蓝图结构"></span>
+
+## 3. 关键功能实现
+<span id="3-关键功能实现"></span>
+
+### 3.1 场景测试（避障验证）
+<span id="31-场景测试避障验证"></span>
+
+### 3.2 传感器数据验证（LiDAR点云）
+<span id="32-传感器数据验证lidar点云"></span>
+
+### 3.3 交通流压力测试
+<span id="33-交通流压力测试"></span>
+
+（后续章节同理添加锚点）
+-->
+<h2 id="1">1. 项目概述</h2>
+<p><strong>CARLA 测试框架</strong> 是一个基于开源自动驾驶仿真平台的多层次验证系统，旨在通过可重复的仿真环境验证自动驾驶算法、传感器性能及交通场景逻辑。<br>
+- <strong>核心目标</strong>：<br>
+  - 验证车辆在复杂场景（如避障、路口交互、恶劣天气）中的决策能力。<br>
+  - 评估传感器（LiDAR、摄像头、雷达）数据质量与实时性。<br>
+  - 测试交通管理器（Traffic Manager）的车辆行为控制效果。<br>
+- <strong>支持测试类型</strong>：<br>
+  - 功能测试 | 性能测试 | 回归测试 | 压力测试  </p>
+<hr>
+<h2 id="2">2. 核心组件与蓝图结构</h2>
+<h3 id="21">2.1 核心组件</h3>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>功能描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>场景管理器</strong></td>
+<td>加载/卸载场景，控制天气、光照、NPC行为等参数。</td>
+</tr>
+<tr>
+<td><strong>传感器系统</strong></td>
+<td>管理摄像头、LiDAR、IMU等传感器数据采集与同步。</td>
+</tr>
+<tr>
+<td><strong>交通管理器</strong></td>
+<td>控制NPC车辆的路径规划、速度调整、避障逻辑。</td>
+</tr>
+<tr>
+<td><strong>数据记录器</strong></td>
+<td>将仿真数据（传感器输出、车辆状态）保存为 <code>.log</code> 或 <code>.csv</code> 格式。</td>
+</tr>
+<tr>
+<td><strong>测试评估模块</strong></td>
+<td>根据预设规则（如碰撞次数、路径偏差）自动判定测试结果。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22">2.2 蓝图结构</h3>
+<pre class="mermaid"><code>graph TD
+  A[测试蓝图] --&gt; B[场景初始化]
+  A --&gt; C[事件触发器]
+  A --&gt; D[数据收集]
+  B --&gt; B1[生成车辆/行人]
+  B --&gt; B2[设置天气/光照]
+  C --&gt; C1[时间触发]
+  C --&gt; C2[碰撞触发]
+  C --&gt; C3[距离触发]
+  D --&gt; D1[传感器数据]
+  D --&gt; D2[物理状态]</code></pre>
+<hr>
+<h2 id="3">3. 关键功能实现</h2>
+<h3 id="31">3.1 场景测试（避障验证）</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 生成障碍物与测试车辆</span>
+<span class="n">obstacle</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">spawn_actor</span><span class="p">(</span><span class="n">barrier_bp</span><span class="p">,</span> <span class="n">carla</span><span class="o">.</span><span class="n">Transform</span><span class="p">(</span><span class="n">location</span><span class="p">))</span>
+<span class="n">vehicle</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">spawn_actor</span><span class="p">(</span><span class="n">vehicle_bp</span><span class="p">,</span> <span class="n">spawn_point</span><span class="p">)</span>
+<span class="n">vehicle</span><span class="o">.</span><span class="n">set_autopilot</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 检测碰撞事件</span>
+<span class="k">def</span> <span class="nf">on_collision</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">actor</span> <span class="o">==</span> <span class="n">vehicle</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"避障失败！碰撞发生。"</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">on_tick</span><span class="p">(</span><span class="n">on_collision</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="32-lidar">3.2 传感器数据验证（LiDAR点云）</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 绑定LiDAR并检查点云密度</span>
+<span class="n">lidar_bp</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">get_blueprint_library</span><span class="p">()</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'sensor.lidar.ray_cast'</span><span class="p">)</span>
+<span class="n">lidar_bp</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s1">'points_per_second'</span><span class="p">,</span> <span class="s1">'100000'</span><span class="p">)</span>
+<span class="n">lidar</span><span class="o">.</span><span class="n">listen</span><span class="p">(</span><span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"pointcloud.npy"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">raw_data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+
+<span class="c1"># 分析点云</span>
+<span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"pointcloud.npy"</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"有效点数：</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="si">}</span><span class="s2">，范围：</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">points</span><span class="p">[:,</span><span class="w"> </span><span class="p">:</span><span class="mi">3</span><span class="p">])</span><span class="si">}</span><span class="s2">米"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="33">3.3 交通流压力测试</h3>
+<div class="highlight"><pre><span></span><code><span class="n">tm</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_trafficmanager</span><span class="p">()</span>
+<span class="n">tm</span><span class="o">.</span><span class="n">set_global_speed_limit</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>  <span class="c1"># 全局限速30km/h</span>
+<span class="n">tm</span><span class="o">.</span><span class="n">set_hybrid_physics_mode</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 混合物理模式（远距离车辆低精度模拟）</span>
+
+<span class="c1"># 生成100辆NPC车辆</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">vehicle</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">spawn_actor</span><span class="p">(</span><span class="n">bp</span><span class="p">,</span> <span class="n">spawn_points</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">tm</span><span class="o">.</span><span class="n">ignore_lights_percentage</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>  <span class="c1"># 所有车辆忽略红灯</span>
+</code></pre></div>
+<hr>
+<h2 id="4">4. 工作流程</h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant 用户
+    participant 测试框架
+    participant CARLA Server
+    用户 -&gt;&gt; 测试框架: 配置测试参数（场景、传感器、车辆）
+    测试框架 -&gt;&gt; CARLA Server: 启动仿真并初始化场景
+    loop 每帧循环
+        CARLA Server -&gt;&gt; 测试框架: 发送车辆/传感器数据
+        测试框架 -&gt;&gt; 测试框架: 实时验证逻辑（碰撞检测、路径偏差）
+        测试框架 -&gt;&gt; 数据记录器: 保存日志
+    end
+    测试框架 -&gt;&gt; 用户: 生成测试报告（通过/失败，性能指标）</code></pre>
+<hr>
+<h2 id="5">5. 优化与扩展建议</h2>
+<h3 id="51">5.1 性能优化</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>效果</th>
+<th>实现示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>并行测试</strong></td>
+<td>同时运行多个轻量级场景</td>
+<td>使用Docker容器部署多CARLA实例</td>
+</tr>
+<tr>
+<td><strong>LOD优化</strong></td>
+<td>减少远距离模型细节</td>
+<td>配置静态网格体LOD参数</td>
+</tr>
+<tr>
+<td><strong>异步数据记录</strong></td>
+<td>避免I/O阻塞主线程</td>
+<td>使用多线程队列保存数据</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 扩展建议</h3>
+<ul>
+<li><strong>集成第三方工具</strong>：  </li>
+<li>连接ROS2节点实现硬件在环（HIL）测试。  </li>
+<li>使用TensorFlow/PyTorch实时验证感知模型输出。  </li>
+<li><strong>自定义测试协议</strong>：  </li>
+<li>支持OpenSCENARIO 2.0标准场景描述。  </li>
+<li>开发Web界面远程管理测试任务。  </li>
+</ul>
+<hr>
+<h2 id="6">6. 总结</h2>
+<p>CARLA测试框架通过灵活的Python API与蓝图系统，提供了从单车辆功能验证到大规模交通流压力测试的全套解决方案。<br>
+- <strong>优势</strong>：<br>
+  - 高可扩展性：支持自定义传感器、场景、评估规则。<br>
+  - 开源生态：可集成ROS、Autoware等自动驾驶工具链。<br>
+- <strong>挑战</strong>：<br>
+  - 硬件资源需求较高（GPU显存、CPU多核并行）。<br>
+  - 复杂场景调试需深入理解虚幻引擎与物理引擎交互机制。  </p>
+<p><strong>未来方向</strong>：结合AI强化学习实现自动化探索极端测试场景。  </p>
+<hr></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

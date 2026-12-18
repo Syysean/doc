@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Nvidia - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Nvidia";
+        var mkdocs_page_input_path = "nvidia.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Nvidia</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/nvidia.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><p><img alt="nvidia_logo" src="img/ue/nvidia_hor.png"></p>
+<h1 id="nvidia-hutb">NVIDIA HUTB 生态系统</h1>
+<p>NVIDIA 是一家跨国科技公司，提供高性能 GPU，同时也是人工智能领域的领先开发者。NVIDIA 赞助了 CARLA 模拟器的开发，并通过为自动驾驶汽车模拟社区提供技术贡献来支持其发展。</p>
+<p>以下章节概述了已集成到 HUTB 中的各种 NVIDIA 技术。</p>
+<h1 id="simready"><a href="../nvidia_simready/">SimReady</a></h1>
+<p>SimReady 是针对用于模拟的 3D 资产所附加信息和元数据的 3D 标准规范。SimReady 标准确保 3D 资产不仅是数字孪生中的高保真视觉资源，而且还具有组织良好的元数据结构，包含语义标签、密集字幕、非视觉传感器信息和物理属性。有关在 HUTB 中使用 SimReady 资产的详细信息，请参阅 <a href="../nvidia_simready/">SimReady 文档</a> 。</p>
+<h1 id="_1"><a href="../nvidia_nurec/">神经渲染</a></h1>
+<p>NVIDIA 的神经渲染技术使神经网络能够从现实世界中捕获的一系列传感器数据（例如一系列 2D 摄像头图像或激光雷达数据）中学习出丰富的 3D 环境表征。之后，可以在 3D 表征中应用变化和随机化，例如在重新模拟之前扰动轨迹或调整传感器配置。这有助于仅使用一个记录的传感器数据序列来生成场景的各种扰动。神经渲染是丰富训练数据或测试场景的强大工具。有关如何安装和使用该工具的详细信息，请参阅 <a href="../nvidia_nurec/">神经渲染文档</a> 。</p>
+<h1 id="cosmos"><a href="https://baike.baidu.com/item/Cosmos%E4%B8%96%E7%95%8C%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/65287190?fr=aladdin">Cosmos 世界基础模型</a></h1>
+<p>由生成式世界基础模型、高级标记器、护栏模块及加速视频处理管道四大核心组件构成。该平台通过整合文本、图像、视频及传感器数据生成遵循物理规律的高质量合成视频数据，致力于降低自动驾驶汽车与机器人领域的数据采集成本，支持开发者通过微调构建定制化模型，并可与 Omniverse 仿真平台协同实现未来情景预测。</p>
+<h1 id="cosmos-transfer"><a href="../nvidia_cosmos_transfer/">Cosmos Transfer</a></h1>
+<p>NVIDIA 的 Cosmos Transfer 是 Cosmos 世界基础模型( <a href="https://www.nvidia.com/en-us/ai/cosmos/">Cosmos World Foundation Models (WFMs)</a> , WFM) ) 的一个分支，专门用于多模态可控条件世界生成或世界到世界的迁移。Cosmos Transfer 旨在弥合模拟环境和真实世界环境之间的感知鸿沟。</p>
+<p>用户可以通过简单的文本提示，从 CARLA 序列生成无穷无尽的超逼真视频变体。此功能非常适合以下场景：</p>
+<ul>
+<li>扩展感知数据集中的视觉多样性</li>
+<li>弥合模拟训练与真实训练之间的领域差距</li>
+<li>探索具有逼真纹理、光照和天气变化的极端情况</li>
+</ul>
+<p>有关如何将此工具与 CARLA 一起使用的详细信息，请参阅 <a href="../nvidia_cosmos_transfer/">Cosmos Transfer 文档</a> 。</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

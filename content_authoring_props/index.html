@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>内容创作 - 道具 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u5185\u5bb9\u521b\u4f5c - \u9053\u5177";
+        var mkdocs_page_input_path = "content_authoring_props.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">内容创作 - 道具</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/content_authoring_props.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="-">内容创作 - 道具</h1>
+<p>在 OpenHUTB 模拟器中创建自定义道具快捷又简单。请按照以下步骤导入自定义资产并将其用作 OpenHUTB 模拟中的道具。</p>
+<ul>
+<li><strong><a href="#download-or-model-an-asset">下载或建模资产</a></strong> </li>
+<li><strong><a href="#import-the-asset-into-the-unreal-editor">导入资产</a></strong> </li>
+<li><strong><a href="#add-the-new-prop-to-the-json-configuration-file">将新的道具添加到 JSON 配置中</a></strong> </li>
+<li><strong><a href="#use-the-new-prop-in-the-simulation">在模拟中使用新道具</a></strong></li>
+<li><strong><a href="#make-a-carla-package-with-new-props">使用新道具制作 OpenHUTB 包</a></strong> </li>
+<li><strong><a href="#use-static-mesh-as-a-prop-through-the-api">使用静态网格作为道具</a></strong> </li>
+</ul>
+<hr>
+<h2 id="_1">下载或建模资产</h2>
+<p>您可以在 <a href="https://www.turbosquid.com/">TurboSquid</a> 或 <a href="https://sketchfab.com/">Sketchfab</a> 等网站上找到适合您用例的现成 3D 资产（<strong>请务必检查其许可证是否适合您的预期用途</strong>）。或者，如果您擅长 3D 建模，您可以选择在 Blender 或 Maya 等 3D 建模应用程序中对物体进行建模。</p>
+<p><img alt="police_barrier" src="../img/content_tutorials/police_barrier_model.png"></p>
+<p>在本例中，我们从 Sketchfab <a href="https://skfb.ly/ozJB6">下载</a> 了一个拥有知识共享许可的资产。首先，将该资产导入 Blender 进行检查，确保其符合我们的预期用途。为了在 OpenHUTB 中使用，我们需要对该素材进行一些修改：</p>
+<ul>
+<li><strong>缩放</strong>: 该资产过大（5米高），为了满足我们在 OpenHUTB 中的预期用途，需要将其缩小到1米高。导出前，请在 Blender 中仔细检查尺寸。 </li>
+<li><strong>几何原点</strong>: 此资产的几何原点位于地平面上方。我们将其移至场景原点，因为这将作为 OpenHUTB 模拟中道具的锚点。</li>
+</ul>
+<p>如果模型尚未采用 FBX 格式或需要修改，请从 Blender 或您喜欢的 3D 应用程序将其导出为 FBX。</p>
+<hr>
+<h2 id="_2">导入资产到虚幻编辑器</h2>
+<p>现在我们有了 FBX 格式的资源，可以将其导入 OpenHUTB 内容库了。在 OpenHUTB 源代码库的根目录中运行 <code>make launch</code> 命令，启动 OpenHUTB 编辑器。打开编辑器后，导航到内容目录中的相应位置（本例中为 <code>Content/Carla/Static/Static</code>）。将 FBX 文件拖到内容浏览器中，并使用默认选项导入。导入完成后，我们可以在内容文件夹中看到新道具的静态网格体：</p>
+<p><img alt="police_barrier" src="../img/content_tutorials/police_barrier_imported.png"></p>
+<hr>
+<h2 id="json">将新的道具添加到 JSON 配置中</h2>
+<p>要将资产注册为道具并通过 OpenHUTB API 使用它，我们需要将其添加到配置文件 <code>Default.Package.json</code> 中，该文件位于 OpenHUTB 源代码库根文件夹内的 <code>Unreal/CarlaUE4/Content/Carla/Config</code> 目录中。在此文件中添加一个与现有条目格式匹配的新条目，并定位您导入的静态网格文件（您可以将鼠标悬停在内容浏览器中导入的资源上来仔细检查路径）：</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"props"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ATM"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Game/Carla/Static/Static/SM_Atm.SM_Atm"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Medium"</span>
+<span class="w">        </span><span class="p">},</span>
+
+<span class="w">        </span><span class="err">...</span><span class="p">,</span>
+
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PoliceBarrier"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Game/Carla/Static/Static/Police_barrier.Police_barrier"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Medium"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr>
+<h1 id="_3">在模拟中使用新道具</h1>
+<p>在 OpenHUTB 编辑器中使用运行命令启动模拟。运行后，打开 Python 脚本或 notebook。新道具将被分配 ID <code>static.prop.policebarrier</code>（即 <code>static.prop.&lt;name_lower_case&gt;</code>）。</p>
+<p>过滤您在 <code>Default.Package.json</code> 中的名称字段中输入的小写名称，您将找到新道具的新蓝图 ID：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span> <span class="nn">carla</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">carla</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span>
+<span class="n">world</span>  <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_world</span><span class="p">()</span>
+<span class="n">bp_lib</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">get_blueprint_library</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">bp</span> <span class="ow">in</span> <span class="n">bp_lib</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="s1">'*policebarrier*'</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">bp</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</code></pre></div>
+<p>这应该返回：</p>
+<div class="highlight"><pre><span></span><code>&gt;&gt;&gt;<span class="w"> </span>static.prop.policebarrier
+</code></pre></div>
+<p>现在，您可以按照与原生 OpenHUTB 道具相同的方式将新道具放置在模拟中：</p>
+<div class="highlight"><pre><span></span><code><span class="n">barrier_bp</span> <span class="o">=</span> <span class="n">bp_lib</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'static.prop.policebarrier'</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">spawn_loc</span> <span class="ow">in</span> <span class="n">spawn_locations</span><span class="p">:</span>
+    <span class="n">world</span><span class="o">.</span><span class="n">spawn_actor</span><span class="p">(</span><span class="n">barrier_bp</span><span class="p">,</span> <span class="n">spawn_loc</span><span class="p">)</span>
+</code></pre></div>
+<p><img alt="police_barrier_in_sim" src="../img/content_tutorials/police_barriers_sim.png"></p>
+<hr>
+<h2 id="openhutb">使用新道具制作 OpenHUTB 包</h2>
+<p>使用上述步骤将一个或多个道具导入 OpenHUTB 后，请确保已保存引擎编辑器界面中的所有内容。然后，您可以使用以下命令导出包含新道具的新 OpenHUTB 包：</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>package<span class="w"> </span><span class="c1">#ARGS="--python-version=3.X" - for a specific Python version</span>
+</code></pre></div>
+<p>导出过程完成后，导出的地图包将保存为压缩存档：</p>
+<ul>
+<li><strong>Linux</strong>: <code>.tar.gz</code> 存档在 <code>${CARLA_ROOT}/Dist</code> 目录</li>
+<li><strong>Windows</strong>: <code>.zip</code> 存档在 <code>${CARLA_ROOT}/Build/UE4Carla</code> 目录</li>
+</ul>
+<hr>
+<h2 id="api">通过 API 使用静态网格作为道具</h2>
+<p>OpenHUTB 内容库中已包含的静态网格可以通过 Python API 使用 <code>static.prop.mesh</code> 蓝图指定为道具。在 OpenHUTB 内容浏览器中找到所需的网格并记下其路径。在本例中，我们将从 <code>/Game/Carla/Static/Car/4Wheeled/ParkedVehicles</code> 目录中选择<code>道奇 Charger</code> 模型。</p>
+<p><img alt="parked_charger_in_content" src="../img/content_tutorials/charger_static_mesh.png"></p>
+<p>我们可以使用以下代码将车辆作为道具放置在地图中：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 设置所选静态网格的路径</span>
+<span class="n">mesh_path</span> <span class="o">=</span> <span class="s1">'/Game/Carla/Static/Car/4Wheeled/ParkedVehicles/Charger/SM_ChargerParked.SM_ChargerParked'</span>
+<span class="n">spawn_point</span> <span class="o">=</span> <span class="n">carla</span><span class="o">.</span><span class="n">Transform</span><span class="p">(</span><span class="n">carla</span><span class="o">.</span><span class="n">Location</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">52.7</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">127.7</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">carla</span><span class="o">.</span><span class="n">Rotation</span><span class="p">())</span>
+
+<span class="c1"># 使用 static.prop.mesh bp 并设置 mesh_path 属性</span>
+<span class="n">parked_vehicle_bp</span> <span class="o">=</span> <span class="n">bp_lib</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'static.prop.mesh'</span><span class="p">)</span>
+<span class="n">parked_vehicle_bp</span><span class="o">.</span><span class="n">set_attribute</span><span class="p">(</span><span class="s1">'mesh_path'</span><span class="p">,</span> <span class="n">mesh_path</span><span class="p">)</span>
+
+<span class="n">parked_vehicle</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">spawn_actor</span><span class="p">(</span><span class="n">mesh_bp</span><span class="p">,</span> <span class="n">spawn_point</span><span class="p">)</span>
+</code></pre></div>
+<p><img alt="parked_charger_in_sim" src="../img/content_tutorials/charger_in_sim.png"></p>
+<p>只要包中包含指定静态网格的正确位置，此方法就适用于 OpenHUTB 的源代码编译版本和 OpenHUTB 的打包版本。</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

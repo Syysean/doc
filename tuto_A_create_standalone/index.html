@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>tuto A create standalone - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "tuto A create standalone";
+        var mkdocs_page_input_path = "tuto_A_create_standalone.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">tuto A create standalone</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/tuto_A_create_standalone.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1"><a href="https://carla.readthedocs.io/en/latest/tuto_A_create_standalone/">创建资产发行包</a></h1>
+<p>使用独立包管理资产是 Carla 的常见做法。将它们放在一边可以减少构建的大小。这些资源包可以随时轻松导入到 Carla 包中。它们对于以有组织的方式轻松分配资产也非常有用。</p>
+<ul>
+<li><a href="#export-a-package-from-the-ue4-editor"><strong>在源代码构建的 Carla 中导出包</strong></a>  </li>
+<li><a href="#export-a-package-using-docker"><strong>使用 Docker 导出包</strong></a></li>
+<li><a href="#import-assets-into-a-carla-package"><strong>将资源导入 Carla 包</strong></a>  </li>
+</ul>
+<hr>
+<h2 id="carla">在源代码构建的 Carla 中导出包 <span id="export-a-package-from-the-ue4-editor"></span></h2>
+<p>将资产导入虚幻后，用户可以为其生成 <strong>独立的包</strong>。这将用于将内容分发到 Carla 包，例如 0.9.8。</p>
+<p>要导出包，只需运行以下命令即可：
+</p><div class="highlight"><pre><span></span><code>make<span class="w"> </span>package<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--packages=Package1,Package2"</span>
+</code></pre></div>
+<p>这将为列出的每个包创建一个压缩在 <code>.tar.gz</code> 文件中的独立包。</p>
+<h2 id="_2">将特定地图导出为包</h2>
+<p>要将自定义映射导出为独立的内容包，我们使用<code>make package</code>命令。通过虚幻内容浏览器确定自定义地图在 CARLA 内容(Content) 目录中的位置。我们建议使用<code>Content &gt; CARLA &gt; maps</code>目录中的现有 CARLA 地图在中创建自定义地图。在本例中，我们将地图存储在其自己的文件夹<em>MyMap</em>中。</p>
+<p><img alt="mymap_to_export" src="../img/tuto_content_authoring_maps/mymap_export.png"></p>
+<p>请记住，地图需要一个关联的 OpenDRIVE 文件，该文件存储在与地图资源（<code>.umap</code>文件）相同级别的名为<code>OpenDRIVE</code>的目录中。OpenDRIVE 文件应与地图本身具有相同的名称，扩展名为<code>.xodr</code>。在本例中，我将地图命名为 <em>MyMap</em>（文件在文件浏览器中显示为<code>MyMap.umap</code>），因此我的OpenDRIVE文件名为<code>MyMap.xodr</code>。</p>
+<p><img alt="mymap_xodr" src="../img/tuto_content_authoring_maps/mymap_xodr.png"></p>
+<p>现在，我们需要为导出过程创建一个包配置 JSON 文件。在文件浏览器（不是虚幻内容浏览器）中，导航到 <code>CARLA_ROOT/Unreal/CarlaUE4/content/CARLA/Config</code> 。在该目录中，您将看到许多 JSON 配置文件。使用与地图对应的名称和后缀<code>.Package.json</code>。在这种情况下，我们将文件命名为<code>exportMyMap.Package.json</code>。</p>
+<p><img alt="export_mymap_config" src="../img/tuto_content_authoring_maps/export_mymap_config.png"></p>
+<p>JSON 文件应具有以下结构：</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"props"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">    </span><span class="nt">"maps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MyMap"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Game/Carla/Maps/MyMap"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"use_carla_materials"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>name</code>参数应与地图资源文件的名称相同（没有<code>.umap</code>后缀）。确保<code>path</code>参数指向地图资源（<code>.umap</code>文件）的正确目录位置。路径<code>CARLA_ROOT/Unreal/CarlaUE4/Content/</code>的第一部分应替换为<code>/Game/</code>。</p>
+<p>现在，我们从<code>CARLA_ROOT</code>目录中的终端调用<code>make package</code>命令，参数如下：</p>
+<p></p><div class="highlight"><pre><span></span><code>make<span class="w"> </span>package<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--packages=exportMyMap"</span>
+</code></pre></div>
+参数<code>--packages</code>的值应与 没有<code>.Package.json</code>后缀的 JSON配置文件的名称匹配。打包可能需要一些时间来构建，具体取决于地图的大小。
+<p>导出过程完成后，导出的地图包将另存为压缩存档：</p>
+<ul>
+<li><strong>Linux</strong>: <code>.tar.gz</code> 存档在 <code>CARLA_ROOT/Dist</code> 目录中</li>
+<li><strong>Windows</strong>: <code>.zip</code> 存档在 <code>CARLA_ROOT/Build/UE4Carla</code> 目录中</li>
+</ul>
+<p>必须使用目标操作系统生成地图包。即，在 Linux 中构建的映射包不能导入到 Windows 的 CARLA 包中。</p>
+<p>要将打包的地图导入到 CARLA 的打包版本中，请将<code>.tar.gz</code>或<code>.zip</code>存档放在提取的 CARLA 包的<code>CARLA_ROOT/import</code>目录中，然后运行<code>ImportAssets.bin/.sh</code>脚本。完成后，启动 CARLA，您将在可用地图列表中找到新的自定义地图。</p>
+<div class="admonition 笔记">
+<p class="admonition-title">笔记</p>
+<p>在虚幻编辑器的菜单“编辑-&gt;项目设置-&gt;项目-&gt;打包-&gt;(点下三角打开折叠的选项)打包版本中要包含的地图列表”中可以删除不需要的地图，加入需要打包的自定义地图。</p>
+</div>
+<hr>
+<h2 id="docker">使用 Docker 导出包 <span id="export-a-package-using-docker"></span></h2>
+<p>虚幻引擎和 Carla 可以构建在 Docker 映像中，然后可以使用该映像创建包或导出资源以在包中使用。</p>
+<p>要创建 Docker 映像，请按照 <a href="../build_docker_unreal/">此处</a> 的教程进行操作。</p>
+<p>准备好镜像后：</p>
+<ol>
+<li>导航至 <code>Util/Docker</code>。</li>
+<li>通过运行以下命令之一创建 Carla 包或准备在包中使用的资源：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="c1"># 创建独立的包</span>
+./docker_tools.py<span class="w"> </span>--output<span class="w"> </span>/output/path
+
+<span class="c1"># 烘培在 Carla 包中使用的资产</span>
+./docker_tools.py<span class="w"> </span>--input<span class="w"> </span>/assets/to/import/path<span class="w"> </span>--output<span class="w"> </span>/output/path<span class="w"> </span>--packages<span class="w"> </span>PkgeName1,PkgeName2
+</code></pre></div>
+<hr>
+<h2 id="carla_1">将资源导入 Carla 包 <span id="import-assets-into-a-carla-package"></span></h2>
+<p>独立包包含在<code>.tar.gz</code>文件中。提取方式取决于平台。</p>
+<ul>
+<li><strong>在 Windows 上，</strong> 将压缩文件解压到主根 Carla 文件夹中。</li>
+<li><strong>在 Linux 上，</strong> 将压缩文件移至<code>Import</code>文件夹并运行以下脚本。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>Import
+./ImportAssets.sh
+</code></pre></div>
+<div class="admonition 笔记">
+<p class="admonition-title">笔记</p>
+<p>独立包无法直接导入到 Carla 构建中。按照教程导入 <a href="../tuto_A_add_props/">道具</a> 、<a href="../tuto_M_custom_map_overview/">地图</a> 或 <a href="../tuto_A_add_vehicle/">车辆</a>。</p>
+</div>
+<hr>
+<p>这总结了如何在 Carla 中创建和使用独立包。如果有任何意外问题，请随时在论坛中发帖。</p>
+<div class="build-buttons">
+<p>
+<a href="https://github.com/OpenHUTB/doc/issues" target="_blank" class="btn btn-neutral" title="Go to the CARLA forum">
+讨论页面</a>
+</p>
+</div></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

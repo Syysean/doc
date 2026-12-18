@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>大文件支持 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u5927\u6587\u4ef6\u652f\u6301";
+        var mkdocs_page_input_path = "tuto_G_lfs.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">大文件支持</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/tuto_G_lfs.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1">大文件支持</h1>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>init<span class="w"> </span>.
+<span class="c1"># 让仓库支持LFS</span>
+git<span class="w"> </span>lfs<span class="w"> </span>install
+git<span class="w"> </span>lfs<span class="w"> </span>track<span class="w"> </span><span class="s2">"*"</span>
+git<span class="w"> </span>add<span class="w"> </span>.gitattributes
+</code></pre></div>
+<p>.gitattributes文件内容为（除了该文件其他都用大文件跟踪）：
+</p><div class="highlight"><pre><span></span><code>*               filter=lfs diff=lfs merge=lfs -text
+.gitattributes  filter= diff= merge= text
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"init LFS config"</span>
+
+<span class="c1"># 添加大文件</span>
+git<span class="w"> </span>add<span class="w"> </span>dyrone.bigfile
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add a really big file"</span>
+<span class="c1"># 查看跟踪的大文件</span>
+git<span class="w"> </span>lfs<span class="w"> </span>track
+<span class="c1"># 推送</span>
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://git.code.tencent.com/OpenHUTB/dependencies.git
+git<span class="w"> </span>push<span class="w"> </span>--set-upstream<span class="w"> </span>origin<span class="w"> </span>master
+</code></pre></div>
+<p>常用命令
+</p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>lfs<span class="w"> </span>status<span class="w">  </span>//<span class="w"> </span>查看当前git<span class="w"> </span>lfs对象的状态
+
+git<span class="w"> </span>lfs<span class="w"> </span>ls-files<span class="w">  </span>//<span class="w"> </span>查看当前哪些文件是使用lfs管理的
+
+<span class="c1"># 放弃工作区的更改</span>
+git<span class="w"> </span>checkout<span class="w"> </span>--<span class="w"> </span>.
+<span class="c1"># 放弃暂存区的更改</span>
+git<span class="w"> </span>reset<span class="w"> </span>HEAD
+</code></pre></div>
+<h2 id="_2">资产仓库</h2>
+<p>目前使用的是腾讯工蜂社区版 git lfs 进行资产管理</p>
+<h6 id="_3">查看仓库的容量</h6>
+<p>进入 <a href="https://git.code.tencent.com/OpenHUTB/Content">项目首页</a> （如果没有权限访问，则注册后发送用户名到 <a href="whd@hutb.edu.cn">whd@hutb.edu.cn</a> ），打开左侧的<code>设置-&gt;高级设置</code>，在页面中选择<code>版本库设置</code>。</p>
+<p>该产品单仓库容量配额为 5GB，单文件限制 128M；LFS储存为 512 GB、单 LFS 文件限制为 5 G。</p>
+<h6 id="_4">注册网络回调钩子</h6>
+<p>按照上一步中的操作，进入<code>设置-&gt;高级设置-&gt;网络回调钩子</code>，设置 Url 和秘密令牌，当有推送事件时候触发 hutb 仓库的编译。</p>
+<h2 id="_5">常见问题</h2>
+<h6 id="smudge-filter-lfs-failed">拉取时候出现错误：smudge filter lfs failed</h6>
+<p>设置以下命令后再拉取
+</p><div class="highlight"><pre><span></span><code><span class="c1"># 跳过污点：稍后会以更快的速度批量下载二进制文件。</span>
+<span class="nb">set</span><span class="w"> </span><span class="nv">GIT_LFS_SKIP_SMUDGE</span><span class="o">=</span><span class="m">1</span>
+git<span class="w"> </span>pull
+<span class="c1"># 获取二进制文件</span>
+git<span class="w"> </span>lfs<span class="w"> </span>pull
+</code></pre></div>
+<h6 id="remote-error-tls-handshake-failure">拉取大文件报错： remote error: tls: handshake failure</h6>
+<p>显示更多调试信息（无效尝试）：
+</p><div class="highlight"><pre><span></span><code><span class="nb">set</span><span class="w"> </span><span class="nv">GIT_TRACE</span><span class="o">=</span><span class="nb">true</span>
+<span class="nb">set</span><span class="w"> </span><span class="nv">GIT_CURL_VERBOSE</span><span class="o">=</span><span class="nb">true</span>
+<span class="c1"># 显示git配置</span>
+git<span class="w"> </span>config<span class="w"> </span>-l<span class="w"> </span>--show-origin
+
+git<span class="w"> </span>lfs<span class="w"> </span>pull
+</code></pre></div>
+解决：安装最新的git版本<code>Git-2.52.0-64-bit.exe</code>报错，回退到版本<code>Git-2.40.0-64-bit.exe</code>后拉取大文件成功。
+<h2 id="_6">依赖的大文件仓库</h2>
+<ul>
+<li>MinGit-2.40.0-busybox-64-bit.zip
+ <a href="https://github.com/git-for-windows/git/releases/tag/v2.40.0.windows.1">下载地址</a> </li>
+</ul>
+<h2 id="_7">参考</h2>
+<ul>
+<li>
+<p><a href="https://www.cnblogs.com/88223100/p/How-do-I-store-large-Git-files.html">如何存储 Git 大文件？</a> </p>
+</li>
+<li>
+<p><a href="https://help.aliyun.com/zh/yunxiao/user-guide/how-to-use-git-lfs">如何使用 Git LFS</a></p>
+</li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

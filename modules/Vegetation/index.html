@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Vegetation(植被)模块说明文档 - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Vegetation(\u690d\u88ab)\u6a21\u5757\u8bf4\u660e\u6587\u6863";
+        var mkdocs_page_input_path = "modules/Vegetation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Vegetation(植被)模块说明文档</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/modules/Vegetation.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="vegetation">Vegetation(植被)模块说明文档</h1>
+<h1 id="basevegetationactor">BaseVegetationActor 植被物理模拟模块说明文档</h1>
+<ul>
+<li><a href="#1-%E6%A8%A1%E5%9D%97%E6%A6%82%E8%BF%B0">1. 模块概述</a></li>
+<li><a href="#2-%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1%E8%AF%B4%E6%98%8E">2. 详细设计说明</a></li>
+<li><a href="#21-%E6%A4%8D%E8%A2%AB%E7%89%A9%E7%90%86%E5%8F%82%E6%95%B0%E7%B3%BB%E7%BB%9Ffspringbasedvegetationparameters">2.1 植被物理参数系统（FSpringBasedVegetationParameters）</a></li>
+<li><a href="#22-%E9%AA%A8%E9%AA%BC%E7%89%A9%E7%90%86%E5%BB%BA%E6%A8%A1fskeletonbone-fskeletonjoint">2.2 骨骼物理建模（FSkeletonBone, FSkeletonJoint）</a></li>
+<li><a href="#23-%E6%A4%8D%E8%A2%AB%E5%9F%BA%E7%B1%BBabasevegetationactor">2.3 植被基类（ABaseVegetationActor）</a></li>
+<li><a href="#24-%E5%BC%B9%E7%B0%A7%E6%A8%A1%E6%8B%9F%E7%BB%84%E4%BB%B6uspringbasedvegetationcomponent">2.4 弹簧模拟组件（USpringBasedVegetationComponent）</a></li>
+<li><a href="#3-%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95%E8%AF%A6%E8%A7%A3">3. 使用方法详解</a></li>
+<li><a href="#4-%E6%8A%80%E6%9C%AF%E6%9C%BA%E5%88%B6%E4%B8%8E%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">4. 技术机制与注意事项</a></li>
+</ul>
+<hr>
+<h2 id="1">1. 模块概述</h2>
+<p>本模块用于人车模拟器中的植物物理动画控制，结合弹簧力学与骨骼动力学建模，实现植物对象（如草、树枝）的自然运动模拟。</p>
+<p>该模块主要由以下 4 个核心文件组成：</p>
+<ul>
+<li><code>BaseVegetationActor.h</code> / <code>.cpp</code></li>
+<li><code>SpringBasedVegetationComponent.h</code> / <code>.cpp</code></li>
+</ul>
+<p>其功能包括植被弹簧参数建模、骨架结构描述、动力学求解、碰撞反馈与编辑器交互支持。</p>
+<hr>
+<h2 id="2">2. 详细设计说明</h2>
+<h3 id="21-fspringbasedvegetationparameters">2.1 植被物理参数系统（FSpringBasedVegetationParameters）</h3>
+<p>该结构体描述了植被动画模拟中核心的弹簧参数，定义于 <code>BaseVegetationActor.h</code>。主要字段包括：</p>
+<ul>
+<li><code>BaseSpringStrength</code>：基础弹簧强度。</li>
+<li><code>MinSpringStrength</code>：最小弹簧强度，用于限制。</li>
+<li><code>Alpha</code> / <code>Beta</code>：角速度积分参数，控制阻尼效果。</li>
+<li><code>Gravity</code>：植被受力方向。</li>
+<li><code>HorizontalFalloff</code> / <code>VerticalFalloff</code>：弹簧力随距离的衰减。</li>
+<li><code>CollisionForceParameter</code> / <code>CollisionForceMinVel</code>：碰撞触发机制参数。</li>
+<li><code>Skeleton</code>：包含骨骼结构的数组，用于建立物理模拟结构。</li>
+</ul>
+<p>参数可以通过编辑器或运行时蓝图接口设置。</p>
+<h3 id="22-fskeletonbone-fskeletonjoint">2.2 骨骼物理建模（FSkeletonBone, FSkeletonJoint）</h3>
+<p>定义于 <code>SpringBasedVegetationComponent.h</code>，构成物理弹簧网络的基础单位。</p>
+<ul>
+<li><code>FSkeletonBone</code>：表示每节骨骼的物理属性（质量、长度、质心位置）。</li>
+<li><code>FSkeletonJoint</code>：描述骨骼连接关系（JointId、ParentId、位置、旋转等）。</li>
+</ul>
+<p>这些结构在组件初始化时用于构建拓扑结构与刚体质量矩阵。</p>
+<h3 id="23-abasevegetationactor">2.3 植被基类（ABaseVegetationActor）</h3>
+<p>该类继承自引擎的 <code>AActor</code>，主要职责：</p>
+<ul>
+<li>维护并提供 <code>FSpringBasedVegetationParameters</code> 的管理接口。</li>
+<li>支持蓝图接口，如 <code>SetParametersToComponent()</code>、<code>GetParametersFromComponent()</code>。</li>
+<li>在 <code>BeginPlay()</code> 时自动初始化组件与参数同步。</li>
+<li>通过绑定的 <code>USpringBasedVegetationComponent</code> 实现动态控制。</li>
+</ul>
+<h3 id="24-uspringbasedvegetationcomponent">2.4 弹簧模拟组件（USpringBasedVegetationComponent）</h3>
+<p>该组件定义了完整的物理动画系统，核心职责包括：</p>
+<ul>
+<li>通过旋转矩阵与惯性张量推进骨骼角动量与姿态。</li>
+<li>实现角速度更新、姿态积分（如角动量守恒、阻尼恢复力等）。</li>
+<li>处理外部碰撞信息（Capsule、车辆等），并添加外力反应。</li>
+<li>通过 Tick 每帧推进物理求解，处理多个骨骼点联动。</li>
+<li>使用 Eigen 实现矩阵变换、力矩求解、高效模拟。</li>
+</ul>
+<hr>
+<h2 id="3">3. 使用方法详解</h2>
+<ol>
+<li>在场景中放置继承自 <code>ABaseVegetationActor</code> 的蓝图或 C++ 对象。</li>
+<li>通过编辑器或代码设置 <code>SpringParameters</code>。</li>
+<li>保证其包含 <code>USpringBasedVegetationComponent</code>，用于弹簧求解。</li>
+<li>可在运行时动态设置参数并实时刷新模拟效果：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">SpringActor</span><span class="o">-&gt;</span><span class="n">GetParametersFromComponent</span><span class="p">();</span>
+<span class="n">SpringActor</span><span class="o">-&gt;</span><span class="n">SpringParameters</span><span class="p">.</span><span class="n">BaseSpringStrength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1200.0f</span><span class="p">;</span>
+<span class="n">SpringActor</span><span class="o">-&gt;</span><span class="n">SetParametersToComponent</span><span class="p">();</span>
+</code></pre></div>
+<hr>
+<h2 id="4">4. 技术机制与注意事项</h2>
+<ul>
+<li>所有力学运算基于 Eigen 三维向量矩阵库完成。</li>
+<li>姿态更新采用角速度积分方式，避免欧拉角爆炸。</li>
+<li>植被组件默认每帧自动调用 <code>UpdateSkeleton()</code>。</li>
+<li>模拟粒度可控：可通过调整骨骼数量、质量矩阵降低性能开销。</li>
+<li>建议限制 <code>ForceMaxDistance</code> 以避免远程对象影响植被模拟。</li>
+</ul>
+<hr>
+<h2 id="1fspringbasedvegetationparameters">1.植被物理参数系统（FSpringBasedVegetationParameters）</h2>
+<p>该结构体定义在 <code>BaseVegetationActor.h</code>，其作用是统一存储所有控制植被物理行为的可调参数，便于在运行时从组件同步参数、在编辑器中配置或蓝图控制中调整。</p>
+<h3 id="_1">参数说明：</h3>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BaseSpringStrength</code></td>
+<td>float</td>
+<td>弹簧的基础恢复力强度，控制弹性摆动的主力度。</td>
+</tr>
+<tr>
+<td><code>MinSpringStrength</code></td>
+<td>float</td>
+<td>弹簧恢复力的最小阈值，用于避免数值过小导致的抖动或零弹性。</td>
+</tr>
+<tr>
+<td><code>SpringStrengthMulFactor</code></td>
+<td>float</td>
+<td>基于骨骼长度的缩放因子。</td>
+</tr>
+<tr>
+<td><code>Gravity</code></td>
+<td>FVector</td>
+<td>指定的重力方向（默认为向下）。</td>
+</tr>
+<tr>
+<td><code>HorizontalFalloff</code> / <code>VerticalFalloff</code></td>
+<td>float</td>
+<td>水平与垂直方向的衰减参数，用于控制弹力作用范围。</td>
+</tr>
+<tr>
+<td><code>CollisionForceParameter</code></td>
+<td>float</td>
+<td>与动态物体碰撞后，附加外力的计算因子。</td>
+</tr>
+<tr>
+<td><code>CollisionForceMinVel</code></td>
+<td>float</td>
+<td>达到该速度后才会触发碰撞外力反应。</td>
+</tr>
+<tr>
+<td><code>ForceMaxDistance</code></td>
+<td>float</td>
+<td>最大力作用距离，避免远距离对象干扰。</td>
+</tr>
+<tr>
+<td><code>DeltaTimeOverride</code></td>
+<td>float</td>
+<td>可用于替代 Tick 中的 DeltaTime。</td>
+</tr>
+<tr>
+<td><code>Skeleton</code></td>
+<td>TArray<fskeletonjoint></fskeletonjoint></td>
+<td>包含所有骨骼节点的定义。</td>
+</tr>
+</tbody>
+</table>
+<p>这些参数通过组件接口与 Actor 接口双向同步，确保模拟中数值一致。</p>
+<hr>
+<h2 id="2uspringbasedvegetationcomponent">2.弹簧模拟组件（USpringBasedVegetationComponent）</h2>
+<p>定义于 <code>SpringBasedVegetationComponent.h</code> 与 <code>.cpp</code> 中。是实现动态物理模拟的核心模块。继承自 <code>UActorComponent</code>。</p>
+<h3 id="_2">核心成员：</h3>
+<ul>
+<li><code>std::vector&lt;SkeletonNode&gt;</code>：封装每个骨骼点当前的姿态、角速度、力状态。</li>
+<li><code>std::vector&lt;FSkeletonJoint&gt;</code> / <code>FSkeletonBone</code>：构建实际的骨架数据。</li>
+<li><code>std::vector&lt;Eigen::Vector3d&gt;</code>：模拟每一节点的惯性行为。</li>
+<li><code>std::unordered_map</code>：用于管理关节之间的父子拓扑索引。</li>
+</ul>
+<h3 id="tick">Tick 中主要物理流程：</h3>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="n">SkeletonNode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">ComputeExternalForces</span><span class="p">();</span>
+<span class="w">  </span><span class="n">IntegrateAngularVelocity</span><span class="p">();</span><span class="w">     </span><span class="c1">// 欧拉法积分旋转</span>
+<span class="w">  </span><span class="n">UpdateRotationMatrix</span><span class="p">();</span><span class="w">         </span><span class="c1">// 使用 Eigen 计算旋转矩阵</span>
+<span class="w">  </span><span class="n">ApplyDampingAndElasticity</span><span class="p">();</span><span class="w">    </span><span class="c1">// 弹性恢复+阻尼力</span>
+<span class="w">  </span><span class="n">HandleCollisionIfNeeded</span><span class="p">();</span><span class="w">      </span><span class="c1">// 与车辆等碰撞体交互</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="_3">关键算法逻辑：</h3>
+<ul>
+<li><strong>角速度积分</strong>：利用公式 <code>ω += I⁻¹ * τ * Δt</code> 更新角速度（<code>I</code> 为惯性张量，<code>τ</code> 为力矩）。</li>
+<li><strong>旋转更新</strong>：采用矩阵指数或四元数近似实现角度更新，避免万向锁问题。</li>
+<li><strong>碰撞检测</strong>：使用 Unreal 的 Capsule 组件与 Actor 距离判断是否交互，若触发则添加附加力矩。</li>
+</ul>
+<hr>
+<h2 id="3_1">3.使用方法详解</h2>
+<h3 id="_4">蓝图接口说明</h3>
+<ul>
+<li><code>GetParametersFromComponent()</code>：将组件中当前参数拉取至 Actor 的 SpringParameters 属性。</li>
+<li><code>SetParametersToComponent()</code>：将 Actor 中编辑的 SpringParameters 推送至组件，刷新模拟参数。</li>
+</ul>
+<p>在蓝图中可直接调用如下流程：</p>
+<div class="highlight"><pre><span></span><code>事件 BeginPlay
+→ 调用 SetParametersToComponent
+→ 修改 BaseSpringStrength / Gravity 等参数
+→ 调用 GetParametersFromComponent 查看反馈结果
+</code></pre></div></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

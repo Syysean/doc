@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>倾斜模型导入Carla - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u503e\u659c\u6a21\u578b\u5bfc\u5165Carla";
+        var mkdocs_page_input_path = "adv_cesium.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">倾斜模型导入Carla</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/adv_cesium.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="carla">倾斜模型导入Carla</h1>
+<h2 id="_1">导入道路和红绿灯</h2>
+<p>0.将 <a href="https://pan.baidu.com/s/1n2fJvWff4pbtMe97GOqtvQ?pwd=hutb">链接</a> 中的 <font color="#00a6ed">software/cesium/RoadRunner插件.zip</font> 解压到 <font color="#00a6ed">hutb\Unreal\CarlaUE4\Plugins</font> ，运行<code>make launch</code>重启编辑器。</p>
+<p>1.在 <font color="#00a6ed">hutb\Unreal\CarlaUE4\Content\roadrunner</font> 中新建 <font color="#00a6ed">static</font>（放资产）和 <font color="#00a6ed">map</font>（放地图）；</p>
+<p>在编辑器中static目录中右键导入 <font color="#00a6ed">baidutest2test.fbx</font> 。
+导入选项：
+勾选 纹理中 <font color="#00a6ed">反转法线贴图</font> 。</p>
+<p>2.将 <font color="#00a6ed">light.umap</font> 拷贝到 <font color="#00a6ed">hutb\Unreal\CarlaUE4\Content\roadrunner\map</font> 路径下。</p>
+<p>3.在虚幻编辑器中点“文件”菜单中的“将当前关卡另存为”（方便管理，把地图和红绿灯放一块），选择 <font color="#00a6ed">hutb\Unreal\CarlaUE4\Content\roadrunner\map</font> </p>
+<p>4.将 <font color="#00a6ed">light.umap</font> 引入到 <font color="#00a6ed">baidutest2test.umap</font>（虚幻编辑器中点“窗口”菜单中的“关卡”，将<code>内容浏览器</code>中的 <font color="#00a6ed">hutb\Unreal\CarlaUE4\Content\roadrunner\map\light</font> 拖入到关卡窗口中 -&gt; 右键light，修改流送方式-&gt;固定加载）。</p>
+<p>5.将 <font color="#00a6ed">hutb\Unreal\CarlaUE4\Content\Carla\Maps\OpenDrive\baidutest2test.xodr</font> 拷贝到 <font color="#00a6ed">hutb\Unreal\CarlaUE4\Content\roadrunner\map\OpenDrive\baidutest2test.xodr</font> </p>
+<h2 id="hutb">倾斜模型导入 HUTB</h2>
+<p>1.下载并解压 <a href="https://github.com/OpenHUTB/cesium">Cesium for Unreal 插件</a> 到插件目录<code>hutb\Unreal\CarlaUE4\Plugins\CesiumForUnreal</code>下：</p>
+<p><img alt="" src="../img/cesium/plugins.png"></p>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p>只有加载了 Cesium 插件后才能在<code>内容浏览器</code>中看到地图<code>baidutest2test.umap</code>。</p>
+</div>
+<p>2.如果CesiumForUnreal未启用，则在CarlaUE中添加插件</p>
+<blockquote>
+<blockquote>
+<p><img alt="" src="../img/cesium/plugins_menu.png">
+<img alt="" src="../img/cesium/add_plugin.png">
+添加完成后重启引擎。</p>
+</blockquote>
+</blockquote>
+<p>3.添加插件对象到场景中：</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p><img alt="" src="../img/cesium/add_plugin_object.png"> </p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>添加插件对象到场景中：</p>
+<p>从<code>世界大纲视图</code>中选中<code>CesiumGeoreference</code>，其中，原点的纬度<code>Origin Latitude</code>、原点的经度<code>Origin Longitude</code>、原点的高度<code>Origin Height</code>分别设置为
+：<code>28.235238,  112.877178,  0</code></p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p><img alt="" src="../img/cesium/config_parameter.png"></p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>从<code>世界大纲视图</code>中选中<code>Cesium3DTileset</code>：
+<font color="#00a6ed">Source</font> 设置为<code>File:///D:/model1/model1/tileset.json</code>。<br></p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p><img alt="" src="../img/cesium/config_model_path.png"></p>
+</blockquote>
+</blockquote>
+</blockquote>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p>从<a href="https://pan.baidu.com/s/1n2fJvWff4pbtMe97GOqtvQ?pwd=hutb">链接</a> 中的 <font color="#00a6ed">map</font> 文件夹内下载<font color="#00a6ed">中电软件园_cesium_model.zip</font>并解压。这里测试用的是本地路径，也可以用静态资源服务。</p>
+</div>
+<p><a href="https://cloud.tencent.com/developer/article/2206873">去掉</a> <font color="#00a6ed">Keep World Origin Near Camear</font> 勾选。</p>
+<div class="admonition 笔记">
+<p class="admonition-title">笔记</p>
+<p>如果启用<code>Keep World Origin Near Camear</code>选项，在运行态下，世界坐标原点会随着镜头的变化而变化，从而导致所有的actor（非Geo对象）的坐标都产生变化。  一般建议在小场景下，关闭此选项。  该选项的目的是在大场景下，避免对象的坐标值很大，超过UE可以能够存储的精度。</p>
+</div>
+<p>（4.确定 Trees.umap 放到本地文件夹<code>roadrunner/map</code>下，菜单中点击 <font color="#00a6ed">窗口-&gt;关卡</font> ，从 <font color="#00a6ed">内容浏览器</font> 中将 <font color="#00a6ed">Trees.umap</font> 拖进导弹出界面，然后右键 <font color="#00a6ed">Trees</font> ，选择 <font color="#00a6ed">修改流送方法-&gt;固定加载</font> 。）</p>
+<p>（5.在<font color="#00a6ed">世界大纲视图</font>中选中 <font color="#00a6ed">Cesium3DTileset</font> ，将 <font color="#00a6ed">Cesium</font> 中的 <font color="#00a6ed">Mobility</font> 修改为 <font color="#00a6ed">可移动</font> 。）</p>
+<p>（6.添加光源 <font color="#00a6ed">定向光源(DirectionalLight)</font> 、<font color="#00a6ed">指数级高度雾(ExponentialHeightFog)</font>、<font color="#00a6ed">天空大气(SkyAtmosphere)</font>、<font color="#00a6ed">天光(SkyLight)</font>。）</p>
+<p>7.模型在CarlaUE中的场景效果</p>
+<p><img alt="" src="../img/cesium/scene_effect.png"></p>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p>在编辑器中如果运行时出现倾斜摄影模型部分不加载，则使用独立进程运行可全部加载。</p>
+</div>
+<h2 id="_2">倾斜摄影</h2>
+<p>由倾斜摄影osgb转换成3Dtiles格式（cesium可直接使用）。</p>
+<h2 id="_3">导入中电软件园场景</h2>
+<p>1.<a href="../build_windows/">从源代码编译Carla</a>；</p>
+<p>2.导入插件：roadrunner插件（包括RoadRunnerCarlaContent、RoadRunnerCarlaDatasmith、RoadRunnerCarlaIntegration、RoadRunnerDatasmith、RoadRunnerImporter、RoadRunnerMaterials、RoadRunnerRuntime）、Cesium插件；</p>
+<p>3.导入 fbx 地图（导入选项都是默认），默认生成的地图是 <font color="#00a6ed">Content/Carla/Maps/roadbuild</font> ；</p>
+<p>4.根据<a href="./">倾斜模型导入Carla</a>的步骤添加除了建筑以外的其他资产；</p>
+<p>5.导入自己设计的关卡：虚幻编辑器-&gt;窗口-&gt;关卡，从 <font color="#00a6ed">内容浏览器</font> 中将 <font color="#00a6ed">langan.umap</font> 、<font color="#00a6ed">tafficsign.umap</font>、<font color="#00a6ed">Trees1.umap</font>等关卡拖到弹出的 <font color="#00a6ed">关卡</font> 页面，并 <font color="#00a6ed">右键每个关卡-&gt;修改流送方法-&gt;固定加载</font> ；</p>
+<h2 id="_4">打包地图</h2>
+<p>1.参考 <a href="https://zhuanlan.zhihu.com/p/552983835">RoadRunner Scenario+CARLA联合仿真</a> 进行地图打包。</p>
+<p>2.将打包后场景的 <font color="#00a6ed">WindowsNoEditor\CarlaUE4\Content\Carla\Maps\OpenDrive\baidutest2test.xodr</font> 文件拷贝到 <font color="#00a6ed">WindowsNoEditor\CarlaUE4\Content\RoadRunner\map\OpenDrive\baidutest2test.xodr</font> ，否则调用<font color="#00a6ed">client.get_trafficmanager(args.tm_port)</font>会出现<font color="#00a6ed">failed to generate map</font> 的错误。</p>
+<p>3.报警告<font color="#00a6ed">WARNING: requested 30 vehicles, but could only find 0 spawn points</font>，重新运行场景即可。</p>
+<h3 id="_5">相对路径加载资产</h3>
+<ol>
+<li>
+<p>在“世界大纲视图”中搜索 <font color="#00a6ed">FbxScene_baidutest2test</font> ，选中并点击<code>编辑Fbx...</code></p>
+</li>
+<li>
+<p>右键“附加”（字符串-附件加），点击<code>添加引脚</code>由2个输入变成3个。其中 A 为: <font color="#00a6ed">file:///</font> ，B 从<code>项目内容目录</code>连接来，C 为: <font color="#00a6ed">roadrunner/ccsp/tileset.json</font>  </p>
+</li>
+<li>
+<p>右键加一个<code>项目内容目录</code>，连接到<code>附加</code>模块的输入<code>B</code>；</p>
+</li>
+<li>
+<p>在左边“我的蓝图”中新建一个变量，名字为 Cesium3DTileset（cesium）， 右边“细节”中的“变量类型”改变为 <font color="#00a6ed">Cesium3Dtiles -&gt; 对象引用</font></p>
+</li>
+<li>
+<p>右键 <code>获取 Cesium 3DTileset</code>，从<code>Cesium 3DTileset</code>中引出并输入选择 <font color="#00a6ed">SET url</font>（设置 Url），点击菜单中的<code>编译</code>，右边修改“默认值”（浏览）</p>
+</li>
+<li>
+<p><code>事件开始运行</code>向外引出到<code>SET</code></p>
+</li>
+<li>
+<p>问题：蓝图运行时错误："“无访问”正在尝试读取属性 Cesium3DTileset</p>
+<p>因为在 Cesium 瓦片集（Tileset）加载完成前，蓝图就试图对其进行操作</p>
+</li>
+<li>
+<p>问题：不可编辑类默认对象中的此值。</p>
+<p>解决：将 Cesium3DTileset 拖动到不可编辑的地方（保存不了）。</p>
+</li>
+<li>
+<p>报错：图表被连接到外部映射中的对象。</p>
+<p>原因：蓝图中引用了外部的 Cesium3DTileset。</p>
+</li>
+</ol>
+<p><img alt="" src="../img/cesium/bp_settings.jpg"></p>
+<p>选中交通灯，“细节”中的 BoxTrigger、TotalVolume起作用，调整缩放xy。</p>
+<p>调出影响范围的函数</p>
+<p>RoutePlanner证明路口和路是断开的</p>
+<h3 id="_6">程序相对路径加载瓦片</h3>
+<div class="highlight"><pre><span></span><code>File:///D:/hutb/Unreal/CarlaUE4/Content/roadrunner/ccsp/tileset.json
+// this-&gt;Url = TEXT("File:///./roadrunner/ccsp/tileset.json");
+this-&gt;Url = FPaths::Combine(FPaths::ProjectDir(), TEXT("/roadrunner/ccsp/tileset.json"));
+</code></pre></div>
+<p>FPaths::RootDir();// 返回引擎根目录路径（最后包含斜杠<code>/</code>） hutb/Build/engine/ </p>
+<p>FPaths::ProjectDir();    // 工程根目录：D:/hutb/Unreal/CarlaUE4/</p>
+<p>参考<a href="https://community.cesium.com/t/loading-a-packaged-tileset-from-url/42367">链接</a> 。</p>
+<h4 id="_7">源代码分析</h4>
+<p>加载的逻辑位于 <code>hutb\Unreal\CarlaUE4\Plugins\CesiumForUnreal\Source\CesiumRuntime\Private\Cesium3DTileset.cpp</code> 中的：
+</p><div class="highlight"><pre><span></span><code>UE_LOG<span class="o">(</span>LogCesium,<span class="w"> </span>Log,<span class="w"> </span>TEXT<span class="o">(</span><span class="s2">"Loading tileset from URL %s"</span><span class="o">)</span>,<span class="w"> </span>*this-&gt;Url<span class="o">)</span><span class="p">;</span>
+this-&gt;_pTileset<span class="w"> </span><span class="o">=</span><span class="w"> </span>MakeUnique&lt;Cesium3DTilesSelection::Tileset&gt;<span class="o">(</span>
+<span class="w">    </span>externals,
+<span class="w">    </span>TCHAR_TO_UTF8<span class="o">(</span>*this-&gt;Url<span class="o">)</span>,
+<span class="w">    </span>options<span class="o">)</span><span class="p">;</span>
+</code></pre></div>
+<p>记录的日志位于：<code>hutb\Unreal\CarlaUE4\Saved\Logs\</code>，
+</p><div class="highlight"><pre><span></span><code>[2026.03.01-04.29.06:991][869]LogCesium: Loading tileset from URL File:///D:/model1/model1//tileset.json
+</code></pre></div>
+<p>MakeShared（包括用于TUniquePtr的 <a href="https://zhuanlan.zhihu.com/p/433605801">MakeUnique</a> ）：类似于C++中的 std::make_shared ，比直接用普通指针创建效率更高，因为智能指针内存包含两部分，除了数据本身的内存之外，还有一个控制块内存，普通指针创建时，会分别申请两次内存，而使用 MakedShared 只需要进行一次内存申请，因而效率更高。</p>
+<p>MakeUnique 使用给定的参数分配一个类型 T 的新对象并将其作为 TUniquePtr 返回。</p>
+<p>TCHAR_TO_UTF8(const TCHAR*): unicode到utf8的转换</p>
+<h2 id="faq">FAQ</h2>
+<h6 id="vs-2022-engineenginepluginsmarketplacecesiumforunrealsourcethirdpartyincludecesiumgeospatials2cellidh-error-2039-string-std"># VS 2022 编译时 engine\Engine\Plugins\Marketplace\CesiumForUnreal\Source\ThirdParty\include\CesiumGeospatial\S2CellID.h 报错：<code>error 2039: "string": 不是 "std" 的成员</code></h6>
+<blockquote>
+<p>原因：问题源于 VS2019 后的语法检查更加严格，缺少必要的头文件</p>
+<p>解决：增加头文件：
+</p><div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
+</code></pre></div>
+</blockquote>
+<h2 id="_8">参考</h2>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/365834299">Cesium for Unreal快速入门</a></li>
+<li><a href="https://blog.csdn.net/ChaoChao66666/article/details/131569339">Cesium for Unreal 加载本地倾斜摄影</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/552983835">RoadRunner Scenario+CARLA联合仿真</a></li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

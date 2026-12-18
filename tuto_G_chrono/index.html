@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Chrono 集成 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Chrono \u96c6\u6210";
+        var mkdocs_page_input_path = "tuto_G_chrono.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Chrono 集成</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/tuto_G_chrono.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="chrono">Chrono 集成</h1>
+<p>本指南概述了 Chrono 是什么、如何在 Carla 中使用它以及集成中涉及的限制。</p>
+<ul>
+<li><a href="#project_chrono"><strong>Chrono 项目</strong></a></li>
+<li><a href="#using_chrono_on_carla"><strong>在 Carla 上使用 Chrono</strong></a><ul>
+<li><a href="#configuring_the_server">配置服务器</a></li>
+<li><a href="#enabling_chrono_physics">启用 Chrono 物理</a></li>
+</ul>
+</li>
+<li><a href="#limitations"><strong>局限性</strong></a></li>
+</ul>
+<hr>
+<h2 id="chrono_1">Chrono 项目 <span id="project_chrono"></span></h2>
+<p><a href="https://projectchrono.org/">Project Chrono</a> 是一款开源多物理场模拟引擎，它使用基于模板的方法提供高度真实的车辆动力学。Carla 中的集成允许用户在导航地图时利用 Chrono 模板来模拟车辆动力学。</p>
+<hr>
+<h2 id="carla-chrono">在 Carla 上使用 Chrono <span id="using_chrono_on_carla"></span></h2>
+<p>要在 HUTB 中使用 Chrono 集成进行车辆物理仿真，您必须首先使用构建标志构建或启动服务器，然后使用 PythonAPI 为 HUTB 模拟中生成的车辆启用 Chrono。</p>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p>HUTB-Chrono 集成与 <strong>Chrono 版本 6</strong> 兼容。开始之前请确保您的 Chrono 安装兼容。</p>
+</div>
+<h3 id="_1">配置服务器 <span id="configuring_the_server"></span></h3>
+<p>仅当 Carla 服务器使用 Chrono 标签编译时，Chrono 才会工作。</p>
+<p><strong>在从 Carla 的源代码构建版本中</strong>，运行以下命令来启动服务器：</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>launch<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--chrono"</span>
+</code></pre></div>
+<p>上述命令从 Project Chrono 仓库中提取版本 6 的源代码。如果您希望使用自己的 Chrono 安装，请使用以下命令指定 Chrono 源代码的路径：</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>launch<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--chrono --chrono-path &lt;PATH&gt;"</span>
+</code></pre></div>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p>使用上述命令编译后，再运行<code>make launch</code>、<code>make package</code>则编译报错：<code>Unreal\CarlaUE4\Plugins\Carla\CarlaDependencies\include\Eigen\src/Core/util/ForwardDeclarations.h(58): error C4067: 预处理器指令后有意外标记 - 应输入换行符</code>，需要用<code>make launch ARGS="--chrono"</code>，不能用<code>make launch</code>启动，原因不明。</p>
+</div>
+<hr>
+<h3 id="chrono_2">启用 Chrono 物理 <span id="enabling_chrono_physics"></span></h3>
+<p>Chrono 物理是通过 <a href="../python_api/#carlaactor">Actor</a> 类提供的 <code>enable_chrono_physics</code> 方法启用的。除了子步骤和子步骤增量时间的值之外，它还需要三个模板文件和一个基本路径来定位这些文件： </p>
+<ul>
+<li><strong><code>base_path</code>:</strong> 包含模板文件的目录路径。这对于确保从模板文件引用的辅助文件具有用于搜索的公共基本路径是必要的。</li>
+<li><strong><code>vehicle_json</code>:</strong> 相对于 <code>base_path</code>的车辆模板文件 .</li>
+<li><strong><code>tire_json</code>:</strong> 相对于 <code>base_path</code> 的轮胎模板文件。</li>
+<li><strong><code>powertrain_json</code>:</strong> 相对于 <code>base_path</code> 动力总成模板文件。</li>
+</ul>
+<div class="admonition 重要">
+<p class="admonition-title">重要</p>
+<p>仔细检查您的路径。不正确或缺失的路径可能会导致虚幻引擎崩溃。</p>
+</div>
+<p><code>Build/chrono-install/share/chrono/data/vehicle</code> 中提供了适用于不同车辆的各种示例模板文件。阅读 Chrono 工程的<a href="https://api.projectchrono.org/manual_vehicle.html">文档</a> （或参考<a href="https://openhutb.github.io/chrono_doc/chrono/manual_vehicle/">中文文档</a>），了解有关其车辆示例以及如何创建模板的更多信息。</p>
+<p>请参阅下面的示例，了解如何启用 Chrono 物理：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 生成车辆</span>
+<span class="n">vehicle</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">spawn_actor</span><span class="p">(</span><span class="n">bp</span><span class="p">,</span> <span class="n">spawn_point</span><span class="p">)</span>
+
+<span class="c1"># 设置基础路径，后面的模板文件路径都是在这个基础路径下</span>
+<span class="n">base_path</span> <span class="o">=</span> <span class="s2">"D:/work/workspace/carla/Build/chrono-install/data/vehicle/"</span>
+
+<span class="c1"># 设置模板文件路径</span>
+<span class="n">vehicle_json</span> <span class="o">=</span> <span class="s2">"sedan/vehicle/Sedan_Vehicle.json"</span>
+<span class="n">powertrain_json</span> <span class="o">=</span> <span class="s2">"sedan/powertrain/Sedan_SimpleMapPowertrain.json"</span>
+<span class="n">tire_json</span> <span class="o">=</span> <span class="s2">"sedan/tire/Sedan_TMeasyTire.json"</span>
+
+<span class="c1"># 启用 Chrono 物理特性</span>
+<span class="n">vehicle</span><span class="o">.</span><span class="n">enable_chrono_physics</span><span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="mf">0.002</span><span class="p">,</span> <span class="n">vehicle_json</span><span class="p">,</span> <span class="n">powertrain_json</span><span class="p">,</span> <span class="n">tire_json</span><span class="p">,</span> <span class="n">base_path</span><span class="p">)</span>
+</code></pre></div>
+<p>首先进入 <a href="https://pan.baidu.com/s/1n2fJvWff4pbtMe97GOqtvQ?pwd=hutb">网盘</a> 的目录 <code>software/car/fisheye-camera</code> 下载支持chrono的可执行场景。然后可以使用 <a href="https://github.com/OpenHUTB/doc/tree/master/src/examples"><code>PythonAPI/examples</code></a> 中的示例脚本 <a href="https://github.com/OpenHUTB/doc/blob/master/src/examples/manual_control_chrono.py"><code>manual_control_chrono.py</code></a> 尝试 Chrono 物理集成。运行脚本后，按<code>Ctrl + o</code>启用 Chrono。下面显示高速转弯时，方向盘打死会翻车的情况：</p>
+<p><img alt="" src="https://github.com/OpenHUTB/chrono_doc/blob/master/docs/img/chrono/vechile_turnover.gif?raw=true"></p>
+<hr>
+<h3 id="_2">局限性 <span id="limitations"></span></h3>
+<p>此集成不支持碰撞。<strong>当发生碰撞时，车辆将恢复为 Carla 默认物理状态。</strong></p>
+<h2 id="_3">扩展</h2>
+<ul>
+<li><a href="chrono/vehicle_overview.md">Carla 中的 Chrono 实现</a></li>
+<li><a href="chrono/manual_vehicle.md">Chrono 中文文档</a></li>
+<li><a href="https://api.projectchrono.org/9.0.0/tutorial_slides_300.html">Chrono培训PPT</a></li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

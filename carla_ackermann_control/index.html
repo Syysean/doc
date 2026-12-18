@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Carla 阿克曼控制 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Carla \u963f\u514b\u66fc\u63a7\u5236";
+        var mkdocs_page_input_path = "carla_ackermann_control.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Carla 阿克曼控制</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/carla_ackermann_control.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="carla">Carla 阿克曼控制</h1>
+<p><a href="https://github.com/carla-simulator/ros-bridge/tree/master/carla_ackermann_control"><code>carla_ackermann_control</code> 软件包</a> 用于通过阿克曼消息控制 Carla 车辆。该包将 <a href="https://docs.ros.org/en/api/ackermann_msgs/html/msg/AckermannDrive.html">阿克曼消息</a> 转换为 <a href="https://carla.readthedocs.io/en/latest/ros_msgs/#carlaegovehiclecontrolmsg">CarlaEgoVehicleControl</a> 消息。它从 Carla 读取车辆信息，并将该信息传递给基于 Python 的 PID 控制器，调用<code>simple-pid</code>控制器来控制加速度和速度。</p>
+<ul>
+<li><a href="#configuration"><strong>配置</strong></a></li>
+<li><a href="#testing-control-messages"><strong>测试控制消息</strong></a></li>
+<li><a href="#ros-api"><strong>ROS 应用程序接口</strong></a><ul>
+<li><a href="#subscriptions">订阅</a></li>
+<li><a href="#publications">发布</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="_1">配置 <span id="configuration"></span></h3>
+<p>使用 ROS 1 和 ROS 2 时，可以在 <a href="https://github.com/carla-simulator/ros-bridge/blob/master/carla_ackermann_control/config/settings.yaml">配置文件</a> 中初始设置参数，也可以在运行时通过 ROS 1 中的 ROS <a href="https://wiki.ros.org/dynamic_reconfigure">动态重新配置</a> 来设置参数。</p>
+<hr>
+<h3 id="_2">测试控制消息 <span id="testing-control-messages"></span></h3>
+<p>通过主题 <code>/carla/&lt;ROLE NAME&gt;/ackermann_cmd</code> 向汽车发送命令来测试设置。例如，通过运行以下命令以 10 米/秒的速度移动参与者名称为<code>ego_vehicle</code>的自主车辆：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># ROS 1</span>
+rostopic<span class="w"> </span>pub<span class="w"> </span>/carla/ego_vehicle/ackermann_cmd<span class="w"> </span>ackermann_msgs/AckermannDrive<span class="w"> </span><span class="s2">"{steering_angle: 0.0, steering_angle_velocity: 0.0, speed: 10, acceleration: 0.0, jerk: 0.0}"</span><span class="w"> </span>-r<span class="w"> </span><span class="m">10</span>
+
+<span class="c1"># ROS 2</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/carla/ego_vehicle/ackermann_cmd<span class="w"> </span>ackermann_msgs/AckermannDrive<span class="w"> </span><span class="s2">"{steering_angle: 0.0, steering_angle_velocity: 0.0, speed: 10, acceleration: 0.0, jerk: 0.0}"</span><span class="w"> </span>-r<span class="w"> </span><span class="m">10</span>
+</code></pre></div>
+<p>或者让车辆向前移动，同时转弯 1.22 弧度的角度：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># ROS 1</span>
+rostopic<span class="w"> </span>pub<span class="w"> </span>/carla/ego_vehicle/ackermann_cmd<span class="w"> </span>ackermann_msgs/AckermannDrive<span class="w"> </span><span class="s2">"{steering_angle: 1.22, steering_angle_velocity: 0.0, speed: 10, acceleration: 0.0, jerk: 0.0}"</span><span class="w"> </span>-r<span class="w"> </span><span class="m">10</span>
+
+<span class="c1"># ROS 2</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/carla/ego_vehicle/ackermann_cmd<span class="w"> </span>ackermann_msgs/AckermannDrive<span class="w"> </span><span class="s2">"{steering_angle: 1.22, steering_angle_velocity: 0.0, speed: 10, acceleration: 0.0, jerk: 0.0}"</span><span class="w"> </span>-r<span class="w"> </span><span class="m">10</span>
+</code></pre></div>
+<hr>
+<h3 id="ros">ROS 应用程序接口 <span id="ros-api"></span></h3>
+<h4 id="_3">订阅 <span id="subscriptions"></span></h4>
+<table>
+<thead>
+<tr>
+<th>主题</th>
+<th>类型</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/carla/&lt;ROLE NAME&gt;/ackermann_cmd</code></td>
+<td><a href="https://docs.ros.org/en/api/ackermann_msgs/html/msg/AckermannDrive.html">ackermann_msgs.AckermannDrive</a></td>
+<td>转向命令的 <strong>订阅者</strong></td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<h4 id="_4">发布 <span id="publications"></span></h4>
+<table>
+<thead>
+<tr>
+<th>主题</th>
+<th>类型</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/carla/&lt;ROLE NAME&gt;/ackermann_control/control_info</code></td>
+<td><a href="https://carla.readthedocs.io/en/latest/ros_msgs/#egovehiclecontrolinfomsg">carla_ackermann_control.EgoVehicleControlInfo</a></td>
+<td>控制器内使用的当前值（对于调试有用）</td>
+</tr>
+</tbody>
+</table>
+<p><br></p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

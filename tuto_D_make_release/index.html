@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>如何发布 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u5982\u4f55\u53d1\u5e03";
+        var mkdocs_page_input_path = "tuto_D_make_release.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">如何发布</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/tuto_D_make_release.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1">如何发布</h1>
+<blockquote>
+<p><em>本文档适用于想要发布新版本的开发人员。</em></p>
+</blockquote>
+<div class="admonition 笔记">
+<p class="admonition-title">笔记</p>
+<p>已发布的服务：<a href="https://openhutb.github.io/carla_cpp/dir_b14cdd661f9a7048a44f1771cd402401.html">Carla C++ 文档</a> 、<a href="https://openhutb.github.io/neuro/">神经网络原理</a> 、<a href="http://172.21.108.56:8080/">车辆信息可视化内网访问</a> 、<a href="http://172.21.108.56">场景像素流</a>  、<a href="http://172.21.108.56:8080/">Jenkins 8080</a> 。</p>
+</div>
+<ol>
+<li>
+<p><strong>确保内容是最新的。</strong><br>
+   请参阅 <a href="../tuto_D_contribute_assets/">升级内容</a>。</p>
+</li>
+<li>
+<p><strong>必要时增加 Carla 版本。</strong><br>
+   增加以下文件中的版本： <em>DefaultGame.ini</em>, <em>Carla.uplugin</em>,
+   <em>setup.py</em>, <em>ContentVersions.txt</em> 。Grep 查看当前版本，以确保您不会错过任何参考。</p>
+</li>
+<li>
+<p><strong>清除 CHANGELOG.md。</strong><br>
+   确保变更日志是最新的，必要时重写并重新组织；考虑哪些项目对用户来说更重要。</p>
+</li>
+<li>
+<p><strong>提交更改并添加新标签。</strong><br>
+   提交所有更改后，添加一个新标签 <code>git tag -a X.X.X</code>
+   （用最新版本替换 <code>X.X.X</code> ）。 添加此版本的变更日志作为标签消息。</p>
+</li>
+<li>
+<p><strong>标签内容仓库。</strong><br>
+   在确切的提交处将类似的标签添加到内容存储库，如 <em>ContentVersions.txt</em> 中。</p>
+</li>
+<li>
+<p><strong>推送更改。</strong><br>
+   将所有更改推送到两个存储库，以推送您可能需要使用
+   <code>git push --tags</code> 的标签。如有必要，创建拉取请求。</p>
+</li>
+<li>
+<p><strong>编辑 GitHub 版本。</strong><br>
+   转到 <a href="https://github.com/carla-simulator/carla/releases">GitHub 发布</a> 并在新创建的标签之上创建一个新版本。等到 Jenkins 完成发布最新版本的构建，并将下载链接添加到新创建的版本。</p>
+</li>
+</ol>
+<p>对应的发布日志位于 <a href="../changelog/">CHANGELOG</a> 。</p>
+<h2 id="_2">发布像素流</h2>
+<ul>
+<li><a href="../ue/pixel_streaming/">像素流</a></li>
+</ul>
+<h2 id="_3"><a href="../dev/hutb_release/">下载发行版的可执行程序</a></h2>
+<h2 id="_4"><a href="https://blog.csdn.net/zl834205311/article/details/125905705">发布可执行游戏</a></h2>
+<ul>
+<li>安装<code>pyinstaller</code>：
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pyinstaller
+</code></pre></div>
+或安装图形窗口打包工具：
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>auto-py-to-exe
+</code></pre></div>
+然后运行<code>auto-py-to-exe</code>。</li>
+</ul>
+<h2 id="carla">发布带Carla插件的虚幻编辑器</h2>
+<p>1.参考 <a href="../build_windows/">Windows 下的构建</a> 进行带Carla插件的虚幻编辑器的构建；</p>
+<p>2.发布安装版本
+参考<a href="https://github.com/chiefGui/ue-from-source?tab=readme-ov-file#step-by-step-1">链接</a> 进行虚幻引擎的发布。</p>
+<p>3.使用 Visual Studio 打开 <code>UE4.shn</code> 。</p>
+<p>4.在右侧边栏，您应该会看到一个<code>解决方案资源管理器</code>面板。展开<code>Programs</code>文件夹并找到<code>AutomationTool</code>项目（<code>Engine\Source\Programs\AutomationTool</code>）：
+<img alt="Image" src="../img/ue/AutomationTool.png"></p>
+<p>5.右键单击它并选择<code>生成(Build)</code>，应该很快。</p>
+<p>6.运行安装软件的构建脚本：（如果没有）安装 <a href="https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk">Windows 10 SDK</a> ;</p>
+<p>将文件 <a href="https://github.com/OpenHUTB/doc/tree/master/src/bat/GenerateInstalledBuild.bat"><code>GenerateInstalledBuild.bat</code></a> 拷贝到虚幻引擎源代码的根目录，然后点击运行。</p>
+<p>如果一切顺利，您应该会看到<code>LocalBuilds</code>与该文件夹处于同一级别的<code>Engine</code>文件夹，并且控制台中没有错误。(还包括一个 InstalledDDC 文件夹：DerivedDataCache)。</p>
+<p>或者到虚幻引擎源代码主目录中运行下面命令：
+</p><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>Engine<span class="se">\B</span>inaries<span class="se">\D</span>otNET
+AutomationTool.exe<span class="w"> </span>BuildGraph<span class="w"> </span>-target<span class="o">=</span><span class="s2">"Make Installed Build Win64"</span><span class="w"> </span>-script<span class="o">=</span>Engine/Build/InstalledEngineBuild.xml<span class="w"> </span>-set:HostPlatformOnly<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<ul>
+<li>
+<p>运行<code>`GenerateInstalledBuild.bat</code>时从报错日志中发现的错误：
+</p><div class="highlight"><pre><span></span><code>ERROR: Visual Studio 2017 must be installed in order to build this target.
+</code></pre></div>
+解决：下载 <a href="https://pan.baidu.com/s/1n2fJvWff4pbtMe97GOqtvQ?pwd=hutb">链接</a> 的<code>software/Build Binary</code>中的 <code>vs_Community_2017.exe</code> 或 <code>3d5_VisualStudio20171509.rar</code>进行安装。
+</li>
+<li>
+<p>运行<code>`GenerateInstalledBuild.bat</code>时候报错：
+</p><div class="highlight"><pre><span></span><code>Unable to find installation of PDBCOPY.EXE
+</code></pre></div>
+解决：参考 <a href="https://pan.baidu.com/s/1n2fJvWff4pbtMe97GOqtvQ?pwd=hutb">链接</a> 的<code>software/Build Binary</code>目录 或者 <a href="https://arenas0.com/2018/12/03/UE4_Learn_Build_Binary/">链接</a> 从 <a href="https://pan.baidu.com/s/1Y0PQeHCMQh7Ln12d_p_Rzw">百度网盘</a> 下载<code>X64 Debuggers And Tools-x64_en-us.msi</code>安装。
+</li>
+<li>
+<p>无法启动
+</p><div class="highlight"><pre><span></span><code>无法启动此程序，因为计算机中丢失XINPUT1_3.dll。尝试重新安装该程
+</code></pre></div>
+解决：参考 <a href="http://www.codefaq.cn/category/Windows/">链接</a> 安装 DirectX Redist (June 2010)。
+</li>
+</ul>
+<h2 id="_5">设计</h2>
+<p>参考<a href="https://baike.baidu.com/item/BeamNG%E8%B5%9B%E8%BD%A6/18880401">BeamNG</a></p>
+<h2 id="_6">自定义发布</h2>
+<h3 id="hutb-pythonapi-pypi"><a href="https://packaging.python.org/en/latest/guides/distributing-packages-using-setuptools/#uploading-your-project-to-pypi">发布 hutb PythonAPI到 PyPi</a></h3>
+<ol>
+<li>注册pypi账号，并激活。</li>
+</ol>
+<p>创建一个 PyPI <a href="https://pypi.org/help/#apitoken">API 令牌</a> ，以便能够安全地上传您的项目。</p>
+<p>转到 https://pypi.org/manage/account/#api-tokens 并创建一个新的 API 令牌；不要将其范围限制在特定项目中，因为您正在创建一个新项目。</p>
+<p>在复制并保存令牌之前请勿关闭页面 - 您将不会再看到该令牌。</p>
+<p>在$HOME/.pypirc文件中加入：
+</p><div class="highlight"><pre><span></span><code><span class="o">[</span>pypi<span class="o">]</span>
+<span class="w">  </span><span class="nv">username</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>__token__
+<span class="w">  </span><span class="nv">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>pypi-AgEIcHlwaS5*******************
+</code></pre></div>
+<ol>
+<li>生成可发布的whl文件
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>PythonAPI<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--chrono"</span>
+</code></pre></div></li>
+<li>发布到 <a href="https://pypi.org/project/hutb/">PyPi</a> ：
+<div class="highlight"><pre><span></span><code><span class="c1"># 删除文件 carla/PythonAPI/carla/dist/hutb-1.0.0-py3.7-win-amd64.egg</span>
+pip<span class="w"> </span>install<span class="w"> </span>twine
+twine<span class="w"> </span>upload<span class="w"> </span>dist/*<span class="w">  </span><span class="c1"># 需要使用PyPi的Token</span>
+</code></pre></div>
+报错：
+<div class="highlight"><pre><span></span><code>ERROR    InvalidDistribution: Metadata is missing required fields: Name, Version.
+         Make sure the distribution includes the files where those fields are specified, and is using a supported Metadata-Version: 1.0, 1.1, 1.2, 2.0, 2.1, 2.2.
+</code></pre></div>
+检查：
+<div class="highlight"><pre><span></span><code>twine<span class="w"> </span>check<span class="w"> </span>dist/*
+</code></pre></div>
+通过解压<code>PythonAPI\carla\dist\hutb-2.2-cp310-cp310-win_amd64.whl</code>发现：元数据版本<code>Metadata-Version</code>为2.4，不在支持的版本之列。</li>
+</ol>
+<p>解决：将 3.9~3.13 版本的whl文件用7zip打开，并编辑（F4）<code>hutb-2.2.dist-info\METADATA</code>，将<code>Metadata-Version</code>改为2.2，然后保存。</p>
+<hr>
+<h3 id="pip">pip 连接服务端时自动安装模拟器</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>hutb<span class="se">\P</span>ythonAPI<span class="se">\c</span>arla
+python<span class="w"> </span>setup.py<span class="w"> </span>build
+<span class="c1"># python setup.py install</span>
+<span class="c1"># 创建一个链接指向你的本地项目目录，修改代码后直接生效，无需重新安装</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+<span class="c1"># python setup.py develop</span>
+<span class="c1"># pip install dist\hutb-2.9.16-cp310-cp310-win_amd64.whl</span>
+pip<span class="w"> </span>uninstall<span class="w"> </span>hutb<span class="w"> </span>-y
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>show<span class="w"> </span>hutb
+<span class="c1"># 在连接时进行下载</span>
+<span class="nv">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>carla.Client<span class="o">(</span>args.host,<span class="w"> </span>args.port<span class="o">)</span>
+<span class="c1"># 测试用用例：</span>
+python<span class="w"> </span>..<span class="se">\u</span>til<span class="se">\c</span>onfig.py<span class="w"> </span>-l
+</code></pre></div>
+<hr>
+<h3 id="mkdocs">发布自定义 mkdocs</h3>
+<ul>
+<li>
+<p>打包并发布
+   </p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/OpenHUTB/mkdocs.git
+<span class="nb">cd</span><span class="w"> </span>mkdocs
+pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'build&lt;0.10.0'</span>
+<span class="c1"># 修mkdocs代码改后，将 `mkdocs\__init__.py` 中的版本号+1：</span>
+python<span class="w"> </span>-m<span class="w"> </span>build
+twine<span class="w"> </span>upload<span class="w"> </span>dist/*
+<span class="c1"># 用户名为`__token__`，密码为token。</span>
+</code></pre></div>
+</li>
+<li>
+<p>开发 hutb-doc
+   </p><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>mkdocs
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>--force-reinstall
+</code></pre></div>
+</li>
+<li>
+<p>上传提示代理报错：
+   </p><div class="highlight"><pre><span></span><code>requests.exceptions.ProxyError: HTTPSConnectionPool(host='upload.pypi.org', port=443): Max retries exceeded with url: /legacy/ (Caused by ProxyError('Unable to connect to proxy', SSLError(SSLZeroReturnError(6, 'TLS/SSL connection has been closed (EOF) (_ssl.c:1149)'))))
+</code></pre></div>
+   解决：关闭系统代理即可解决。
+</li>
+<li>
+<p>上传，出现权限不够等错误注意 mkdocs 版本号+1，需要修改 <a href="https://github.com/OpenHUTB/mkdocs/blob/master/mkdocs/__init__.py">__init__.py</a> 。：
+   </p><div class="highlight"><pre><span></span><code><span class="c1"># 如果报错 requests.exceptions.ChunkedEncodingError: ('Connection broken: IncompleteRead(13780 bytes read, 8681 more expected)', IncompleteRead(13780 bytes read, 8681 more expected))</span>
+twine<span class="w"> </span>upload<span class="w"> </span>dist/*<span class="w"> </span>--repository-url<span class="w"> </span>https://pypi.org/project/hutb-doc/
+</code></pre></div>
+</li>
+<li>
+<p>如果出现 twine 命令找不到的问题：<code>twine : The term 'twine' is not recognized as the name of a cmdlet, function, script file, or operable program.</code></p>
+</li>
+</ul>
+<p>解决：pip 安装解决不了，可以使用本地twine.exe的绝对路径，比如：<code>C:\Users\Administrator\.conda\envs\ppt2pdf\Scripts\twine.exe upload dist/*</code>。</p>
+<p>注意：使用 Python 3.7 上传时会报错：
+   </p><div class="highlight"><pre><span></span><code>ERROR    InvalidDistribution: Metadata is missing required fields: Name, Version.
+      Make sure the distribution includes the files where those fields are specified, and is using a supported
+      Metadata-Version: 1.0, 1.1, 1.2, 2.0, 2.1, 2.2.
+</code></pre></div>
+  解决：需要使用高版本 Python，比如 Python 3.8.20。
+<ul>
+<li>
+<p>使用方法：
+   </p><div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>hubt-doc<span class="w"> </span>-i<span class="w"> </span>https://pypi.org/simple
+</code></pre></div>
+</li>
+<li>
+<p><a href="../dev/mkdocs/">mkdocs 详细说明</a>。</p>
+</li>
+</ul>
+<h3 id="_7">缩短链接</h3>
+<p>使用 <a href="https://tinyurl.com/app/my-urls">tinyurl</a> 缩短文件的长链接，比如 <a href="tinyurl.com/ohutb">tinyurl.com/ohutb</a> 指向 <a href="https://tiny.carla.org/carla-0-9-15-windows">carla-0-9-15</a> 。</p>
+<h3 id="_8">加速页面访问</h3>
+<p><a href="https://dash.cloudflare.com/">cloudflare</a> 全球页面加速访问。</p>
+<h3 id="_9">发布镜像</h3>
+<ul>
+<li><a href="https://wiki.eryajf.net/pages/5baf0a/#%E5%89%8D%E8%A8%80">利用GitHub Actions自动构建项目的docker镜像并发布到DockerHub</a></li>
+</ul>
+<h3 id="_10">发布到商城</h3>
+<p><a href="https://www.reddit.com/r/unrealengine/comments/w7ndj9/are_plugins_able_to_append_tooverwrite_engine/">讨论是否可以发布修改代码的插件</a></p>
+<p>Baidunet Disk Download Link: https://pan.baidu.com/s/1hFngmeAvyUulsiI-JlNHuA?pwd=hutb</p>
+<p>A simulator and scene editor for autonomous driving.</p>
+<h3 id="gitee">发布到gitee</h3>
+<p><a href="../dev/gitee/">解决上传出熬过100M大文件的问题</a> 。</p>
+<h3 id="huggingface">发布到 huggingface</h3>
+<p></p><div class="highlight"><pre><span></span><code><span class="c1"># 添加远程仓库链接</span>
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>huggingface<span class="w"> </span>https://huggingface.co/datasets/OpenHUTB/Content.git
+git<span class="w"> </span>push<span class="w"> </span>huggingface
+<span class="c1"># 配置 Token</span>
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">"huggingface_hub[cli]"</span>
+huggingface-cli<span class="w"> </span>login
+</code></pre></div>
+注意：不能使用用户名密码进行推送，配置Token方法：
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>xet<span class="w"> </span>install
+git<span class="w"> </span>clone<span class="w"> </span>https://huggingface.co/datasets/OpenHUTB/hutb
+git<span class="w"> </span>add<span class="w"> </span>hutb.zip
+<span class="c1"># git lfs ls-files</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"init"</span>
+git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>origin<span class="w">  </span>https://OpenHUTB:&lt;token&gt;@huggingface.co/datasets/OpenHUTB/hutb
+<span class="c1"># git remote set-url origin https://&lt;user_name&gt;:&lt;token&gt;@huggingface.co/&lt;repo_path&gt;</span>
+git<span class="w"> </span>push
+</code></pre></div>
+<h3 id="_11"><a href="https://blog.csdn.net/csdn_ad986ad/article/details/135417415">发布到微软商城</a></h3>
+<p><a href="https://blog.csdn.net/dounick/article/details/105643285"><strong>对hutb_downloader.exe进行签名</strong></a> 。</p>
+<ol>
+<li>
+<p>打开操作系统的 <a href="https://blog.csdn.net/2301_77171572/article/details/146528815">开发者选项</a> 。</p>
+</li>
+<li>
+<p>双击安装<code>.pfx</code>证书，必须放入<code>本地计算机</code>（而不是<code>当前用户</code>）的“受信任的根证书颁发机构”，然后选择<code>将所有的证书都放入下列存储(P)</code>-&gt;<code>受信任的根证书颁发机构</code>。</p>
+</li>
+</ol>
+<p>确认 makeappx.exe 是否存在，比如：
+</p><div class="highlight"><pre><span></span><code>C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64
+</code></pre></div>
+<p>问题：
+</p><div class="highlight"><pre><span></span><code>包 URL 应以 https:// 开头，并且应指向版本控制、可下载的包。
+</code></pre></div>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/29736004658">自签名</a></li>
+<li><a href="https://www.cnblogs.com/oboth-zl/p/17638705.html">使用MSIX Packaging Tool工具修改msix程序包</a></li>
+</ul>
+<h3 id="git">自定义最小化 git</h3>
+<p>使用 <a href="https://github.com/git-for-windows/git/releases/download/v2.40.0-rc1.windows.1/PortableGit-2.40.0-rc1-64-bit.7z.exe">2.40便携版</a> 进行瘦身：
+测试命令：
+</p><div class="highlight"><pre><span></span><code><span class="c1">rem 第一次</span>
+.\git clone https://OpenHUTB:T8w6TYB_r71gGTP3A02B@git.code.tencent.com/OpenHUTB/lfs_demo.git  <span class="p">&amp;&amp;</span>  <span class="k">cd</span> lfs_demo  <span class="p">&amp;&amp;</span> D:\hutb\git\bin\git.exe lfs pull  <span class="p">&amp;&amp;</span> <span class="k">cd</span> ..
+<span class="c1">rem 后面每次</span>
+<span class="k">del</span> /q lfs_demo\*.*  <span class="p">&amp;&amp;</span> <span class="k">rd</span> /s /q <span class="s2">"lfs_demo"</span>  <span class="p">&amp;&amp;</span> .\git clone https://OpenHUTB:T8w6TYB_r71gGTP3A02B@git.code.tencent.com/OpenHUTB/lfs_demo.git  <span class="p">&amp;&amp;</span>  <span class="k">cd</span> lfs_demo  <span class="p">&amp;&amp;</span> D:\hutb\git\bin\git.exe lfs pull  <span class="p">&amp;&amp;</span> <span class="k">cd</span> ..
+</code></pre></div>
+原来有314M，
+删除技巧：
+<ol>
+<li>一个目录下的dll全部删除，把运行拉取大文件缺少的dll留下；</li>
+<li>exe文件使用二分法进行删除</li>
+<li>其他文本文件尽量全删除</li>
+</ol>
+<p>获得的<a href="https://gitee.com/OpenHUTB/sw/releases/download/up/git_min.zip">最小化git</a> 。</p>
+<p>!!! 注意：
+   MinGit-2.40.0-rc1-busybox-32-bit.zip 没有git-lfs功能</p>
+<p>其他尝试：</p>
+<p>下载源码：
+</p><div class="highlight"><pre><span></span><code><span class="c1">rem 下载</span>
+powershell -Command <span class="s2">"(New-Object System.Net.WebClient).DownloadFile('https://github.com/git/git/archive/refs/tags/v2.40.3.zip', 'git_v2.40.3.zip')"</span>
+<span class="c1">rem 解压</span>
+powershell -Command <span class="s2">"Expand-Archive 'git_v2.40.3.zip' -DestinationPath '.' -Force"</span>
+<span class="k">cd</span> git-2.40.3
+</code></pre></div>
+<ul>
+<li>
+<p><a href="https://github.com/git-for-windows/git/releases">包含windows补丁的git</a> 。</p>
+</li>
+<li>
+<p>安装<a href="https://gitforwindows.org/#download-sdk">Git 的 Windows SDK</a> ，打开它的 <code>git-bash.exe</code>，<code>cd</code>进入 Git 的工作树并运行<code>make</code></p>
+</li>
+<li>
+<p>git-2.40.0-rc1.windows.1、git-2.41.0.windows.3、git-2.46.0-rc1.windows.1.zip 编译不通过。</p>
+</li>
+<li>
+<p>git-2.53.0.windows.2 可以编译通过。</p>
+</li>
+<li>
+<p>使用 PortableGit-2.46.0-rc1-64-bit.7z.exe可以下载大文件</p>
+</li>
+</ul>
+<h2 id="_12">问题</h2>
+<p>点击打包后的文件出现错误：
+</p><div class="highlight"><pre><span></span><code>TypeError: expected str, bytes or os.PathLike object, not _io.BytesIO
+</code></pre></div>
+解决：
+<div class="highlight"><pre><span></span><code><span class="n">pygame</span><span class="o">.</span><span class="n">font</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="n">pygame</span><span class="o">.</span><span class="n">font</span><span class="o">.</span><span class="n">get_default_font</span><span class="p">(),</span> <span class="mi">20</span><span class="p">)</span>
+</code></pre></div>
+获得的字体文件为<code>freesansbold.ttf</code>，最后将字体文件拷贝到和exe文件相同的路径，然后执行即可。
+<ul>
+<li>The following component(s) are required to run this program: Microsoft Visual C++ Runtime</li>
+</ul>
+<p>dll所在路径：C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT*.dll</p>
+<p>解决：vc_redist.x64.exe（位于：C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\14.44.35112）
+</p><div class="highlight"><pre><span></span><code><span class="c1">rem 安装命令</span>
+VC_redist.x64.exe /install /quiet /norestart
+</code></pre></div>
+<h2 id="_13">参考</h2>
+<ul>
+<li><a href="https://natapp.cn/article/config_ini">内网穿透</a></li>
+<li><a href="https://stackoverflow.com/questions/79791079/twine-error-with-recent-setuptools-build-but-previous-ones-fine-invaliddistribu">元数据检查</a></li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

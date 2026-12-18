@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Extended documentation - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Extended documentation";
+        var mkdocs_page_input_path = "ext_docs.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Extended documentation</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/ext_docs.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="extended-documentation">Extended documentation</h1>
+<p>Below, you will find in depth documentation on the many extensive features of CARLA.</p>
+<h2 id="advanced-concepts">Advanced concepts</h2>
+<p><a href="../adv_recorder/"><strong>Recorder</strong></a> — Register the events in a simulation and play it again.<br>
+<a href="../adv_rendering_options/"><strong>Rendering options</strong></a> — From quality settings to no-render or off-screen modes.<br>
+<a href="../adv_synchrony_timestep/"><strong>Synchrony and time-step</strong></a> — Client-server communication and simulation time.<br>
+<a href="../adv_benchmarking/"><strong>Benchmarking Performance</strong></a> — Perform benchmarking using our prepared script.<br>
+<a href="../adv_agents/"><strong>CARLA Agents</strong></a> — Agents scripts allow single vehicles to roam the map or drive to a set destination.<br>
+<a href="../adv_multigpu/"><strong>Multi GPU</strong></a> — Set up the CARLA simulator to use multiple GPUs for processing.</p>
+<h2 id="traffic-simulation">Traffic Simulation</h2>
+<p><a href="../ts_traffic_simulation_overview/"><strong>Traffic Simulation Overview</strong></a> — An overview of the different options available to populate your scenes with traffic.<br>
+<a href="../adv_traffic_manager/"><strong>Traffic Manager</strong></a> — Simulate urban traffic by setting vehicles to autopilot mode.  </p>
+<h2 id="references">References</h2>
+<p><a href="../ref_recorder_binary_file_format/"><strong>Recorder binary file format</strong></a> — Detailed explanation of the recorder file format.<br>
+<a href="../ref_sensors/"><strong>Sensors reference</strong></a> — Everything about sensors and the data they retrieve.  </p>
+<h2 id="custom-maps">Custom Maps</h2>
+<p><a href="../adv_digital_twin/"><strong>Digital Twin Tool</strong></a> — A procedural map generation tool that uses OpenStreetMap data<br>
+<a href="../tuto_M_custom_map_overview/"><strong>Overview of custom maps in CARLA</strong></a> — An overview of the process and options involved in adding a custom, standard sized map. <br>
+<a href="../tuto_M_generate_map/"><strong>Create a map in RoadRunner</strong></a> — How to generate a customs, standard sized map in RoadRunner.<br>
+<a href="../tuto_M_add_map_package/"><strong>Import map in CARLA package</strong></a> How to import a map in a CARLA package.<br>
+<a href="../tuto_M_add_map_source/"><strong>Import map in CARLA source build</strong></a> — How to import a map in CARLA built from source.<br>
+<a href="../tuto_M_add_map_alternative/"><strong>Alternative ways to import maps</strong></a> — Alternative methods to import maps.<br>
+<a href="../tuto_M_manual_map_package/"><strong>Manually prepare map package</strong></a> — How to prepare a map for manual import.<br>
+<a href="../tuto_M_custom_layers/"><strong>Customizing maps: Layered maps</strong></a> — How to create sub-layers in your custom map.<br>
+<a href="../tuto_M_custom_add_tl/"><strong>Customizing maps: Traffic lights and signs</strong></a> — How to add traffic lights and signs to your custom map.<br>
+<a href="../tuto_M_custom_road_painter/"><strong>Customizing maps: Road painter</strong></a> — How to use the road painter tool to change the appearance of the road.
+<a href="../tuto_M_custom_buildings/"><strong>Customizing Maps: Procedural Buildings</strong></a> — Populate your custom map with buildings.<br>
+<a href="../tuto_M_custom_weather_landscape/"><strong>Customizing maps: Weather and landscape</strong></a> — Create the weather profile for your custom map and populate the landscape.<br>
+<a href="../tuto_M_generate_pedestrian_navigation/"><strong>Generate pedestrian navigation</strong></a> — Obtain the information needed for walkers to move around.  </p>
+<h2 id="large-maps">Large Maps</h2>
+<p><a href="../large_map_overview/"><strong>Large maps overview</strong></a> — An explanation of how large maps work in CARLA.<br>
+<a href="../large_map_roadrunner/"><strong>Create a Large Map in RoadRunner</strong></a> — How to create a large map in RoadRunner.<br>
+<a href="../large_map_import/"><strong>Import/Package a Large Map</strong></a> — How to import a large map.  </p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

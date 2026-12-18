@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Tuto content authoring pedestrians - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Tuto content authoring pedestrians";
+        var mkdocs_page_input_path = "tuto_content_authoring_pedestrians.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Tuto content authoring pedestrians</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/tuto_content_authoring_pedestrians.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="-"><a href="https://github.com/carla-simulator/carla/commit/b08f74990c83b145850a0a5cb2ddcdd6bdc8b35d">内容创作 - 行人</a></h1>
+<p>Carla 在 WalkerFactory 蓝图中提供了一套全面开箱即用的行人。用户可以通过自定义行人进行扩展。为3D动画建模人体解剖学非常复杂，超出了本文档的范围。因此，我们向用户推荐替代资源，以学习如何在3D建模应用程序中对人进行建模。本指南介绍如何导入和配置一个完整的三维人体模型，以便在 Carla 使用行人。</p>
+<ul>
+<li><strong><a href="#modeling">建模</a></strong></li>
+<li><strong><a href="#import_to_carla">将行人导入 Carla</a></strong></li>
+<li><strong><a href="#access_by_python">通过 Python API 让你的新行人可以访问</a></strong></li>
+<li><strong><a href="#others">其他</a></strong></li>
+</ul>
+<h2 id="_1">建模 <span id="modeling"></span></h2>
+<p>行人是绑定到关节和骨骼的骨骼层次的几何体的组合。它们应该作为<strong>骨架网格</strong>导入到虚幻引擎中。网格将绑定到骨架定义。有关骨骼定义的信息可以封装在从3D应用程序导出的FBX文件中。 </p>
+<ul>
+<li>
+<p><strong>几何</strong>  </p>
+<p>行人应该有30000到50000个面。这应该包括所有的解剖和衣服。理想情况下，模型应该具有人体尺寸，如果需要，可以在导入后重新缩放。</p>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p>请仔细注意3D应用程序的单位。一些应用程序以米为单位工作，而另一些应用程序以厘米或任意单位工作。</p>
+</div>
+</li>
+<li>
+<p><strong>骨骼层次</strong>  </p>
+<p>骨骼层次应遵循 Carla 的 GEN3 骨骼层次，<a href="https://drive.google.com/file/d/1SYUvH096VxoD_qEMafL9Y4qR5Zhz3IPH/view?usp=sharing">下载模板</a> 以与您自己的模型一起使用。您可以删除人体几何图形并将其替换为您自己的。这将与虚幻引擎中 Carla 的预生成骨骼定义相匹配。</p>
+<p><img alt="" src="../img/tuto_content_authoring_pedestrians/skeletal_hierarchy.jpg"></p>
+</li>
+<li>
+<p><strong>蒙皮和权重绘制</strong>  </p>
+<p>准备 3D 模型以使其正确移动的一部分是确保模型的各个顶点以正确的方式受到骨架中每根骨骼的影响。例如，控制三维参与者手腕的骨骼应该控制手和手腕的顶点。它应该对前臂稍远的顶点产生轻微影响，但不应该影响肘部附近的任何顶点。因此，您应该使用 3D 应用程序的权重绘制工具来微调每根骨骼对网格的影响。这是一个复杂的过程，我们建议用户参考其他资源以了解有关人类参与者蒙皮和权重绘制的更多信息。</p>
+<p><img alt="" src="../img/tuto_content_authoring_pedestrians/weight_paint_wrist.png"></p>
+</li>
+</ul>
+<h2 id="carla">将行人导入 Carla <span id="import_to_carla"></span></h2>
+<p>完成网格的几何形状并将其绑定到骨架后，您应该将其从 3D 应用程序中以 FBX 格式导出。完成导出后，在 Carla 内容库中找到合适的文件夹位置，然后将 FBX 拖放到内容浏览器中。您可能希望将自定义行人放置在现有行人 <code>内容(Content) &gt; Carla &gt; Static &gt; Pedestrians</code> 旁边。</p>
+<p>在导入选项弹出对话框中，确保选择了<em>骨架网格体(Skeletal Mesh)</em>和<em>导入网格体(Import Mesh)</em>，并且<em>导入内容类型(Import Content Type)</em>设置为<em>几何和蒙皮权重(Geometry and Skinning Weights)</em>。在<em>骨骼(Skeleton)</em>部分，选择 Carla 的预生成骨架定义<em>Skel_GEN3</em>。然后按<em>Import All</em>。</p>
+<p><em>Skel_GEN3</em>定义已指定行人动画。</p>
+<p><img alt="pedestrian_blueprint" src="../img/tuto_content_authoring_pedestrians/pedestrian_import.png"></p>
+<h2 id="python-api">通过 Python API 让你的新行人可以访问 <span id="access_by_python"></span></h2>
+<p>成功将行人导入 Carla 的内容库后，您现在必须通过 API 使行人可用。</p>
+<p><img alt="pedestrian_blueprint" src="../img/tuto_content_authoring_pedestrians/pedestrian_viewport.png"></p>
+<p><strong>1. 新建行人蓝图</strong>。</p>
+<p>导航到现有行人蓝图的位置 <code>内容(Content) &gt; Carla &gt; Blueprints &gt; Walkers</code>。复制 GEN3 蓝图，例如复制 <code>BP_Walker_AB001_G3</code> 并重命名。</p>
+<p><strong>2. 将行人骨架网格绑定到行人蓝图上</strong>。</p>
+<p>双击复制的蓝图以在编辑器中打开它。您需要将蓝图的<em>网格体(Mesh)</em>组件更改为新的行人模型。将刚刚从<code>内容浏览器</code>导入的骨架网格拖放到<em>骨骼网格体(Skeletal Mesh)</em>插槽中。</p>
+<p><img alt="pedestrian_blueprint" src="../img/tuto_content_authoring_pedestrians/pedestrian_BP.png"></p>
+<p>注意：下面的 <code>材质</code>中包含<code>元素0-6</code>，其中 <code>元素0</code>为眼框贴图、 <code>元素1</code>为眼睛贴图 、<code>元素3</code>为皮肤(MI_EuroWHand_MH)、<code>元素4</code>为衣服贴图、<code>元素5</code>为鞋子贴图、<code>元素6</code>为裤子贴图。 </p>
+<p><strong>3. 将行人蓝图添加到蓝图库中</strong></p>
+<blockquote>
+<ol>
+<li>在 <code>内容(Content)/Carla/Blueprint/Walkers</code> 中，打开 <code>WalkereFactory</code> 文件。</li>
+<li>在 <strong><em>Generate Definitions</em></strong> 选项卡中，双击 <strong><em>Walkers</em></strong> 。</li>
+<li>在 <strong><em>细节(Details)</em></strong> 面板中，展开 <strong><em>默认值(Default Value)</em></strong> 部分，并在行人<code>Walker</code>数组中点击<code>+</code>添加一个新元素。 </li>
+<li>填写您行人的 <strong><em>Id</em></strong>(这个是后面PythonAPI调用的Id号) 、类 <strong><em>Class</em></strong>(搜索刚新加入的行人蓝图)、性别<em>Gender</em>、年龄<em>Age</em>、速度<em>Speed</em>(3个元素的数组，分别为：0.0、行走速度0.85、跑步速度3.0)、<code>Generation</code>(设置为3)。</li>
+<li>编译并保存。</li>
+</ol>
+</blockquote>
+<p><img alt="add_pedestrian_link" src="../img/pedestrian/add_pedestrian_link.jpg"></p>
+<p><strong>4. 测试行人</strong>。</p>
+<p>启动 Carla，打开终端 <code>PythonAPI/examples</code> 并运行以下命令：</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>manual_control.py<span class="w"> </span>--filter<span class="w"> </span>walker.pedestrian.0052<span class="w"> </span><span class="c1"># --filter 后的参数中的0051为步骤3中定义的行人Id</span>
+</code></pre></div>
+<p><img alt="add_pedestrian_link" src="../img/pedestrian/control_pedestrian.jpg"></p>
+<h2 id="_2">其他 <span id="others"></span></h2>
+<ul>
+<li><a href="../pedestrian/blueprint/">行人蓝图实现原理</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/717064519">UE5+iphone+MetaHuman数字人流程</a></li>
+<li><a href="https://blog.csdn.net/u012863565/article/details/122228501">动作捕捉和面部捕捉解决方案调研</a></li>
+<li><a href="https://pan.baidu.com/s/1n2fJvWff4pbtMe97GOqtvQ?pwd=hutb">中国人的模型（位于map&gt;chinese目录下）</a></li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

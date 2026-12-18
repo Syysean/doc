@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Linux 系统上的构建 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Linux \u7cfb\u7edf\u4e0a\u7684\u6784\u5efa";
+        var mkdocs_page_input_path = "build_linux.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Linux 系统上的构建</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/build_linux.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="linux">Linux 系统上的构建</h1>
+<p>本指南详细介绍了如何在 Linux 上从源代码构建 Carla。有两个部分。第一部分详细介绍系统要求和所需软件的安装，第二部分详细介绍如何实际构建和运行 Carla。</p>
+<p>构建过程很长（4小时或更长时间）并且涉及多种软件。强烈建议在开始之前完整阅读该指南。</p>
+<div class="admonition 提示">
+<p class="admonition-title">提示</p>
+<p><strong>Ubuntu 24.04 用户</strong>请优先阅读 <a href="../build_linux_Ubuntu24.04/"><strong>Ubuntu 24.04 构建与验证</strong></a>。该文档包含在 24.04 上实测通过的编译器环境搭建（GCC 7.5.0 / LLVM 10）、boost 1.90.0 依赖包、编译运行、OpenGL 启动与常见问题处理；本文保留通用 Linux 构建流程和旧版本 Ubuntu 的依赖说明。</p>
+</div>
+<ul>
+<li><a href="#part-one-prerequisites"><strong>第一部分：先决条件</strong></a><ul>
+<li><a href="#system-requirements">系统要求</a></li>
+<li><a href="#software-requirements">软件要求</a><ul>
+<li><a href="#ubuntu-2404">Ubuntu 24.04</a></li>
+<li><a href="#unreal-engine">虚幻引擎</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#part-two-build-carla"><strong>第二部分：构建 Carla</strong></a><ul>
+<li><a href="#clone-the-carla-repository">克隆 Carla 仓库</a></li>
+<li><a href="#get-assets">获取资产</a></li>
+<li><a href="#set-unreal-engine-environment-variable">设置虚幻引擎环境变量</a></li>
+<li><a href="#build-carla">构建 Carla</a></li>
+<li><a href="#other-make-commands">其他 make 命令</a></li>
+<li><a href="#running-tests">运行测试</a></li>
+<li><a href="#other">其他</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="_1">第一部分：先决条件 <span id="part-one-prerequisites"></span></h2>
+<h3 id="_2">系统要求 <span id="system-requirements"></span></h3>
+<ul>
+<li><strong>Ubuntu 18.04.</strong> Carla 提供对 Ubuntu 16.04 之前版本的支持。<strong>然而</strong>，虚幻引擎需要适当的编译器才能正常工作。下面单独列出了 Ubuntu 18.04 及之前版本的依赖项。确保安装与您的系统相对应的软件。</li>
+<li><strong>130 GB 磁盘空间。</strong> Carla 将占用大约 31 GB，虚幻引擎将占用大约 91 GB，因此需要大约 130 GB 的可用空间来容纳这两个空间以及额外的小型软件安装。</li>
+<li><strong>足够的 GPU。</strong> Carla 的目标是进行真实的模拟，因此服务器至少需要 6 GB GPU，但建议使用 8 GB。强烈建议使用专用 GPU 进行机器学习。 </li>
+<li><strong>两个 TCP 端口和良好的互联网连接。</strong> 默认为 2000 年和 2001 年。确保这些端口未被防火墙或任何其他应用程序阻止。</li>
+</ul>
+<div class="admonition 警告">
+<p class="admonition-title">警告</p>
+<p><strong>如果您要从 Carla 0.9.12 升级到 0.9.13</strong>: 您必须首先将虚幻引擎 4 的 Carla 分支升级到最新版本。有关升级虚幻引擎 4 的详细信息，请参阅 <a href="#unreal-engine"><strong>虚幻引擎</strong></a> 部分。</p>
+</div>
+<h3 id="_3">软件要求 <span id="software-requirements"></span></h3>
+<p>Carla 需要运行多种不同类型的软件。有些是在 Carla 构建过程本身期间构建的，例如<em>Boost.Python</em>。其他是应该在开始构建之前安装的二进制文件（<em>cmake</em>、<em>clang</em>、不同版本的<em>Python</em>等）。要安装这些要求，请运行以下命令：</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>wget<span class="w"> </span>software-properties-common<span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>add-apt-repository<span class="w"> </span>ppa:ubuntu-toolchain-r/test<span class="w"> </span><span class="o">&amp;&amp;</span>
+wget<span class="w"> </span>-O<span class="w"> </span>-<span class="w"> </span>https://apt.llvm.org/llvm-snapshot.gpg.key<span class="p">|</span>sudo<span class="w"> </span>apt-key<span class="w"> </span>add<span class="w"> </span>-<span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>apt-add-repository<span class="w"> </span><span class="s2">"deb http://apt.llvm.org/xenial/ llvm-toolchain-xenial-8 main"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</code></pre></div>
+<div class="admonition 警告">
+<p class="admonition-title">警告</p>
+<p>以下命令取决于您的 Ubuntu 版本。请务必做出相应的选择。</p>
+</div>
+<h4 id="ubuntu-2404">Ubuntu 24.04 <span id="ubuntu-2404"></span></h4>
+<p>Ubuntu 24.04（系统预装 GCC 12 / Clang 14）下的多版本编译器环境搭建（源码编译 GCC 7.5.0、LLVM/Clang/LLD 10）、boost 1.90.0 依赖、编译与运行验证，已整理为独立文档：</p>
+<ul>
+<li><a href="../build_linux_Ubuntu24.04/"><strong>Ubuntu 24.04 构建与验证</strong></a></li>
+</ul>
+<blockquote>
+<p>以下为 Ubuntu 22.04 及更早版本的依赖安装说明。</p>
+</blockquote>
+<div class="admonition 警告">
+<p class="admonition-title">警告</p>
+<p>构建时对<code>Util/BuildTools/Setup.sh</code>所做的修改：1. 构建boost时，执行<code>./bootstrap.sh</code>的命令中去除了<code>--with-toolset=clang</code>选项。2. 对rcplib执行cmake时，去除了<code>-stdlib=libc++</code>选项。</p>
+</div>
+<p><strong>Ubuntu 22.04</strong>
+</p><div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-add-repository<span class="w"> </span><span class="s2">"deb http://archive.ubuntu.com/ubuntu focal main universe"</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>clang-10<span class="w"> </span>lld-10<span class="w"> </span>g++-7<span class="w"> </span>cmake<span class="w"> </span>ninja-build<span class="w"> </span>libvulkan1<span class="w"> </span>python<span class="w"> </span>python3<span class="w"> </span>python3-dev<span class="w"> </span>python3-pip<span class="w"> </span>libpng-dev<span class="w"> </span>libtiff5-dev<span class="w"> </span>libjpeg-dev<span class="w"> </span>tzdata<span class="w"> </span>sed<span class="w"> </span>curl<span class="w"> </span>unzip<span class="w"> </span>autoconf<span class="w"> </span>libtool<span class="w"> </span>rsync<span class="w"> </span>libxml2-dev<span class="w"> </span>git<span class="w"> </span>git-lfs
+<span class="c1"># update-alternatives的第一个参数--install表示向update-alternatives注册服务名。</span>
+<span class="c1"># 第二个参数是注册最终地址，成功后将会把命令在这个固定的目的地址做真实命令的软链，以后管理就是管理这个软链；</span>
+<span class="c1"># 第三个参数：服务名，以后管理时以它为关联依据。</span>
+<span class="c1"># 第四个参数，被管理的命令绝对路径。</span>
+<span class="c1"># 第五个参数，优先级，数字越大优先级越高。</span>
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang++<span class="w"> </span>clang++<span class="w"> </span>/usr/lib/llvm-10/bin/clang++<span class="w"> </span><span class="m">180</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang<span class="w"> </span>clang<span class="w"> </span>/usr/lib/llvm-10/bin/clang<span class="w"> </span><span class="m">180</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/g++<span class="w"> </span>g++<span class="w"> </span>/usr/bin/g++-7<span class="w"> </span><span class="m">180</span>
+</code></pre></div>
+<p><strong>Ubuntu 20.04</strong>
+</p><div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-add-repository<span class="w"> </span><span class="s2">"deb http://apt.llvm.org/focal/ llvm-toolchain-focal main"</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>clang-10<span class="w"> </span>lld-10<span class="w"> </span>g++-7<span class="w"> </span>cmake<span class="w"> </span>ninja-build<span class="w"> </span>libvulkan1<span class="w"> </span>python<span class="w"> </span>python-dev<span class="w"> </span>python3-dev<span class="w"> </span>python3-pip<span class="w"> </span>libpng-dev<span class="w"> </span>libtiff5-dev<span class="w"> </span>libjpeg-dev<span class="w"> </span>tzdata<span class="w"> </span>sed<span class="w"> </span>curl<span class="w"> </span>unzip<span class="w"> </span>autoconf<span class="w"> </span>libtool<span class="w"> </span>rsync<span class="w"> </span>libxml2-dev<span class="w"> </span>git
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang++<span class="w"> </span>clang++<span class="w"> </span>/usr/lib/llvm-10/bin/clang++<span class="w"> </span><span class="m">180</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang<span class="w"> </span>clang<span class="w"> </span>/usr/lib/llvm-10/bin/clang<span class="w"> </span><span class="m">180</span>
+</code></pre></div>
+<p><strong>Ubuntu 18.04</strong>.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-add-repository<span class="w"> </span><span class="s2">"deb http://apt.llvm.org/bionic/ llvm-toolchain-bionic main"</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>clang-8<span class="w"> </span>lld-8<span class="w"> </span>g++-7<span class="w"> </span>cmake<span class="w"> </span>ninja-build<span class="w"> </span>libvulkan1<span class="w"> </span>python<span class="w"> </span>python-pip<span class="w"> </span>python-dev<span class="w"> </span>python3-dev<span class="w"> </span>python3-pip<span class="w"> </span>libpng-dev<span class="w"> </span>libtiff5-dev<span class="w"> </span>libjpeg-dev<span class="w"> </span>tzdata<span class="w"> </span>sed<span class="w"> </span>curl<span class="w"> </span>unzip<span class="w"> </span>autoconf<span class="w"> </span>libtool<span class="w"> </span>rsync<span class="w"> </span>libxml2-dev<span class="w"> </span>git
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang++<span class="w"> </span>clang++<span class="w"> </span>/usr/lib/llvm-8/bin/clang++<span class="w"> </span><span class="m">180</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang<span class="w"> </span>clang<span class="w"> </span>/usr/lib/llvm-8/bin/clang<span class="w"> </span><span class="m">180</span>
+</code></pre></div>
+<p><strong>Ubuntu 16.04</strong>.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-add-repository<span class="w"> </span><span class="s2">"deb http://apt.llvm.org/xenial/ llvm-toolchain-xenial-8 main"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>clang-8<span class="w"> </span>lld-8<span class="w"> </span>g++-7<span class="w"> </span>cmake<span class="w"> </span>ninja-build<span class="w"> </span>libvulkan1<span class="w"> </span>python<span class="w"> </span>python-pip<span class="w"> </span>python-dev<span class="w"> </span>python3-dev<span class="w"> </span>python3-pip<span class="w"> </span>libpng16-dev<span class="w"> </span>libtiff5-dev<span class="w"> </span>libjpeg-dev<span class="w"> </span>tzdata<span class="w"> </span>sed<span class="w"> </span>curl<span class="w"> </span>unzip<span class="w"> </span>autoconf<span class="w"> </span>libtool<span class="w"> </span>rsync<span class="w"> </span>libxml2-dev<span class="w"> </span>git
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang++<span class="w"> </span>clang++<span class="w"> </span>/usr/lib/llvm-8/bin/clang++<span class="w"> </span><span class="m">180</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang<span class="w"> </span>clang<span class="w"> </span>/usr/lib/llvm-8/bin/clang<span class="w"> </span><span class="m">180</span>
+</code></pre></div>
+<p><strong>以前的 Ubuntu</strong> 版本。</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>clang-8<span class="w"> </span>lld-8<span class="w"> </span>g++-7<span class="w"> </span>cmake<span class="w"> </span>ninja-build<span class="w"> </span>libvulkan1<span class="w"> </span>python<span class="w"> </span>python-pip<span class="w"> </span>python-dev<span class="w"> </span>python3-dev<span class="w"> </span>python3-pip<span class="w"> </span>libpng16-dev<span class="w"> </span>libtiff5-dev<span class="w"> </span>libjpeg-dev<span class="w"> </span>tzdata<span class="w"> </span>sed<span class="w"> </span>curl<span class="w"> </span>unzip<span class="w"> </span>autoconf<span class="w"> </span>libtool<span class="w"> </span>rsync<span class="w"> </span>libxml2-dev<span class="w"> </span>git
+</code></pre></div>
+<p><strong>所有 Ubuntu 系统</strong>。</p>
+<p>为了避免虚幻引擎和 Carla 依赖项之间的兼容性问题，请使用相同的编译器版本和 C++ 运行时库来编译所有内容。Carla 团队使用 clang-8 和 LLVM 的 libc++。更改默认的 clang 版本以编译虚幻引擎和 Carla 依赖项。</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang++<span class="w"> </span>clang++<span class="w"> </span>/usr/lib/llvm-8/bin/clang++<span class="w"> </span><span class="m">180</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/clang<span class="w"> </span>clang<span class="w"> </span>/usr/lib/llvm-8/bin/clang<span class="w"> </span><span class="m">180</span>
+</code></pre></div>
+<p>从 Carla 0.9.12 开始，用户可以选择使用<code>pip</code>或<code>pip3</code>安装 Carla Python API。需要 20.3 或更高版本。要检查您是否有合适的版本，请运行以下命令：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 对于 Python 3</span>
+pip3<span class="w"> </span>-V
+
+<span class="c1"># 对于 Python 2</span>
+pip<span class="w"> </span>-V
+</code></pre></div>
+<p>如果您需要升级：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 对于 Python 3</span>
+pip3<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+
+<span class="c1"># 对于 Python 2</span>
+pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+</code></pre></div>
+<p>您必须安装以下 Python 依赖项：</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>setuptools<span class="w"> </span><span class="o">&amp;&amp;</span>
+pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>-Iv<span class="w"> </span><span class="nv">setuptools</span><span class="o">==</span><span class="m">47</span>.3.1<span class="w"> </span><span class="o">&amp;&amp;</span>
+pip<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>distro<span class="w"> </span><span class="o">&amp;&amp;</span>
+pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>distro<span class="w"> </span><span class="o">&amp;&amp;</span>
+pip<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>wheel<span class="w"> </span><span class="o">&amp;&amp;</span>
+pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>wheel<span class="w"> </span>auditwheel
+</code></pre></div>
+<hr>
+<h4 id="_4">虚幻引擎 <span id="unreal-engine"></span></h4>
+<p>从版本 0.9.12 开始，Carla 使用虚幻引擎 4.26 的修改版。该分支包含 Carla 特有的补丁。</p>
+<p><strong>1.</strong> 将 Carla 的虚幻引擎 4.26 分支的内容克隆到本地计算机：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/OpenHUTB/engine.git<span class="w"> </span>~/UnrealEngine_4.26
+</code></pre></div>
+<p><strong>2.</strong> 导航到克隆存储库的目录：
+</p><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/UnrealEngine_4.26
+</code></pre></div>
+<p><strong>3.</strong> 进行构建。这可能需要一两个小时，具体取决于您的系统。
+</p><div class="highlight"><pre><span></span><code>./Setup.sh<span class="w"> </span>
+./GenerateProjectFiles.sh
+make
+</code></pre></div>
+如果出现
+<div class="highlight"><pre><span></span><code>bash: ./Setup.sh: Permission denied
+./Setup.sh: line 40: Engine/Build/BatchFiles/Linux/GitDependencies.sh: Permission denied
+Engine/Build/BatchFiles/Linux/GitDependencies.sh: line 25: mono: command not found
+
+Setting up Mono
+Corlib not in sync with this runtime: expected corlib version 149, found 1051600014.
+</code></pre></div>
+<p>解决：
+</p><div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>Setup.sh
+chmod<span class="w"> </span>+x<span class="w"> </span>Engine/Build/BatchFiles/Linux/GitDependencies.sh
+</code></pre></div>
+<p>如果出现
+</p><div class="highlight"><pre><span></span><code>Engine/Build/BatchFiles/Linux/GitDependencies.sh:<span class="w"> </span>行<span class="w"> </span><span class="m">25</span>:<span class="w"> </span>/newhome/humanoid02/UnrealEngine_4.26/Engine/Build/BatchFiles/Linux/../../../Binaries/ThirdParty/Mono/Linux/bin/mono:<span class="w"> </span>权限不够
+Result:<span class="w"> </span><span class="m">126</span>
+</code></pre></div>
+解决：<code>sudo apt-get install mono-complete</code>
+<p>如果后续出现</p>
+<div class="highlight"><pre><span></span><code>Corlib<span class="w"> </span>not<span class="w"> </span><span class="k">in</span><span class="w"> </span>sync<span class="w"> </span>with<span class="w"> </span>this<span class="w"> </span>runtime:<span class="w"> </span>expected<span class="w"> </span>corlib<span class="w"> </span>string<span class="w"> </span><span class="o">(</span>ABB721D6-116A-4555-B4FD-9248146D2051<span class="o">)</span><span class="w"> </span>but<span class="w"> </span>not<span class="w"> </span>found<span class="w"> </span>or<span class="w"> </span>not<span class="w"> </span>string
+</code></pre></div>
+<p>解决：</p>
+<p>第一步：官方下载的 Mono 环境不兼容，我们直接把它改名藏起来，强迫引擎使用你系统里自带的、现代版 Mono。</p>
+<div class="highlight"><pre><span></span><code>mv<span class="w"> </span>Engine/Binaries/ThirdParty/Mono/Linux<span class="w"> </span>Engine/Binaries/ThirdParty/Mono/Linux_broken
+</code></pre></div>
+<p>第二步：我们用系统的 <code>mono</code> 去裸跑下载程序，而且它支持断点续传。</p>
+<div class="highlight"><pre><span></span><code>mono<span class="w"> </span>Engine/Binaries/DotNET/GitDependencies.exe<span class="w"> </span>--prompt
+</code></pre></div>
+<p>第三步：下载完的十几 G 文件中包含后续需要的脚本，但它们默认没有 Linux 的可执行权限（+x），需要手动赋予。</p>
+<div class="highlight"><pre><span></span><code>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.sh"</span><span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+</code></pre></div>
+<p>第四步：老版本 UE4 工具的 <code>.config</code> 文件里包含了现代 Mono 无法识别的 <code>&lt;startup&gt;</code> 和 <code>&lt;runtime&gt;</code> 标签。为了防止 <code>UnrealBuildTool</code> 崩溃，直接用空白的安全配置覆盖所有的出厂模板。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. 制作一个干净的配置文件空壳</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'&lt;?xml version="1.0" encoding="utf-8" ?&gt;&lt;configuration&gt;&lt;/configuration&gt;'</span><span class="w"> </span>&gt;<span class="w"> </span>clean.config
+<span class="c1"># 2. 先查看系统到底找出了哪些文件，确认无误后再覆盖源码模板</span>
+find<span class="w"> </span>Engine/Source/Programs<span class="w"> </span>-name<span class="w"> </span><span class="s2">"App.config"</span>
+find<span class="w"> </span>Engine/Source/Programs<span class="w"> </span>-name<span class="w"> </span><span class="s2">"App.config"</span><span class="w"> </span>-exec<span class="w"> </span>cp<span class="w"> </span>clean.config<span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+<span class="c1"># 3. 先查看系统到底找出了哪些文件，确认无误后再覆盖已经生成的配置</span>
+find<span class="w"> </span>Engine/Binaries/DotNET<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.config"</span>
+find<span class="w"> </span>Engine/Binaries/DotNET<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.config"</span><span class="w"> </span>-exec<span class="w"> </span>cp<span class="w"> </span>clean.config<span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+</code></pre></div>
+<p>请注意：在执行make的时候可能存在的问题</p>
+<p>在默认情况下，Unreal Engine 使用 CPU  的所有核心进行编译。这可能导致内存不足的问题，尤其是在高性能电脑但内存有限的情况下。为避免此问题，可以通过以下两种方式解决：减少 CPU  核心使用数量或者增加虚拟内存。以下是通过修改 CPU 核心数来优化编译的详细解决方案：</p>
+<p>（1）您需要修改 <strong>BuildConfiguration.xml</strong> 文件中的设置。文件路径如下：
+<code>~/UnrealEngine_4.26\Engine\Saved\UnrealBuildTool\BuildConfiguration.xml</code></p>
+<p>（2）打开 <strong>BuildConfiguration.xml</strong> 文件，并添加或修改以下内容（使用7核进行编译，核数根据自己的硬件配置决定）：</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version="1.0" encoding="utf-8" ?&gt;</span>
+<span class="nt">&lt;Configuration</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"https://www.unrealengine.com/BuildConfiguration"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;BuildConfiguration&gt;</span>
+<span class="w">    </span><span class="nt">&lt;ProcessorCountMultiplier&gt;</span>7<span class="nt">&lt;/ProcessorCountMultiplier&gt;</span>
+<span class="w">    </span><span class="nt">&lt;MaxParallelActions&gt;</span>7<span class="nt">&lt;/MaxParallelActions&gt;</span>
+<span class="w">    </span><span class="nt">&lt;bAllowParallelExecutor&gt;</span>true<span class="nt">&lt;/bAllowParallelExecutor&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/BuildConfiguration&gt;</span>
+<span class="w">  </span><span class="nt">&lt;SNDBS&gt;</span>
+<span class="w">    </span><span class="nt">&lt;ProcessorCountMultiplier&gt;</span>4<span class="nt">&lt;/ProcessorCountMultiplier&gt;</span>
+<span class="w">    </span><span class="nt">&lt;MaxProcessorCount&gt;</span>4<span class="nt">&lt;/MaxProcessorCount&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/SNDBS&gt;</span>
+<span class="w">  </span><span class="nt">&lt;ParallelExecutor&gt;</span>
+<span class="w">    </span><span class="nt">&lt;ProcessorCountMultiplier&gt;</span>7<span class="nt">&lt;/ProcessorCountMultiplier&gt;</span>
+<span class="w">    </span><span class="nt">&lt;MaxProcessorCount&gt;</span>7<span class="nt">&lt;/MaxProcessorCount&gt;</span>
+<span class="w">    </span><span class="nt">&lt;bStopCompilationAfterErrors&gt;</span>true<span class="nt">&lt;/bStopCompilationAfterErrors&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/ParallelExecutor&gt;</span>
+<span class="nt">&lt;/Configuration&gt;</span>
+</code></pre></div>
+<p><strong>4.</strong> 打开编辑器检查虚幻引擎是否已正确安装。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 有屏渲染</span>
+<span class="nb">cd</span><span class="w"> </span>~/UnrealEngine_4.26/Engine/Binaries/Linux<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./UE4Editor
+
+<span class="c1"># 无屏渲染</span>
+<span class="nb">cd</span><span class="w"> </span>~/UnrealEngine_4.26/Engine/Binaries/Linux<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./UE4Editor<span class="w"> </span>-RenderOffScreen<span class="w"> </span>-unattended<span class="w"> </span>-nosplash<span class="w"> </span>-nop4
+</code></pre></div>
+<p>在./UE4Editor遇到以下错误的话就用无屏渲染
+</p><div class="highlight"><pre><span></span><code><span class="o">[</span><span class="m">2026</span>.10.21-05.11.22:887<span class="o">][</span><span class="w">  </span><span class="m">0</span><span class="o">]</span>LogInit:<span class="w"> </span>Error:<span class="w"> </span>FLinuxApplication::CreateLinuxApplication<span class="o">()</span><span class="w"> </span>:<span class="w"> </span>InitSDL<span class="o">()</span><span class="w"> </span>failed,<span class="w"> </span>cannot<span class="w"> </span>create<span class="w"> </span>application<span class="w"> </span>instance.
+</code></pre></div>
+<p>电脑配置达不到Vulkan的标准会出现（OpenGL的API也废弃了）：
+</p><div class="highlight"><pre><span></span><code>Cannot find a compatible Yulkan driver (ICD)
+</code></pre></div>
+<p>创建成功会有一个虚幻项目浏览器界面弹出</p>
+<hr>
+<h2 id="carla">第二部分：构建 Carla <span id="part-two-build-carla"></span></h2>
+<h3 id="hutbubuntu">hutb仓库的Ubuntu编译</h3>
+<div class="admonition 笔记">
+<p class="admonition-title">笔记</p>
+<p>使用 <code>sudo apt-get install aria2</code> 下载 aria2 将加快以下命令的速度。</p>
+</div>
+<h3 id="carla_1">克隆 Carla 仓库 <span id="clone-the-carla-repository"></span></h3>
+<div class="build-buttons">
+<p>
+<a href="https://github.com/carla-simulator/carla" target="_blank" class="btn btn-neutral" title="跳转至 Carla 仓库">
+<span class="icon icon-github"></span> Carla 仓库</a>
+</p>
+</div>
+<p>上面的按钮将带您进入该项目的官方存储库。从那里下载并在本地提取它或使用以下命令克隆它：</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/OpenHUTB/hutb.git
+</code></pre></div>
+<div class="admonition 笔记">
+<p class="admonition-title">笔记</p>
+<p>The <code>master</code> 分支包含 Carla 的当前版本以及最新的修复和功能。以前的 Carla 版本标有版本名称。永远记住使用命令<code>git branch</code>检查 git 中的当前分支。 </p>
+</div>
+<h3 id="_5">获取资产 <span id="get-assets"></span></h3>
+<p>您需要下载 <strong>最新的</strong> 资源才能使用当前版本的 Carla。我们提供了一个脚本来自动执行此过程。要使用该脚本，请在 Carla 根文件夹中运行以下命令：</p>
+<div class="highlight"><pre><span></span><code>./Update.sh
+</code></pre></div>
+<p>资源将被下载并提取到适当的位置。</p>
+<div class="admonition 重要">
+<p class="admonition-title">重要</p>
+<p>要下载当前正在开发的资产，请访问 <a href="../build_update/#get-development-assets">更新 Carla</a> 并阅读 <strong>获取开发资产</strong>。</p>
+</div>
+<p>要下载 <strong>特定版本</strong> 的 Carla 资源：</p>
+<ol>
+<li>从 Carla 根目录，导航到 <code>\Util\ContentVersions.txt</code>。本文档包含所有 Carla 版本的资源链接。</li>
+<li>提取 <code>Unreal\CarlaUE4\Content\Carla</code> 中的资产。如果该路径不存在，请创建它。</li>
+<li>使用类似以下内容的命令提取文件：</li>
+</ol>
+<div class="highlight"><pre><span></span><code>tar<span class="w"> </span>-xvzf<span class="w"> </span>&lt;assets_file_name&gt;.tar.gz.tar<span class="w"> </span>-C<span class="w"> </span>C:<span class="se">\p</span>ath<span class="se">\t</span>o<span class="se">\c</span>arla<span class="se">\U</span>nreal<span class="se">\C</span>arlaUE4<span class="se">\C</span>ontent<span class="se">\C</span>arla
+</code></pre></div>
+<h3 id="_6">设置虚幻引擎环境变量 <span id="set-unreal-engine-environment-variable"></span></h3>
+<p>为了让 Carla 找到虚幻引擎的正确安装，我们需要设置 Carla 环境变量。</p>
+<p>仅为此会话设置变量：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">UE4_ROOT</span><span class="o">=</span>~/UnrealEngine_4.26
+</code></pre></div>
+<p>要设置变量以使其在会话中保持不变：</p>
+<p><strong>1.</strong> 打开 <code>~/.bashrc</code> 或 <code>./profile</code>。<br>
+</p><div class="highlight"><pre><span></span><code>gedit<span class="w"> </span>~/.bashrc
+<span class="c1"># 或 </span>
+gedit<span class="w"> </span>~/.profile
+</code></pre></div>
+<p><strong>2.</strong> 将以下行添加到文件底部：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">UE4_ROOT</span><span class="o">=</span>~/UnrealEngine_4.26<span class="w"> </span>
+</code></pre></div>
+<p><strong>3.</strong> 保存文件并重置终端。</p>
+<h3 id="make-carla">使用 Make 构建 Carla <span id="build-carla"></span></h3>
+<p>以下命令应从您之前下载或使用 git 克隆的 HUTB 代码库的根文件夹运行。HUTB 的构建过程分为 2 个部分：编译客户端和编译服务器。</p>
+<p>Carla 的构建过程分为两个部分，编译客户端和编译服务器。</p>
+<div class="admonition 警告">
+<p class="admonition-title">警告</p>
+<p>确保运行 <code>make PythonAPI</code> 以准备客户端和运行 <code>make launch</code> 准备服务端。
+或者 <code>make LibCarla</code> 将准备 Carla 库以导入到任何地方。</p>
+</div>
+<p><strong>1.</strong> <strong>编译 Python API 客户端：</strong>：</p>
+<p>Python API 客户端授予对模拟的控制权。首次构建 HUTB 时以及执行任何更新后都需要编译 Python API 客户端。客户端编译完成后，您将能够运行脚本与模拟进行交互。</p>
+<p>以下命令编译 Python API 客户端：</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>PythonAPI
+</code></pre></div>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p><strong>NumPy 2 错误</strong>: 如果您用于构建 CARLA 的 Python 安装或环境中安装了 <em>numpy&gt;=2.0.0</em> ，则会由于依赖冲突而在构建过程中导致错误。遇到与 Boost 相关的错误时，这应该是首先要检查的地方。使用 <code>python3 -m pip show numpy</code> 命令检查您的 NumPy 版本。</p>
+</div>
+<p><strong>为特定 Python 版本构建 Python API</strong></p>
+<p>上述命令将为系统 Python 版本构建 Python API。您可以按照以下说明将目标版本定位到 Python 3.11 及更高版本：</p>
+<ul>
+<li>使用开发头文件和 distutils 在系统级别安装目标 Python 版本，将 <em>X</em> 替换为所需版本：</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># 某些 Python 版本可能需要 Deadsnakes PPA</span>
+sudo<span class="w"> </span>add-apt-repository<span class="w"> </span>ppa:deadsnakes/ppa
+sudo<span class="w"> </span>apt<span class="w"> </span>update
+
+<span class="c1"># 将 X 替换为所需的 Python 版本</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.X<span class="w"> </span>python3.X-dev<span class="w"> </span>python3.X-distutils
+</code></pre></div>
+<ul>
+<li>我们建议禁用所有虚拟环境管理器，例如 PyEnv、Rye 或 Conda。这些可能会干扰安装。</li>
+<li>然后在 HUTB 根目录下运行以下命令：</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># 根据需要删除版本</span>
+make<span class="w"> </span>PythonAPI<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--python-version=3.8, 3.9, 3.10, 3.11"</span>
+</code></pre></div>
+<ul>
+<li><strong>对于 Python 3.12 和 3.13</strong>, Ubuntu 中不存在 <em>distutils</em> 库，因此可能需要更新 <em>setuptools</em>，请运行以下命令来更新 <em>setuptools</em>： </li>
+</ul>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.12<span class="w"> </span>python3.12-dev<span class="w"> </span>python3.12-venv
+python3.12<span class="w"> </span>-m<span class="w"> </span>ensurepip<span class="w"> </span>--upgrade
+python3.12<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools
+
+<span class="c1"># 然后从 HUTB 根目录运行 make</span>
+make<span class="w"> </span>PythonAPI<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--python-version=3.12"</span>
+</code></pre></div>
+<ul>
+<li>如果您使用的是非标准 Python 安装或 Python 虚拟环境管理器（例如 PyEnv、Rye 或 Conda），则最好使用 <code>--python-root</code> 参数（您可以使用 <code>which python3</code> 找到安装）：</li>
+</ul>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>PythonAPI<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--python-root=/path/to/python/installation"</span>
+</code></pre></div>
+<p>HUTB Python API wheel 将在 <code>CARLA_ROOT/PythonAPI/carla/dist</code> 中生成。wheel 的名称取决于当前的 HUTB 版本和所选的 Python 版本。使用 PIP 安装 wheel：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># HUTB 2.9.16, Python 3.8</span>
+pip3<span class="w"> </span>install<span class="w"> </span>HUTB_ROOT/PythonAPI/carla/dist/carla-2.9.16-cp38-linux_x86_64.whl
+
+<span class="c1"># HUTB 2.9.16, Python 3.10</span>
+<span class="c1"># pip3 install HUTB_ROOT/PythonAPI/carla/dist/carla-0.9.16-cp310-linux_x86_64.whl</span>
+</code></pre></div>
+<div class="admonition 警告">
+<p class="admonition-title">警告</p>
+<p>使用不同的方法安装 HUTB 客户端库，并且系统中存在不同版本的 HUTB，都可能引发问题。建议在安装 <code>.whl</code> 文件时使用虚拟环境，并在安装新的客户端库之前 <a href="../build_faq/#how-do-i-uninstall-the-carla-client-library">卸载</a> 所有先前安装的客户端库。</p>
+</div>
+<p>同时 HUTB 客户端库将以两种截然不同、互斥的形式构建。这使用户可以自由选择他们喜欢的形式来运行 HUTB 客户端代码。两种形式包括<code>.egg</code>文件和<code>.whl</code>文件。选择以下选项之一来使用客户端库：</p>
+<p><strong>A. <code>.egg</code> 文件</strong></p>
+<blockquote>
+<p><code>.egg</code> 文件不需要安装。导入 Carla 时，Carla 的所有示例脚本都会自动 <a href="../build_system/#versions-prior-to-0912">查找此文件</a> 。</p>
+<p>如果您之前安装了 Carla  <code>.whl</code>，<code>.whl</code> 将优先于 <code>.egg</code> 文件。</p>
+</blockquote>
+<p><strong>B. <code>.whl</code> 文件</strong></p>
+<blockquote>
+<p><code>.whl</code> 文件应使用 <code>pip</code> 或 <code>pip3</code> 安装：</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="c1"># Python 3</span>
+pip3<span class="w"> </span>install<span class="w"> </span>&lt;path/to/wheel&gt;.whl
+
+<span class="c1"># Python 2</span>
+pip<span class="w"> </span>install<span class="w"> </span>&lt;path/to/wheel&gt;.whl
+</code></pre></div>
+<blockquote>
+<p><code>.whl</code> 文件无法分发，因为它是专门为您的操作系统构建的。</p>
+</blockquote>
+<div class="admonition 警告">
+<p class="admonition-title">警告</p>
+<p>使用不同方法安装 Carla 客户端库以及系统上安装不同版本的 Carla 可能会出现问题。建议在安装时使用虚拟环境，并在安装<code>.whl</code>新客户端库之前卸载任何以前安装的客户端库。</p>
+</div>
+<p><strong>2.</strong> <strong>编译服务器</strong>：</p>
+<p>以下命令编译并启动虚幻引擎。每次您想要启动服务器或使用虚幻引擎编辑器时运行此命令：</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>launch
+</code></pre></div>
+<p><strong>请注意执行make launch可能遇到的问题</strong></p>
+<p><strong>问题一</strong>：当编译大面积报错 <code>error opening .../wd4103: Not a directory</code>。这是因为 AirSim 的脚本里带有 Windows 专属的编译器忽略警告参数 <code>/wd4103</code>，导致 Linux 的 Clang 编译器崩溃。</p>
+<p>解决方法</p>
+<p>1.全局搜索并抹除 Carla 和 UE4 源码中的这个错误参数：</p>
+<div class="highlight"><pre><span></span><code>find<span class="w"> </span>~/UnrealEngine_4.26/Engine/Source/Programs/UnrealBuildTool<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.cs"</span><span class="w"> </span>-exec<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/-wd4103//g'</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
+find<span class="w"> </span>~/UnrealEngine_4.26/Engine/Source/Programs/UnrealBuildTool<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.cs"</span><span class="w"> </span>-exec<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/\/wd4103//g'</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
+find<span class="w"> </span>~/hutb<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.cs"</span><span class="w"> </span>-exec<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/-wd4103//g'</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
+find<span class="w"> </span>~/hutb<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.cs"</span><span class="w"> </span>-exec<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/\/wd4103//g'</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
+</code></pre></div>
+<p>2.即使改了代码，依然报 <code>wd4103</code> 的错。因为旧的 <code>UnrealBuildTool.exe</code> 还在，且生成了错误的中间依赖文件（<code>.d</code>文件）。</p>
+<p>通过虚幻引擎重新编译最新的构建工具</p>
+<div class="highlight"><pre><span></span><code>rm<span class="w"> </span>-f<span class="w"> </span>~/UnrealEngine_4.26/Engine/Binaries/DotNET/UnrealBuildTool.exe
+<span class="nb">cd</span><span class="w"> </span>~/UnrealEngine_4.26
+./GenerateProjectFiles.sh
+</code></pre></div>
+<p>删掉被污染的中间件缓存</p>
+<div class="highlight"><pre><span></span><code>rm<span class="w"> </span>-rf<span class="w"> </span>~/UnrealEngine_4.26/Engine/Intermediate/Build/Linux/B4D820EA
+rm<span class="w"> </span>-rf<span class="w"> </span>~/hutb/Unreal/CarlaUE4/Intermediate
+</code></pre></div>
+<p><strong>问题二</strong>：编译成功但启动时进程被杀死（Error 137）</p>
+<p>1.建立微型保底交换空间(4GB，看自己的硬盘还剩多少空间来决定)：</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>fallocate<span class="w"> </span>-l<span class="w"> </span>4G<span class="w"> </span>/swapfile_temp
+sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/swapfile_temp
+sudo<span class="w"> </span>mkswap<span class="w"> </span>/swapfile_temp
+sudo<span class="w"> </span>swapon<span class="w"> </span>/swapfile_temp
+</code></pre></div>
+<p>2.<strong>限制虚幻引擎并发线程（极其关键，以时间换内存）：</strong> 打开引擎配置 <code>nano ~/UnrealEngine_4.26/Engine/Config/BaseEngine.ini</code> 找到或添加 <code>NumUnusedShaderCompilingThreads=12</code>（NumUnusedShaderCompilingThreads这个参数的意思是“保留多少个 CPU 核心不参与编译”，看自己的硬件进行选择），强迫引擎只能用少量核心去慢慢编译着色器，防止瞬间吃光物理内存。</p>
+<p>如有以上问题，先行解决再运行</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>launch
+</code></pre></div>
+<p>首次启动时，编辑器可能会显示有关着色器和网格距离场的警告。这些警告需要一些时间加载，在此之前地图无法正常显示。后续启动编辑器的速度会更快。</p>
+<p><img alt="ue4_editor_open" src="../img/build_linux/ue4_editor_open.png"></p>
+<div class="admonition 注意">
+<p class="admonition-title">注意</p>
+<p><strong>NumPy 2 错误</strong>: <code>make launch</code> 命令可能会受到 NumPy 2 版本冲突的影响，请使用 PIP 命令检查 Python 安装中的 NumPy 版本：<code>python3 -m pip show numpy</code>。如果版本为 2.0.0 或更高，则需要降级到 <em>numpy&lt;2.0.0</em> 版本。 </p>
+</div>
+<p><strong>3.</strong> <strong>开始模拟</strong>：</p>
+<p>按“运行”开始服务器模拟。可以使用<code>WASD</code>键移动相机，并通过在移动鼠标的同时单击场景来旋转相机。</p>
+<p>使用<code>PythonAPI\examples</code>里面的示例脚本测试模拟器。在模拟器运行的情况下，为每个脚本打开一个新终端并运行以下命令以在城镇中产生一些生命并创建天气循环：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 终端 A </span>
+<span class="nb">cd</span><span class="w"> </span>PythonAPI/examples
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python3<span class="w"> </span>generate_traffic.py<span class="w">  </span>
+
+<span class="c1"># 终端 B</span>
+<span class="nb">cd</span><span class="w"> </span>PythonAPI/examples
+python3<span class="w"> </span>dynamic_weather.py<span class="w"> </span>
+</code></pre></div>
+<div class="admonition 重要">
+<p class="admonition-title">重要</p>
+<p>如果模拟以非常低的 FPS 速率运行，请转至虚幻引擎编辑器中的<code>Edit -&gt; Editor preferences -&gt; Performance</code>并禁用 <code>Use less CPU when in background</code>。</p>
+</div>
+<h3 id="make">其他 make 命令 <span id="other-make-commands"></span></h3>
+<p>您可能会发现还有更多有用的 <code>make</code> 命令。在下表中找到它们：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make help</code></td>
+<td>打印所有可用的命令。</td>
+</tr>
+<tr>
+<td><code>make launch</code></td>
+<td>在编辑器窗口中启动 Carla 服务器。</td>
+</tr>
+<tr>
+<td><code>make PythonAPI</code></td>
+<td>构建 Carla 客户端。</td>
+</tr>
+<tr>
+<td><code>make LibCarla</code></td>
+<td>准备将 Carla 库导入到任何地方。</td>
+</tr>
+<tr>
+<td><code>make package</code></td>
+<td>构建 Carla 并创建用于分发的打包版本。</td>
+</tr>
+<tr>
+<td><code>make clean</code></td>
+<td>删除构建系统生成的所有二进制文件和临时文件。</td>
+</tr>
+<tr>
+<td><code>make rebuild</code></td>
+<td><code>make clean</code> 和 <code>make launch</code> 两者都在一个命令中。</td>
+</tr>
+<tr>
+<td><code>make check</code></td>
+<td>进行单元测试</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="_7">运行测试</h3>
+<p>CARLA 的代码自带一套测试用例，旨在检测新代码变更可能引入的基本功能回归问题。CARLA 的 CI/CD 系统会在每次每日构建和发布前运行这些测试，然后再上传新软件包。如果您自行管理构建，我们建议您至少定期运行测试套件，以便检测破坏性变更。</p>
+<p>首先，根据您最新的更改创建一个 CARLA 包：</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>package
+</code></pre></div>
+<p><strong>请注意</strong>：在执行make package时，可能遇到的错误</p>
+<p>在烘焙（Cook）阶段，漫长的编译后突然报 <code>ExitCode=139</code> 或 <code>ExitCode=25，日志最深处隐藏着</code>Signal 11 caught (段错误)。</p>
+<p><strong>解决方案：</strong> 你需要进入 Carla 虚幻工程，把所有的缓存文件全部删干净，让它从零开始重新生成。</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/hutb/Unreal/CarlaUE4
+<span class="c1"># 删除临时编译文件夹</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>Intermediate<span class="w"> </span>Saved<span class="w"> </span>Binaries
+<span class="c1"># 删除虚幻引擎的全局和局部 DDC 缓存 (非常关键！)</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>DerivedDataCache
+<span class="c1"># 如果你使用了 Carla 的缓存，也清理一下</span>
+make<span class="w"> </span>clean
+</code></pre></div>
+<p>该软件包将在 Build/UE4Carla 文件夹中创建，其名称取决于最后一次提交，请从新构建的软件包运行模拟器。请替换为相应的软件包 ID，该 ID 取决于最新的提交：</p>
+<div class="highlight"><pre><span></span><code>./Build/UE4Carla/&lt;package_id&gt;/LinuxNoEditor/CarlaUE4.sh<span class="w"> </span>--ros2<span class="w"> </span>-RenderOffScreen<span class="w"> </span>--carla-rpc-port<span class="o">=</span>&lt;port&gt;<span class="w"> </span>--carla-streaming-port<span class="o">=</span><span class="m">0</span><span class="w"> </span>-nosound
+</code></pre></div>
+<p>模拟器运行后，运行冒烟测试：</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>smoke_tests<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"--xml --python-version=&lt;python_version&gt; --target-wheel-platform=manylinux_2_31_x86_64</span>
+</code></pre></div>
+<p>最后，运行示例：</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>run-examples<span class="w"> </span><span class="nv">ARGS</span><span class="o">=</span><span class="s2">"localhost &lt;port&gt;"</span>
+</code></pre></div>
+<p>如果任何测试失败，您将在命令行收到警报。您可以在 <code>${CARLA_ROOT}/PythonAPI/test/smoke</code> 中找到冒烟测试。</p>
+<p>You will be alerted on the command line if any tests fail. You can find the smoke tests in <code>${CARLA_ROOT}/PythonAPI/test/smoke</code>. </p>
+<hr>
+<h3 id="_8">其他 <span id="other"></span></h3>
+<p>v2ray 的版本不能太高，比如可以使用 <a href="https://github.com/v2fly/v2ray-core/releases/tag/v4.45.2">v4.45.2</a> ，图形界面使用<a href="https://github.com/Qv2ray/Qv2ray/releases">Qv2ray 2.7.0</a> 。</p>
+<h2 id="_9">问题</h2>
+<ul>
+<li>执行<code>make Python</code>时报错：</li>
+</ul>
+<p><code>A C++11 capable compiler is required for building the B2 engine.
+Toolset 'clang' does not appear to support C++11.</code></p>
+<h3 id="action-runner">action runner的搭建过程和注意事项</h3>
+<h4 id="_10">搭建步骤</h4>
+<p><strong>1.</strong> <strong>获取注册令牌。（如果不是自己仓库需要找管理员要）</strong> 在 GitHub 页面进入 <em>Settings → Actions → Runners → New self-hosted
+runner</em>，选择 Linux / x64，页面会给出下载地址和一次性注册令牌（有效期约 1 小时，所以一定要及时注册）。</p>
+<p><strong>2.</strong> <strong>下载并解压。（使用最新版本最好，要不然会出现runner启动不了的情况）</strong> 以 v2.338.0 为例（这个相应的指令管理员大概率会给，如果只有token，也可自行在个人仓库查看），实际请使用 GitHub 页面给出的最新版本：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 创建文件</span>
+mkdir<span class="w"> </span>actions-runner<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>actions-runner
+<span class="c1"># 下载最新版本的运行器包</span>
+curl<span class="w"> </span>-o<span class="w"> </span>actions-runner-linux-x64-2.338.0.tar.gz<span class="w"> </span>-L<span class="w"> </span>https://github.com/actions/runner/releases/download/v2.338.0/actions-runner-linux-x64-2.338.0.tar.gz
+<span class="c1"># 可选：验证哈希值</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"af4b794c1bc41d73d40535e3fe092a39f9679cd8d965954c2aca25a05ca41d32  actions-runner-linux-x64-2.338.0.tar.gz"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span>-c
+<span class="c1"># 提取安装程序</span>
+tar<span class="w"> </span>xzf<span class="w"> </span>./actions-runner-linux-x64-2.338.0.tar.gz
+</code></pre></div>
+<p><strong>3.</strong> <strong>配置运行器。</strong> 自定义标签必须与工作流的 <code>runs-on</code> 对应：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/actions-runner
+./config.sh<span class="w"> </span>--unattended<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--url<span class="w"> </span>https://github.com/OpenHUTB<span class="w"> </span><span class="se">\ </span><span class="w">           </span><span class="c1"># 运行器注册到哪个组织或仓库</span>
+--token<span class="w"> </span>&lt;TOKEN&gt;<span class="w"> </span><span class="se">\ </span><span class="w">                               </span><span class="c1"># 对应管理员给出的token</span>
+<span class="w">  </span>--name<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>hostname<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\ </span><span class="w">                        </span><span class="c1"># 运行器在 GitHub 上显示的名称</span>
+<span class="w">  </span>--labels<span class="w"> </span>ubuntu-hutb<span class="w"> </span><span class="se">\ </span><span class="w">                        </span><span class="c1"># 给运行器打的自定义标签</span>
+<span class="w">  </span>--work<span class="w"> </span>_work<span class="w">                                   </span><span class="c1"># 运行器的工作目录</span>
+</code></pre></div>
+<p><code>ubuntu-hutb</code> 是 <code>build_linux.yml</code> 使用的自定义标签，标签必须完全一致。</p>
+<p><strong>4.</strong> <strong>安装为 systemd 服务。</strong> </p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/actions-runner
+sudo<span class="w"> </span>./svc.sh<span class="w"> </span>install<span class="w"> </span><span class="s2">"</span><span class="nv">$USER</span><span class="s2">"</span><span class="w">             </span><span class="c1"># $USER表示当前登录的用户名</span>
+sudo<span class="w"> </span>./svc.sh<span class="w"> </span>start<span class="w">                       </span><span class="c1"># 启动runner</span>
+sudo<span class="w"> </span>./svc.sh<span class="w"> </span>status<span class="w">                      </span><span class="c1"># 查看runner状态</span>
+sudo<span class="w"> </span>./svc.sh<span class="w"> </span>stop<span class="w">                        </span><span class="c1"># 关闭runner</span>
+</code></pre></div>
+<p><strong>5.</strong> <strong>验证。</strong> GitHub 的 <em>Settings -&gt; Actions -&gt; Runners</em> 中运行器应显示为绿色的 <strong>Idle</strong> (如果没有权限是看不到的)。或者手动触发一次工作流，确认任务能被领取并完成.</p>
+<p>有无权限都能验证是否运行中   点击Actions--&gt;你需要查看的工作流是否有在运行</p>
+<p>在运行
+<img alt="runner_success" src="../img/build_linux/runner_success.png">
+没在运行
+<img alt="runner_fail" src="../img/build_linux/runner_fail.png"></p>
+<hr>
+<p>有关本指南的任何问题， 请阅读 <strong><a href="../build_faq/">常见问题解答</a></strong> 页面或 <a href="https://github.com/OpenHUTB/hutb/discussions">HUTB 论坛</a> 中的帖子。</p>
+<p>接下来，学习如何更新 HUTB 构建或在模拟中迈出第一步，并学习一些核心概念。</p>
+<div class="build-buttons">
+
+<p>
+<a href="../build_update" target="_blank" class="btn btn-neutral" title="Learn how to update the build">
+更新 HUTB</a>
+</p>
+
+<p>
+<a href="../concept" target="_blank" class="btn btn-neutral" title="Learn about HUTB core concepts">
+第一步</a>
+</p>
+
+</div></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>路网评价 - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u8def\u7f51\u8bc4\u4ef7";
+        var mkdocs_page_input_path = "course/roadnet_evaluation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">路网评价</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/course/roadnet_evaluation.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1">路网评价</h1>
+<h4 id="_2"><strong>介绍</strong></h4>
+<p><a href="https://github.com/OpenHUTB/doc/blob/master/src/course/roadnet_evaluation.py">该代码</a> 用于评估 Carla 模拟环境中的路网质量。评估的指标包括路网覆盖率、路口数量、交通信号灯数量和道路平均宽度。评估结果可以帮助了解模拟环境中的道路网络结构和配置。</p>
+<h4 id="_3"><strong>环境配置</strong></h4>
+<p>要运行该代码，需要以下软件和库：</p>
+<ul>
+<li><a href="https://pan.baidu.com/s/15T1hGoWJ70tVmsTX7-zcSw?pwd=hutb">CARLA模拟器</a></li>
+<li>Python 3.x</li>
+<li><code>carla</code> Python API</li>
+<li><code>geopandas</code>库</li>
+<li><code>shapely</code>库</li>
+<li><code>scikit-learn</code>库</li>
+</ul>
+<p>安装所需库的命令：</p>
+<div class="highlight"><pre><span></span><code>pip install carla==0.9.15 
+pip install geopandas shapely scikit-learn
+</code></pre></div>
+<h4 id="_4"><strong>功能结构</strong></h4>
+<p>该功能包含以下主要部分：</p>
+<ol>
+<li><strong>计算路网覆盖率</strong></li>
+<li><strong>计算路口数量</strong></li>
+<li><strong>计算交通信号灯数量</strong></li>
+<li><strong>计算道路平均宽度</strong></li>
+<li><strong>模拟流量和真实流量相似性评估</strong></li>
+</ol>
+<h5 id="_5">计算路网覆盖率</h5>
+<p>将道路几何信息转换为GeoPandas数据框，并计算道路覆盖的总长度和感兴趣区域的总面积，最后计算覆盖率。</p>
+<div class="highlight"><pre><span></span><code>def road_coverage(world):
+    road_geometries = get_road_geometries(world)
+    road_lines = [LineString(road_geometries)]
+    road_gdf = gpd.GeoDataFrame(geometry=road_lines)
+    area_of_interest = Polygon([(-500, -500), (-500, 500), (500, 500), (500, -500)])
+    area_gdf = gpd.GeoDataFrame(geometry=[area_of_interest])
+    total_road_length = road_gdf.length.sum()
+    total_area = area_gdf.area.sum()
+    coverage_ratio = total_road_length / total_area
+    return coverage_ratio
+</code></pre></div>
+<h5 id="_6">计算路口数量</h5>
+<p>通过遍历所有路点，找到位于路口的路点并获取唯一的路口ID。</p>
+<div class="highlight"><pre><span></span><code>def intersection_num(world):
+    carla_map = world.get_map()
+    waypoints = carla_map.generate_waypoints(distance=2.0)
+    junction_ids = set()
+    for waypoint in waypoints:
+        if waypoint.is_junction:
+            junction = waypoint.get_junction()
+            junction_ids.add(junction.id)
+    return len(junction_ids)
+</code></pre></div>
+<h5 id="_7">计算交通信号灯数量</h5>
+<p>它通过获取所有交通信号灯的参与者对象并计数来实现。</p>
+<div class="highlight"><pre><span></span><code>def traffic_num(world):
+    traffic_lights = world.get_actors().filter('traffic.traffic_light')
+    return len(traffic_lights)
+</code></pre></div>
+<h5 id="_8">计算道路平均宽度</h5>
+<p>它遍历所有路点，累计车道宽度并计算平均值。</p>
+<div class="highlight"><pre><span></span><code>def road_width(world):
+    carla_map = world.get_map()
+    waypoints = carla_map.generate_waypoints(2.0)
+    total_width = 0.0
+    lane_count = 0
+    for waypoint in waypoints:
+        total_width += waypoint.lane_width
+        lane_count += 1
+    if lane_count &gt; 0:
+        average_width = total_width / lane_count
+        return average_width
+    else:
+        return 0
+</code></pre></div>
+<h5 id="_9">模拟流量和真实流量相似性评估<span id="predict_flow"></span></h5>
+<p>给定10次真实交通流数据，与模拟获取得10次模拟交通流数据比较其相似性。</p>
+<h6 id="_10">获取模拟车流量</h6>
+<div class="highlight"><pre><span></span><code># 某个时刻西二环十字路口的车流量
+def get_vehicles_in_intersection(world, intersection_location, intersection_radius):
+    vehicles = world.get_actors().filter('vehicle.*')
+    vehicles_in_intersection = []
+
+    for vehicle in vehicles:
+        distance = get_distance(vehicle.get_location(), intersection_location)
+        if distance &lt;= intersection_radius:
+            vehicles_in_intersection.append(vehicle)
+
+    return len(vehicles_in_intersection)
+</code></pre></div>
+<h6 id="_11">计算相似性</h6>
+<div class="highlight"><pre><span></span><code>def anal_similarity(real_flow, sim_flow):
+    simulated_traffic = np.array(sim_flow)
+    real_traffic = np.array(real_flow)
+    # 数据标准化
+    simulated_traffic = (simulated_traffic - simulated_traffic.mean()) / simulated_traffic.std()
+    real_traffic = (real_traffic - real_traffic.mean()) / real_traffic.std()
+    # 计算余弦相似性
+    simulated_traffic = simulated_traffic.reshape(1, -1)
+    real_traffic = real_traffic.reshape(1, -1)
+    cosine_sim = cosine_similarity(simulated_traffic, real_traffic)
+    return cosine_sim
+</code></pre></div></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Changelog - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Changelog";
+        var mkdocs_page_input_path = "changelog.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Changelog</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/changelog.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><p>2.1版本主要特性：</p>
+<ol>
+<li>
+<p>虚拟驾驶舱</p>
+<p>原生支持罗技方向盘，力反馈；</p>
+<p>通用键盘鼠标控制 WASD + 鼠标，按Z表示倒车</p>
+<p>集成 SteamVR 的完全可驾驶虚拟现实自主车辆，SteamVR HMD 头部跟踪 (朝向 &amp; 位置)</p>
+<p>支持 HTC Vive Pro Eye，使用 HTC Vive Pro Eye VR 耳机进行实时眼动跟踪，包括：时间信息（基于耳机、世界和眼动仪）、三维眼睛凝视光线（左、右及组合）、2D 瞳孔位置（左和右）、瞳孔直径（左和右）、眼睛睁开度（左和右）、世界中的焦点及命中的参与者信息
+逼真的（可参数化的）后视镜和侧视镜</p>
+<p>车辆仪表板：速度计（默认单位为英里/小时）、档位指示器、转向信号
+“以自我为中心”的音频，响应式发动机转速（基于油门）、转向灯咔嗒声、档位切换</p>
+<p>非自我为中心的音频（非自主车辆的发动机转速）；世界环境音频、鸟鸣声、风声、烟雾声等</p>
+<p>能够将控制权移交给/接管 Carla 的 AI 轮式车辆控制器</p>
+</li>
+<li>
+<p>兼容最新版 Carla 0.9.16</p>
+<p>添加了 NVIDIA 神经重建引擎 (NuRec) 集成</p>
+<p>添加了 SimReady OpenUSD 和 MDL 转换器，以提供对 SimReady OpenUSD 阶段和 MDL 材质的导出和导入支持。</p>
+<p>添加了对左侧交通地图的支持</p>
+<p>在容器内运行 CARLA 时，支持从主机安装 UE4</p>
+<p>添加了对使用 Ubuntu 22 镜像的容器内 GUI 的支持</p>
+<p>在记录器中添加了车门</p>
+<p>添加了获取参与者组件变换的函数</p>
+<p>增加了数字孪生使用本地文件（osm 和 xodr）的可能性</p>
+<p>启用正确的材质合并以构建数字孪生</p>
+<p>添加了获取参与者骨骼变换的函数、添加了获取参与者骨骼和组件名称的函数、添加了获取参与者套接字变换的函数、添加了获取参与者套接字名称的函数</p>
+<p>扩展了调试绘图函数，允许在 HUD 层上绘制图元</p>
+<p>添加了更改加速度计 imui 传感器中重力变量的功能</p>
+<p>修复了系统中安装 ROS2 时出现的 ROS2 原生扩展构建错误。</p>
+<p>ROS2Native：强制下载 fast-dds 依赖项，以避免在 Linux 中未安装 boost_asio 和 tinyxml2 时构建崩溃。</p>
+<p>为车辆 Actor 添加了 API 函数 get_telemetry_data。</p>
+<p>添加了用于协作感知消息和自定义消息的 V2X 传感器，以支持车对车通信。</p>
+<p>为 BasicAgent.py 的检测结果添加了命名元组，以便使用类型提示和更好的语义。</p>
+<p>添加了对 PythonAPI 的类型提示支持。</p>
+<p>为 GlobalRoutePlanner 添加了类型提示，并使用 carla.Vector3D 代码替代 0.9.13 之前的 Numpy 代码。</p>
+<p>如果可用，请使用 ActorID 而不是 Unreal Engine ID 进行实例分割</p>
+<p>在服务器和客户端之间同步 Actor 边界框</p>
+<p>将 Actor_ID 添加到边界框</p>
+<p>现在可以从 carla.command 导入</p>
+<p>carla.ad 子包现在可以直接导入，以前不能直接导入（例如 import ad）</p>
+<p>修复了流量管理器在尝试访问不可用车辆时出现的段错误</p>
+<p>修复了 Python 示例/rss 中无效的比较</p>
+<p>更新了反向流量 PythonAPI 示例脚本，并添加了对航点引导的反向 AI 车辆的支持。</p>
+<p>修复了实例分割中样条线网格不可见的问题</p>
+<p>在 Windows 中同时兼容 VS 2019和 VS 2022，默认设置为 VS 2022</p>
+<p>添加了 env CARLA_CACHE_DIR，以便能够设置 CARLA CACHE 位置
+在实例分割中支持遮罩材质，从而可以对例如树叶或栅栏（类似于语义分割）</p>
+<p>添加了 API 函数 world.set_annotations_traverse_translucency，并实现了配置深度和语义+实例分割是否遍历半透明材质的功能。</p>
+<p>修复一些bug：包括</p>
+<pre><code>修复了实例分割中地形不可见的问题
+
+修复了 SensorData 的帧、时间戳和变换与摄像头传感器实际发送的图像不匹配的问题。
+
+修复了切换地图时导航信息无法加载的错误
+
+修复了 waypoint.next 和 .previous 在地图中两条相反方向的车道相继时导致循环的问题。
+
+防止加载 OpenDrive 文件时因 SignalReference 识别失败而导致的段错误
+
+make PythonAPI Windows：修复了由于 py 命令导致的与 Anaconda 不兼容的问题。
+
+修复了 Python 代理中当车辆列表为空时导致检查所有车辆 (BasicAgent.py) 的错误，并在没有行人的情况下将行人检测为车辆 (BehaviourAgent.py)。
+
+PythonAPI Sensor.is_listening 被定义了两次（属性和方法），已将其清理并澄清为方法。
+</code></pre>
+</li>
+<li>
+<p>兼容 AirSim 1.8</p>
+<p>手动控制无人机</p>
+<p>程序 API 控制，包括 C++、Python</p>
+<p>HDU 直接调控天气等参数</p>
+<p>建造四旋翼、六旋翼飞行器</p>
+<p>包括 CityEnviron、Coastline、LandscapeMountains、ZhangJiajie 等 fab 场景导入流</p>
+</li>
+</ol></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

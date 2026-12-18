@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Nvidia simready - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Nvidia simready";
+        var mkdocs_page_input_path = "nvidia_simready.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Nvidia simready</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/nvidia_simready.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="nvidia-simready"><a href="https://openhutb.github.io/hutb/nvidia_simready/">NVIDIA SimReady</a></h1>
+<p><strong>SimReady</strong> 是一项标准规范，针对的是旨在用于仿真环境的 3D 资产所关联的信息及元数据。SimReady 标准确保 3D 资产不仅是数字孪生中的高保真视觉资源，而且还具有组织良好的元数据定义，包括语义标记、密集字幕、非视觉传感器信息和物理属性。</p>
+<ul>
+<li><strong><a href="#simready-converter">SimReady 转换器</a></strong>  </li>
+<li><strong><a href="#exporting-an-asset-with-the-simready-converter">使用 SimReady 转换器导出 SimReady 资产</a></strong><ul>
+<li><a href="#exporting-a-map">导出地图</a></li>
+<li><a href="#exporting-a-vehicle-or-a-pedestrian">导出车辆或行人</a></li>
+</ul>
+</li>
+<li><strong><a href="#simready-export-options">SimReady 导出选项</a></strong></li>
+<li><strong><a href="#semantic-labels-and-q-codes">语义标签和 Q 码</a></strong></li>
+</ul>
+<h2 id="simready">SimReady 转换器</h2>
+<p>NVIDIA SimReady 转换器使 Carla 资产能够以符合 SimReady 标准的方式导出为通用场景描述 （Universal Scene Description, USD） 格式，从而便于将其导入到 OmniVerse 生态系统中的其他应用程序（如 Sensor RTX 或 RTX 渲染器）内，以进行联合仿真。</p>
+<p>SimReady 转换器在可能的情况下将虚幻对象、属性和参数映射到符合 USD/SimReady 的等效项，并应用适当的元数据（例如语义标签）用于模拟目的。</p>
+<h3 id="simready-simready">使用 SimReady 转换器导出 SimReady 资产</h3>
+<h4 id="_1">导出地图</h4>
+<p>要导出地图，请在 Carla 内容浏览器(content browser) 中找到相应的地图文件。例如，<code>Content &gt; Carla &gt; Maps</code>中的 <em>Town10HD_Opt</em>。</p>
+<p><img alt="map_asset" src="../img/nvidia/map_file.png"></p>
+<p>在内容浏览器中双击地图资产以加载它。选择<code>File &gt; Export All</code>。将<code>Save as type</code>设置为 <em>AV Sim 的通用场景描述二进制 SimReady 资产 (*.usd)</em>。</p>
+<p><img alt="export_simready_map" src="../img/nvidia/export_simready_map.png"></p>
+<p>选择资产的文件夹位置。单击 <em>保存(Save)</em> 选项后，将出现一个选项对话框。在大多数情况下，使用默认选项导出将有效。有关导出选项的更多详细信息，请参阅 <a href="#simready-export-options">SimReady 选项</a> 部分。</p>
+<p><img alt="options_simready_map" src="../img/nvidia/simready_export_options_map.png"></p>
+<h4 id="_2">导出车辆或行人</h4>
+<p>要导出车辆或行人，请找到蓝图文件。例如，<code>Content &gt;  Carla &gt; Blueprints &gt; Vehicles &gt; Ford_Crown</code>中的 <em>BP_Ford_Crown</em>  或 <code>Content &gt; Carla &gt; Blueprints &gt; Walkers</code> 中的 <em>BP_Walker</em>。右键单击蓝图并选择 <em>导出为 USD(Export as USD)</em>。</p>
+<p><img alt="vehicle_bp" src="../img/nvidia/bp_simready_export.png"></p>
+<p>将打开一个文件浏览器，为导出的 USD 文件选择一个位置。选择 <em>保存(Save)</em> 后，将打开一个选项对话框。默认选项适用于大多数情况。</p>
+<p><img alt="bp_export_options" src="../img/nvidia/simready_bp_export_options.png"></p>
+<p>有关 SimReady 导出选项的更多详细信息，请参阅以下部分。</p>
+<h2 id="simready_1">SimReady 导出选项</h2>
+<p>两个最重要的选项如下：</p>
+<ul>
+<li>
+<p><code>Include MDL</code> - 选择此选项会将虚幻材质转换为 MDL 材质。确保您要导出的应用程序与 MDL 材质兼容。Omniverse Kit 应用程序与 MDL 材料兼容。</p>
+</li>
+<li>
+<p><code>Include USD Preview Surface</code> - 选择此选项会导出带有 USD 预览表面的 USD，这可确保可视化的更广泛兼容性，但材质功能集更有限。这有助于确保在不支持完整 MDL 规范的应用程序中可以正确查看资产。</p>
+</li>
+</ul>
+<p>下表提供了有关可用导出选项的详细信息。更多详细信息可以在 Omniverse Connect 文档中找到 <a href="https://docs.omniverse.nvidia.com/connect/latest/ue4/manual.html#exporting-to-omniverse-as-usd-and-mdl">点击此处</a> 。</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Export Method</td>
+<td>共享（Shared） 组织材质，以便它们可以由许多资源共享\n模块化（Modular） 为<br>每个资源导出一个材质，以便资源及其材质都是独立的</td>
+</tr>
+<tr>
+<td>Include MDL</td>
+<td>导出 MDL 材料</td>
+</tr>
+<tr>
+<td>MDL Dependency Option</td>
+<td>包含依赖项 - 在目标文件夹中复制 MDL 依赖项（模板）。使用核心库依赖项 - 引用核心 MDL 库模板。</td>
+</tr>
+<tr>
+<td>Destination Unreal Template Path</td>
+<td>Omniverse Nucleus 上用于存放 MDL 依赖项（模板）的目标文件夹<br> 注意：必须选中一个文件，但实际仅使用该文件所在的文件夹</td>
+</tr>
+<tr>
+<td>Texture Size</td>
+<td>使用纹理设置或源文件作为导出纹理尺寸</td>
+</tr>
+<tr>
+<td>Export Texture as DDS</td>
+<td>将 DDS 文件保存至目标路径，并在材质中进行引用</td>
+</tr>
+<tr>
+<td>Include USD Preview Surface</td>
+<td>导出预览曲面</td>
+</tr>
+<tr>
+<td>Include Unreal Materials</td>
+<td>导出对 Unreal 材质的引用（注意：在导入或打开时，该材质必须已存在于 Unreal 项目中）</td>
+</tr>
+<tr>
+<td>Create a material overrides layer</td>
+<td>导出一个包含场景中所有材质引用覆盖（material reference overrides）的子层。 <br> 此外，为每种材质分别创建 USD 文件，而不是将其包含在道具场景（prop stages）中。</td>
+</tr>
+<tr>
+<td>Export physics data</td>
+<td>在静态网格体中包含碰撞数据（由于 USD 架构更新，此功能在 Unreal Engine 5.0 中不可用）</td>
+</tr>
+<tr>
+<td>Export source geometry for<br> Nanite high-poly detailed mesh</td>
+<td>以“暴力”方式将 Nanite 几何体导出为 USD 几何数据。 <br> （仅适用于 Unreal Engine 5.0；此操作会生成海量的三角形）</td>
+</tr>
+<tr>
+<td>USD Scenegraph Instancing</td>
+<td>将场景（Stage）中所有被引用的网格（Mesh）设为实例（Instance）。如果场景中存在重复的网格，此操作可在其他渲染器中大幅减少几何数据占用的 GPU 显存，但可能会对编辑工作流程造成阻碍。</td>
+</tr>
+<tr>
+<td>Export as Payloads</td>
+<td>在 stage 中使用载荷（payloads）而非引用（references）</td>
+</tr>
+<tr>
+<td>Export as Y-up axis</td>
+<td>若勾选此项，在导出 USD 和 MDL 文件时，场景向上轴（stage up-axis）将设为 Y 轴向上，而非默认的 Z 轴向上。</td>
+</tr>
+<tr>
+<td>Export Sublevels as Sublayers</td>
+<td>如果勾选此项，层级将作为 USD 子层导出，<br> 并在根阶段（root stage）中进行引用。</td>
+</tr>
+<tr>
+<td>Convert Skeleton root to identity transform</td>
+<td>此选项会将骨架的根节点转换为单位变换（identity transform），以支持有此要求的后续工具。在此次导出过程中，所有导出的动画都将经过相应变换，确保其能够在后续工具中正常使用。</td>
+</tr>
+<tr>
+<td>Include invisible levels</td>
+<td>如果勾选此项，处于隐藏状态的层级将包含在导出内容中，并被标记为不可见。</td>
+</tr>
+<tr>
+<td>Export Decal Actors as planes</td>
+<td>若勾选此项，贴花 Actor 将被导出为“悬浮（floating）”的平面网格体，并与各自的基准网格体保持一定偏移。</td>
+</tr>
+<tr>
+<td>Add extra extension to exports</td>
+<td>Stage 文件将命名为 <code>.stage.usd</code>，道具（props）将命名为 <code>.prop.usd</code>。</td>
+</tr>
+<tr>
+<td>Checkpoint Comment (Optional)</td>
+<td>为每个导出的文件在 Nucleus 服务器上设置检查点注释</td>
+</tr>
+</tbody>
+</table>
+<h2 id="q">语义标签和 Q代码</h2>
+<p>SimReady 标准使用 <a href="https://en.wikipedia.org/wiki/Q_code">Q 代码</a> 进行语义标记。Q 代码是三个字母代码的标准化集合，这些代码都以字母 Q 开头。SimReady 导出器为从 Carla 导出的每个语义标记项应用适当的 Q 代码，作为 USD 文件中对象元数据的一部分。您可以在 <a href="https://www.wikidata.org/wiki/Wikidata:Main_Page">维基数据网站</a> 上查找 Q 代码定义。</p>
+<p>下表显示了 Carla 语义类到 Q 码的映射：</p>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>Q 码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>道路（Road）</td>
+<td>Q34442</td>
+</tr>
+<tr>
+<td>人行道（SideWalk）</td>
+<td>Q177749</td>
+</tr>
+<tr>
+<td>建筑物（Building）</td>
+<td>Q41176</td>
+</tr>
+<tr>
+<td>墙（Wall）</td>
+<td>Q42948</td>
+</tr>
+<tr>
+<td>围栏（Fence）</td>
+<td>Q148571</td>
+</tr>
+<tr>
+<td>杆状物（Pole）</td>
+<td>Q2180428</td>
+</tr>
+<tr>
+<td>交通信号灯（TrafficLight）</td>
+<td>Q8004</td>
+</tr>
+<tr>
+<td>交通标志（TrafficSign）</td>
+<td>Q170285</td>
+</tr>
+<tr>
+<td>植被（Vegetation）</td>
+<td>Q187997</td>
+</tr>
+<tr>
+<td>地形（Terrain）</td>
+<td>Q186131</td>
+</tr>
+<tr>
+<td>天空（Sky）</td>
+<td>Q527</td>
+</tr>
+<tr>
+<td>行人（Pedestrian）</td>
+<td>Q221488</td>
+</tr>
+<tr>
+<td>骑行者（Rider）</td>
+<td>Q11998775</td>
+</tr>
+<tr>
+<td>小客车（Car）</td>
+<td>Q1420</td>
+</tr>
+<tr>
+<td>卡车（Truck）</td>
+<td>Q43193</td>
+</tr>
+<tr>
+<td>公交车（Bus）</td>
+<td>Q5638</td>
+</tr>
+<tr>
+<td>火车（Train）</td>
+<td>Q870</td>
+</tr>
+<tr>
+<td>摩托车（Motorcycle）</td>
+<td>Q34493</td>
+</tr>
+<tr>
+<td>自行车（Bicycle）</td>
+<td>Q11442</td>
+</tr>
+<tr>
+<td>静态（Static）</td>
+<td>Q2302426</td>
+</tr>
+<tr>
+<td>动态（Dynamic）</td>
+<td>Q2302426</td>
+</tr>
+<tr>
+<td>其他（Other）</td>
+<td>Q55107540</td>
+</tr>
+<tr>
+<td>水体（Water）</td>
+<td>Q283</td>
+</tr>
+<tr>
+<td>道路标线（RoadLine）</td>
+<td>Q1392287</td>
+</tr>
+<tr>
+<td>地面（Ground）</td>
+<td>Q36133</td>
+</tr>
+<tr>
+<td>桥梁（Bridge）</td>
+<td>Q12280</td>
+</tr>
+<tr>
+<td>铁轨（RailTrack）</td>
+<td>Q57498564</td>
+</tr>
+<tr>
+<td>护栏（GuardRail）</td>
+<td>Q1188866</td>
+</tr>
+</tbody>
+</table>
+<p>你好</p>
+<h2 id="_3">总结</h2>
+<p>从地图到车辆行人，从导出选项到 Q 码语义映射，SimReady 转换器为虚幻引擎资产打开了一条通往标准化仿真的高效通道。合理利用 MDL 材质、USD 预览表面、Payload 导出等选项，并准确应用 Q 码标签，你的数字孪生场景就能在 Sensor RTX、RTX 渲染器等协作模拟环境中发挥更大价值。不妨打开 Carla 内容浏览器，从导出第一张 SimReady 地图开始，让资产真正“可仿真、可理解、可复用”。</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

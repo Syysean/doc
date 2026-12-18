@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>脚本目录 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u811a\u672c\u76ee\u5f55";
+        var mkdocs_page_input_path = "catalogue_scripts.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">脚本目录</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/catalogue_scripts.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1">脚本目录</h1>
+<p>本文档概述了 OpenHUTB 可用 Python 示例的脚本和实用程序。您可以使用这些脚本来学习 OpenHUTB 的 Python API、执行实用功能或进行测试，并以此为基础编写自己的脚本。以下示例脚本位于 HUTB 代码库或软件包的 <a href="https://github.com/OpenHUTB/hutb/tree/hutb/PythonAPI/examples">PythonAPI/examples</a> 目录中。</p>
+<ul>
+<li><a href="#manual_control">手动控制</a></li>
+<li><a href="#automatic_control">自动控制</a></li>
+<li><a href="#generate_traffic">生成交通流</a></li>
+<li><a href="#inverted_ai_traffic">逆 AI 交通流</a></li>
+<li><a href="#start_recording">开始记录</a></li>
+<li><a href="#start_replaying">开始重放</a></li>
+<li><a href="#open3d_lidar">Open3D 可视化激光雷达数据</a></li>
+<li><a href="#bounding_boxes">边界框</a></li>
+<li><a href="#no_rendering_mode">非渲染模式</a></li>
+<li><a href="#dynamic_weather">动态天气</a></li>
+<li><a href="#lidar_to_camera">激光雷达数据投影到相机平面</a></li>
+<li><a href="#vehicle_gallery">载具画廊</a></li>
+</ul>
+<hr>
+<h2 id="_2">手动控制 <span id="manual_control"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/manual_control.py">manual_control.py</a></li>
+<li>示例使用：<code>python3 manual_control.py --res 800x600 --sync</code></li>
+</ul>
+<p>该脚本允许用户通过键盘在 OpenHUTB 地图上手动控制车辆，并在 Pygame 窗口中可视化显示传感器输出。对于初次接触 OpenHUTB 的用户而言，这是探索 OpenHUTB 地图以及理解车辆与传感器行为的首选入门脚本之一。此外，当 OpenHUTB 的核心功能（如渲染、物理模拟、交通系统或感知模块）发生变更，且这些变更可能影响外观、驾驶行为或传感器输出时，该脚本也是进行测试与调试的有力工具。</p>
+<p>该脚本会在地图上随机选择的生成点处生成一辆载具（即“自车”），并允许用户通过方向键或 WASD 键对其进行手动控制。此外，还提供其他键盘快捷键，用于切换载具、换挡、更改传感器类型、开始录制以及执行多种其他功能。</p>
+<p>您可以将手动控制与<a href="#generate-traffic">生成交通流脚本</a>结合使用，以驾驶车辆穿梭于车流之中。请务必先启动“生成交通流”脚本，再启动手动控制。切勿尝试以同步模式同时运行这两个脚本；在同步模式下，应当仅有一个客户端在运行。默认情况下，手动控制以异步模式运行，而“生成交通流”脚本以同步模式运行，因此在默认的同步配置下，两者能够顺畅协作。</p>
+<h3 id="_3">键盘命令</h3>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W, ↑</td>
+<td>油门</td>
+</tr>
+<tr>
+<td>S, ↓</td>
+<td>刹车</td>
+</tr>
+<tr>
+<td>A/D, ←, →</td>
+<td>向左/向右转向</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>切换倒档</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>手刹</td>
+</tr>
+<tr>
+<td>P</td>
+<td>切换自动驾驶</td>
+</tr>
+<tr>
+<td>M</td>
+<td>切换手动变速箱</td>
+</tr>
+<tr>
+<td>,/.</td>
+<td>升档/降档</td>
+</tr>
+<tr>
+<td>CTRL + W</td>
+<td>切换至 60 km/h 恒速模式</td>
+</tr>
+<tr>
+<td>L</td>
+<td>切换至下一种灯光类型</td>
+</tr>
+<tr>
+<td>SHIFT + L</td>
+<td>切换远光灯</td>
+</tr>
+<tr>
+<td>Z/X</td>
+<td>切换右/左转向灯</td>
+</tr>
+<tr>
+<td>I</td>
+<td>切换车内照明灯</td>
+</tr>
+<tr>
+<td>TAB</td>
+<td>更改传感器位置</td>
+</tr>
+<tr>
+<td>` or N</td>
+<td>下一个传感器</td>
+</tr>
+<tr>
+<td>[1-9]</td>
+<td>切换至传感器 [1-9]</td>
+</tr>
+<tr>
+<td>G</td>
+<td>切换雷达可视化</td>
+</tr>
+<tr>
+<td>C</td>
+<td>更改天气（Shift+C 反向）</td>
+</tr>
+<tr>
+<td>Backspace</td>
+<td>更换车辆</td>
+</tr>
+<tr>
+<td>O</td>
+<td>打开/关闭车辆所有车门</td>
+</tr>
+<tr>
+<td>T</td>
+<td>切换车辆遥测数据</td>
+</tr>
+<tr>
+<td>V</td>
+<td>选择下一个地图图层（Shift+V 反向）</td>
+</tr>
+<tr>
+<td>B</td>
+<td>加载当前选定的地图图层（按 Shift+B 卸载）</td>
+</tr>
+<tr>
+<td>R</td>
+<td>切换将图像录制到磁盘的功能</td>
+</tr>
+<tr>
+<td>CTRL + R</td>
+<td>切换模拟录制（将覆盖之前的录制内容）</td>
+</tr>
+<tr>
+<td>CTRL + P</td>
+<td>开始回放上次记录的模拟</td>
+</tr>
+<tr>
+<td>CTRL + +</td>
+<td>将回放的开始时间增加 1 秒（按住 SHIFT 键则增加 10 秒）</td>
+</tr>
+<tr>
+<td>CTRL + -</td>
+<td>将回放的开始时间减少 1 秒（按住 SHIFT 键则减少 10 秒）</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>切换 HUD</td>
+</tr>
+<tr>
+<td>H/?</td>
+<td>切换帮助</td>
+</tr>
+<tr>
+<td>ESC</td>
+<td>退出</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">命令行参数</h3>
+<p>该手动控制脚本包含多个用于配置的命令行参数：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--verbose</td>
+<td>-v</td>
+<td>-</td>
+<td>打印调试信息</td>
+</tr>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--autopilot</td>
+<td>-a</td>
+<td>未激活</td>
+<td>启用本车自动驾驶功能</td>
+</tr>
+<tr>
+<td>--res</td>
+<td></td>
+<td>1280x720</td>
+<td>所有摄像头传感器的像素分辨率</td>
+</tr>
+<tr>
+<td>--filter</td>
+<td></td>
+<td>vehicle.*</td>
+<td>按车型筛选</td>
+</tr>
+<tr>
+<td>--generation</td>
+<td></td>
+<td>2</td>
+<td>指定车型世代</td>
+</tr>
+<tr>
+<td>--rolename</td>
+<td></td>
+<td>hero</td>
+<td>分配给自车（ego vehicle）的角色名称</td>
+</tr>
+<tr>
+<td>--gamma</td>
+<td></td>
+<td>2.2</td>
+<td>RGB 相机的伽马校正</td>
+</tr>
+<tr>
+<td>--sync</td>
+<td></td>
+<td>未激活</td>
+<td>以同步模式激活脚本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">脚本变体</h3>
+<p>针对不同用途，有多种手动控制脚本版本。它们都使用相同的快捷键和大部分相同的命令行参数，有些版本还包含额外的命令行参数。</p>
+<h4 id="chrono">Chrono</h4>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/manual_control_chrono.py">manual_control_chrono.py</a></li>
+</ul>
+<p>该脚本启动基于 Chrono 物理引擎的手动控制模式，并使用 OpenHUTB 仓库/软件包中 <a href="https://github.com/OpenHUTB/hutb/tree/hutb/Co-Simulation/Chrono/Vehicles">Co-Simulation/Chrono/Vehicles</a> 目录下的轿车（Sedan）动力总成参数。</p>
+<h4 id="_6">鱼眼相机</h4>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/manual_control_fisheye.py">manual_control_fisheye.py</a></li>
+</ul>
+<p>此脚本以手动控制的方式启动鱼眼相机模型。此脚本与<a href="#manual-control">手动控制</a>脚本具有相同的快捷键和命令行参数。它还包含一些用于相机模型参数的额外命令行参数：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--fov</td>
+<td></td>
+<td>90.0</td>
+<td>相机视场角(field of view angle)</td>
+</tr>
+<tr>
+<td>--fov_mask</td>
+<td></td>
+<td>未激活</td>
+<td>视场之外的掩膜像素</td>
+</tr>
+<tr>
+<td>--fov_fade_size</td>
+<td></td>
+<td>0.0</td>
+<td>视场边缘的衰减，给定增宽因子</td>
+</tr>
+<tr>
+<td>--model</td>
+<td></td>
+<td>perspective</td>
+<td>相机模型: <br>透视投影 <br>等距投影 <br>等积投影 <br>正射投影 <br>立体投影 <br>kannala-brandt</td>
+</tr>
+<tr>
+<td>--k0</td>
+<td></td>
+<td>0.0831</td>
+<td>k0 Kannala-Brandt 参数</td>
+</tr>
+<tr>
+<td>--k1</td>
+<td></td>
+<td>0.0111</td>
+<td>k1 Kannala-Brandt 参数</td>
+</tr>
+<tr>
+<td>--k2</td>
+<td></td>
+<td>0.00858</td>
+<td>k2 Kannala-Brandt 参数</td>
+</tr>
+<tr>
+<td>--k3</td>
+<td></td>
+<td>0.000854</td>
+<td>k3 Kannala-Brandt 参数</td>
+</tr>
+<tr>
+<td>--equirectangular</td>
+<td></td>
+<td>未激活</td>
+<td>等距柱状投影</td>
+</tr>
+<tr>
+<td>--perspective</td>
+<td></td>
+<td>未激活</td>
+<td>透视投影</td>
+</tr>
+<tr>
+<td>--longitude_shift</td>
+<td>0.0</td>
+<td></td>
+<td>将等距柱状投影模型的视角中心移动一定角度</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_7">方向盘</h4>
+<ul>
+<li>脚本名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/manual_control_steeringwheel.py">manual_control_steeringwheel.py</a></li>
+</ul>
+<p>该脚本演示了如何通过 Pygame 的 Joystick 模块，利用外部方向盘来控制 OpenHUTB。</p>
+<hr>
+<h2 id="_8">自动控制 <span id="automatic_control"></span></h2>
+<ul>
+<li>脚本文件名：<code>automatic_control.py</code></li>
+<li>示例使用：<code>python3 automatic_control.py --agent Basic --loop</code></li>
+</ul>
+<p>自动控制功能利用 Carla Agents 库，实现车辆在 OpenHUTB 地图上的自动驾驶。Carla Agents 库包含多种用于演示目的的简单驾驶智能体实现。Pygame 窗口用于可视化展示车辆的摄像机画面。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--verbose</td>
+<td>-v</td>
+<td></td>
+<td>打印调试信息</td>
+</tr>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--res</td>
+<td></td>
+<td>1280x720</td>
+<td>所有摄像头传感器的像素分辨率</td>
+</tr>
+<tr>
+<td>--filter</td>
+<td></td>
+<td>vehicle.*</td>
+<td>按车型筛选</td>
+</tr>
+<tr>
+<td>--generation</td>
+<td></td>
+<td>2</td>
+<td>指定车型世代</td>
+</tr>
+<tr>
+<td>--sync</td>
+<td></td>
+<td>未激活</td>
+<td>以同步模式激活脚本</td>
+</tr>
+<tr>
+<td>--loop</td>
+<td>-l</td>
+<td>未激活</td>
+<td>到达上一个目的地后，设定一个新的随机目的地。</td>
+</tr>
+<tr>
+<td>--agent</td>
+<td>-a</td>
+<td></td>
+<td>代理类型, "Behavior", "Basic" 或 "Constant"</td>
+</tr>
+<tr>
+<td>--behavior</td>
+<td>-b</td>
+<td></td>
+<td>代理行为, "cautious", "normal" 或 "aggressive"</td>
+</tr>
+<tr>
+<td>--seed</td>
+<td>-s</td>
+<td></td>
+<td>用于重复执行的种子值</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_9">生成交通流 <span id="generate_traffic"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/generate_traffic.py">generate_traffic.py</a></li>
+<li>示例使用：<code>python3 generate_traffic.py -n 100</code></li>
+</ul>
+<p>该脚本会在选定的 OpenHUTB 地图上生成不同密度的交通流，同时也会生成行人。交通流和行人的密度可以通过命令行参数进行选择。该交通流生成脚本可以与手动控制结合使用，使车辆能够在已生成交通流的地图上行驶。</p>
+<h3 id="_10">命令行参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--number-of-vehicles</td>
+<td>-n</td>
+<td>30</td>
+<td>要生成的车辆数量</td>
+</tr>
+<tr>
+<td>--number-of-walkers</td>
+<td>-w</td>
+<td>10</td>
+<td>要生成的行人数量</td>
+</tr>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--safe</td>
+<td></td>
+<td></td>
+<td>不要生成容易引发事故的载具</td>
+</tr>
+<tr>
+<td>--filterv</td>
+<td></td>
+<td>vehicle.*</td>
+<td>按字符串筛选车型</td>
+</tr>
+<tr>
+<td>--filterw</td>
+<td></td>
+<td>walker.pedestrian.*</td>
+<td>按字符串筛选行人模型</td>
+</tr>
+<tr>
+<td>--generationv</td>
+<td></td>
+<td>All</td>
+<td>指定车辆世代：“1”、“2”或“All”（全部）</td>
+</tr>
+<tr>
+<td>--generationw</td>
+<td></td>
+<td>All</td>
+<td>指定行人生成世代，“1”、“2”或“全部”</td>
+</tr>
+<tr>
+<td>--tm-port</td>
+<td></td>
+<td>8000</td>
+<td>指定交通管理器的 TCP 端口</td>
+</tr>
+<tr>
+<td>--asynch</td>
+<td></td>
+<td>未激活</td>
+<td>以同步模式运行脚本</td>
+</tr>
+<tr>
+<td>--hybrid</td>
+<td></td>
+<td>未激活</td>
+<td>为交通管理器激活混合模式</td>
+</tr>
+<tr>
+<td>--seed</td>
+<td>-s</td>
+<td></td>
+<td>用于随机生成的整数种子（激活交通管理器的确定性模式）</td>
+</tr>
+<tr>
+<td>--seedw</td>
+<td></td>
+<td></td>
+<td>行人模块的整数种子</td>
+</tr>
+<tr>
+<td>--car-lights-on</td>
+<td></td>
+<td>False</td>
+<td>启用由交通管理器进行的自动交通灯管理</td>
+</tr>
+<tr>
+<td>--hero</td>
+<td></td>
+<td>False</td>
+<td>提名一款英雄载具</td>
+</tr>
+<tr>
+<td>--respawn</td>
+<td></td>
+<td>False</td>
+<td>在大地图上自动重置处于休眠状态的载具</td>
+</tr>
+<tr>
+<td>--no-rendering</td>
+<td></td>
+<td>未激活</td>
+<td>为 Carla 服务器启用无渲染模式</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ai">逆 AI 交通流 <span id="inverted_ai_traffic"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/invertedai_traffic.py">invertedai_traffic.py</a></li>
+<li>示例使用：<code>python3 invertedai_traffic.py -iai-key &lt;token&gt; --record</code></li>
+</ul>
+<p>该脚本演示了如何启动由 <a href="https://www.inverted.ai/home">Inverted AI</a> 的 AI 交通引擎驱动的 Carla 交通仿真。您需要提供 Inverted AI API 密钥；请前往其官网<a href="https://www.inverted.ai/portal/login">注册</a>以获取密钥。</p>
+<h3 id="_11">命令行参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--number-of-vehicles</td>
+<td>-n</td>
+<td>30</td>
+<td>要生成的车辆数量</td>
+</tr>
+<tr>
+<td>--number-of-walkers</td>
+<td>-w</td>
+<td>10</td>
+<td>要生成的行人数量</td>
+</tr>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--safe</td>
+<td></td>
+<td></td>
+<td>不要生成容易引发事故的载具。</td>
+</tr>
+<tr>
+<td>--filterv</td>
+<td></td>
+<td>vehicle.*</td>
+<td>按字符串筛选车型</td>
+</tr>
+<tr>
+<td>--filterw</td>
+<td></td>
+<td>walker.pedestrian.*</td>
+<td>按字符串筛选行人模型</td>
+</tr>
+<tr>
+<td>--generationv</td>
+<td></td>
+<td>All</td>
+<td>指定载具的世代：“1”、“2”或“All”（全部）</td>
+</tr>
+<tr>
+<td>--generationw</td>
+<td></td>
+<td>All</td>
+<td>指定行人的世代：“1”、“2”或“All”（全部）</td>
+</tr>
+<tr>
+<td>--seed</td>
+<td>-s</td>
+<td></td>
+<td>用于随机生成的整数种子（激活交通管理器的确定性模式）</td>
+</tr>
+<tr>
+<td>--hero</td>
+<td></td>
+<td>未激活</td>
+<td>将其中一辆载具设为英雄单位。</td>
+</tr>
+<tr>
+<td>--iai-key</td>
+<td></td>
+<td></td>
+<td>Inverted AI API 密钥</td>
+</tr>
+<tr>
+<td>--record</td>
+<td></td>
+<td>未激活</td>
+<td>使用 Carla 记录器记录仿真过程。</td>
+</tr>
+<tr>
+<td>--sim-length</td>
+<td></td>
+<td>60</td>
+<td>模拟时长（秒）</td>
+</tr>
+<tr>
+<td>--location</td>
+<td></td>
+<td>carla:Town10HD</td>
+<td>用于模拟仿真的 IAI 格式地图</td>
+</tr>
+<tr>
+<td>--capacity</td>
+<td></td>
+<td>100</td>
+<td>四叉树叶节点分裂阈值</td>
+</tr>
+<tr>
+<td>--width</td>
+<td></td>
+<td>250</td>
+<td>初始化交通的区域宽度</td>
+</tr>
+<tr>
+<td>--height</td>
+<td></td>
+<td>250</td>
+<td>触发交通流初始化的区域高度</td>
+</tr>
+<tr>
+<td>--map-center</td>
+<td></td>
+<td>-50,20</td>
+<td>待初始化的区域中心</td>
+</tr>
+<tr>
+<td>--iai-async</td>
+<td></td>
+<td>未激活</td>
+<td>异步调用 IAI DRIVE</td>
+</tr>
+<tr>
+<td>--api-model</td>
+<td></td>
+<td>bI5p</td>
+<td>IAI API 模型版本</td>
+</tr>
+<tr>
+<td>--iai-log</td>
+<td></td>
+<td>未激活</td>
+<td>存储联合模拟的日志文件</td>
+</tr>
+<tr>
+<td>--iai-waypoint-distance</td>
+<td></td>
+<td>15</td>
+<td>IAI 智能体距离下一个航点的距离</td>
+</tr>
+<tr>
+<td>--iai-waypoint-detection-threshold</td>
+<td></td>
+<td>2</td>
+<td>视为已完成的航点距离</td>
+</tr>
+<tr>
+<td>--iai-max-distance-away</td>
+<td></td>
+<td>20</td>
+<td>为代理设置新航点前的最大距离</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_12">开始记录 <span id="start_recording"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/start_recording.py">start_recording.py</a></li>
+<li>示例使用：<code>python3 start_recording.py</code></li>
+</ul>
+<p>该脚本演示了如何使用 Carla 记录器。脚本会生成一些交通流，并利用<a href="../foundations/#recorder">Carla 记录器</a>将车辆的移动情况记录为日志。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--number-of-vehicles</td>
+<td>-n</td>
+<td>30</td>
+<td>要生成的载具数量</td>
+</tr>
+<tr>
+<td>--delay</td>
+<td>-d</td>
+<td>2.0</td>
+<td>两次生成之间的延迟时间（秒）</td>
+</tr>
+<tr>
+<td>--safe</td>
+<td></td>
+<td></td>
+<td>不要生成容易引发事故的载具。</td>
+</tr>
+<tr>
+<td>--recorder_filename</td>
+<td>-f</td>
+<td>test1.log</td>
+<td>记录日志的文件名</td>
+</tr>
+<tr>
+<td>--recorder_time</td>
+<td>-t</td>
+<td>0</td>
+<td>记录时长</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_13">开始重放 <span id="start_replaying"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/start_replaying.py">start_replaying.py</a></li>
+<li>示例使用：<code>python3 start_replaying.py -f carla.log</code> </li>
+</ul>
+<p>该脚本演示了如何使用 Carla 重放器。  </p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--duration</td>
+<td>-d</td>
+<td>0.0</td>
+<td>Duration to replay</td>
+</tr>
+<tr>
+<td>--recorder_filename</td>
+<td>-f</td>
+<td>test1.log</td>
+<td>记录日志的文件名</td>
+</tr>
+<tr>
+<td>--camera</td>
+<td>-c</td>
+<td>0</td>
+<td>摄像机跟随具有指定整数 ID 的参与者。</td>
+</tr>
+<tr>
+<td>--time-factor</td>
+<td>-x</td>
+<td>1.0</td>
+<td>播放时间倍率，例如 2.0 表示双倍速度</td>
+</tr>
+<tr>
+<td>--ignore-hero</td>
+<td>-i</td>
+<td>未激活</td>
+<td>忽略英雄载具</td>
+</tr>
+<tr>
+<td>--move-spectator</td>
+<td></td>
+<td>未激活</td>
+<td>移动观察者相机</td>
+</tr>
+<tr>
+<td>--top-view</td>
+<td></td>
+<td>未激活</td>
+<td>激活俯视鸟瞰视图</td>
+</tr>
+<tr>
+<td>--spawn-sensors</td>
+<td></td>
+<td>未激活</td>
+<td>在重放模拟中生成传感器</td>
+</tr>
+<tr>
+<td>--map-override</td>
+<td>-m</td>
+<td></td>
+<td>用于替换日志文件中 OpenDRIVE 名称的地图名称</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="open3d">Open3D 可视化激光雷达数据 <span id="open3d_lidar"></span></h2>
+<ul>
+<li>脚本文件名：<code>open3d_lidar.py</code></li>
+<li>示例使用： <code>python3 open3d_lidar.py --semantic --points-per-second 100000</code> </li>
+</ul>
+<p>该脚本演示了由 Carla 的激光雷达（LIDAR）传感器和语义激光雷达传感器生成的点云数据的可视化效果。可视化过程使用了 <a href="https://www.open3d.org">Open3D 库</a>，该库因其高效的点云可视化性能而受到 Carla 开发团队的推荐。</p>
+<h3 id="_14">命令行参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--no-rendering</td>
+<td></td>
+<td></td>
+<td>启用无渲染模式</td>
+</tr>
+<tr>
+<td>--semantic</td>
+<td></td>
+<td>未激活</td>
+<td>使用语义激光雷达</td>
+</tr>
+<tr>
+<td>--no-noise</td>
+<td></td>
+<td>未激活</td>
+<td>不要增加噪音和丢弃</td>
+</tr>
+<tr>
+<td>--no-autopilot</td>
+<td></td>
+<td>未激活</td>
+<td>禁用自动驾驶功能，车辆保持静止。</td>
+</tr>
+<tr>
+<td>--show-axis</td>
+<td></td>
+<td>未激活</td>
+<td>显示笛卡尔坐标轴</td>
+</tr>
+<tr>
+<td>--filter</td>
+<td></td>
+<td>vehicle.*</td>
+<td>按字符串筛选车型</td>
+</tr>
+<tr>
+<td>--upper-fov</td>
+<td></td>
+<td>15.0</td>
+<td>激光雷达的上方视场角（以度为单位）</td>
+</tr>
+<tr>
+<td>--lower-fov</td>
+<td></td>
+<td>-25.0</td>
+<td>激光雷达视场角（以度为单位）的下限值</td>
+</tr>
+<tr>
+<td>--channels</td>
+<td></td>
+<td>64.0</td>
+<td>激光雷达通道数</td>
+</tr>
+<tr>
+<td>--range</td>
+<td></td>
+<td>100.0</td>
+<td>激光雷达的最大量程（单位：米）</td>
+</tr>
+<tr>
+<td>--points-per-second</td>
+<td></td>
+<td>500000</td>
+<td>每秒激光雷达点数</td>
+</tr>
+<tr>
+<td>-x</td>
+<td></td>
+<td>0.0</td>
+<td>激光雷达传感器的 X 轴偏移量</td>
+</tr>
+<tr>
+<td>-y</td>
+<td></td>
+<td>0.0</td>
+<td>激光雷达传感器的 Y 轴偏移量</td>
+</tr>
+<tr>
+<td>-z</td>
+<td></td>
+<td>0.0</td>
+<td>激光雷达传感器的 Z 轴偏移量</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_15">边界框 <span id="bounding_boxes"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/bounding_boxes.py">bounding_boxes.py</a></li>
+<li>示例使用：<code>python3 bounding_boxes.py -d 100</code> </li>
+</ul>
+<p>该脚本演示了如何通过 Python API 获取 3D 和 2D 边界框，并将其投影到相机视图平面上进行可视化。此外，该脚本还支持将 3D 和 2D 边界框信息以 JSON 格式保存，并同步记录 PNG 格式的相机帧图像。边界框在 Pygame 窗口中进行可视化显示；用户可以通过数字键“2”和“3”在 3D 和 2D 边界框视图之间进行切换。脚本允许通过命令行参数设置距离阈值，超出该阈值的边界框将不会被可视化或记录。</p>
+<ul>
+<li>
+<p><strong>3D 边界框</strong>: 3D 边界框的坐标是在车辆局部坐标系下给出的，以车辆边界框的中心为原点。为了进行可视化，利用相机的内参将 3D 边界框投影到相机平面上。这些坐标是根据每个参与者（actor）的 <code>bounding_box</code> 属性推导出来的。 </p>
+</li>
+<li>
+<p><strong>2D 边界框</strong>: 2D 边界框以相机视平面的像素级图像坐标表示。这些 2D 边界框由实例分割图像得出。 </p>
+</li>
+</ul>
+<h3 id="_16">快捷键</h3>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>开始记录边界框和摄像机帧</td>
+</tr>
+<tr>
+<td>3</td>
+<td>可视化 3D 边界框</td>
+</tr>
+<tr>
+<td>2</td>
+<td>可视化 2D 边界框</td>
+</tr>
+<tr>
+<td>ESC</td>
+<td>退出</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_17">命令行参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--distance</td>
+<td>-d</td>
+<td>50</td>
+<td>边界框的距离阈值</td>
+</tr>
+<tr>
+<td>--res</td>
+<td></td>
+<td>1280x720</td>
+<td>相机传感器的像素分辨率（包括实例分割相机）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_18">非渲染模式 <span id="no_rendering_mode"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/no_rendering_mode.py">no_rendering_mode.py</a></li>
+<li>示例使用：<code>python3 no_rendering_mode.py --res 800x600 --filter lincoln_mkz_2020</code></li>
+</ul>
+<p>为了有效地使用此脚本，您应该按如下方式以无渲染模式启动 Carla 服务器：</p>
+<div class="highlight"><pre><span></span><code>./CarlaUE4.sh<span class="w"> </span>--no-rendering
+</code></pre></div>
+<p>该脚本演示了如何在 Carla 的“无渲染模式”（no-rendering mode）下可视化地图与载具。该模式会禁用观察者视图（spectator view），从而使 Carla 能够以高性能配置运行，实现 100 FPS 或更高的帧率。脚本利用 Pygame 窗口，通过简单的边界框和二维路面来呈现场景的俯视二维视图。当在不使用传感器的情况下进行交通仿真，或利用第三方渲染器进行渲染时，这种方式非常实用。</p>
+<h3 id="_19">快捷键</h3>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TAB</td>
+<td>切换英雄模式</td>
+</tr>
+<tr>
+<td>鼠标滚轮</td>
+<td>放大 / 缩小</td>
+</tr>
+<tr>
+<td>鼠标拖动</td>
+<td>移动地图（仅限地图模式）</td>
+</tr>
+<tr>
+<td>W, ↑</td>
+<td>油门</td>
+</tr>
+<tr>
+<td>S, ↓</td>
+<td>刹车</td>
+</tr>
+<tr>
+<td>A/D, ←, →</td>
+<td>向左/向右转向</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>切换倒车</td>
+</tr>
+<tr>
+<td>空格</td>
+<td>手刹</td>
+</tr>
+<tr>
+<td>P</td>
+<td>切换自动驾驶</td>
+</tr>
+<tr>
+<td>M</td>
+<td>切换手动变速箱</td>
+</tr>
+<tr>
+<td>,/.</td>
+<td>升档/降档</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>切换 HUD</td>
+</tr>
+<tr>
+<td>I</td>
+<td>切换参与者 ID</td>
+</tr>
+<tr>
+<td>H/?</td>
+<td>切换帮助</td>
+</tr>
+<tr>
+<td>ESC</td>
+<td>退出</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_20">命令行参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--verbose</td>
+<td>-v</td>
+<td></td>
+<td>打印调试信息</td>
+</tr>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--res</td>
+<td></td>
+<td>1280x720</td>
+<td>显示窗口的像素分辨率</td>
+</tr>
+<tr>
+<td>--filter</td>
+<td></td>
+<td>vehicle.*</td>
+<td>按字符串筛选载具</td>
+</tr>
+<tr>
+<td>--map</td>
+<td></td>
+<td>None</td>
+<td>在指定地图上开始新的轮次</td>
+</tr>
+<tr>
+<td>--no-rendering</td>
+<td></td>
+<td>未激活</td>
+<td>关闭服务器端渲染</td>
+</tr>
+<tr>
+<td>--show-triggers</td>
+<td></td>
+<td>未激活</td>
+<td>显示交通信号灯的触发区域</td>
+</tr>
+<tr>
+<td>--show-connections</td>
+<td></td>
+<td>未激活</td>
+<td>显示航点连接</td>
+</tr>
+<tr>
+<td>--show-spawn-points</td>
+<td></td>
+<td>未激活</td>
+<td>显示推荐生成点</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_21">动态天气 <span id="dynamic_weather"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/dynamic_weather.py">dynamic_weather.py</a></li>
+<li>示例使用：<code>python3 no_rendering_mode.py --res 800x600 --filter lincoln_mkz_2020</code></li>
+</ul>
+<p>该脚本演示了如何在 Carla 运行时修改天气设置，从而实现在模拟过程中改变天气状况。</p>
+<h3 id="_22">命令行参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--speed</td>
+<td></td>
+<td>1.0</td>
+<td>天气变化速率</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_23">激光雷达数据投影到相机平面 <span id="lidar_to_camera"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/lidar_to_camera.py">lidar_to_camera.py</a></li>
+<li>示例使用：<code>python3 lidar_to_camera.py --res 800x600 --points-per-second 50000</code></li>
+</ul>
+<p>该脚本演示了如何将激光雷达（LiDAR）点云投影到相机平面上。脚本会将包含投影点云的相机帧保存到运行该脚本的终端所在根目录下的 <code>_out</code> 文件夹中。</p>
+<h3 id="_24">命令行参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>简写形式</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--verbose</td>
+<td>-v</td>
+<td></td>
+<td>打印调试信息</td>
+</tr>
+<tr>
+<td>--host</td>
+<td>-h</td>
+<td>127.0.0.1</td>
+<td>主机 IP 地址</td>
+</tr>
+<tr>
+<td>--port</td>
+<td>-p</td>
+<td>2000</td>
+<td>用于 Carla 客户端的 TCP 端口</td>
+</tr>
+<tr>
+<td>--res</td>
+<td></td>
+<td>1280x720</td>
+<td>显示窗口的像素分辨率</td>
+</tr>
+<tr>
+<td>--frames</td>
+<td></td>
+<td>500</td>
+<td>要录制的帧数</td>
+</tr>
+<tr>
+<td>--dot-extent</td>
+<td></td>
+<td>2</td>
+<td>以像素为单位的激光雷达点范围</td>
+</tr>
+<tr>
+<td>--no-noise</td>
+<td></td>
+<td>未激活</td>
+<td>不要添加噪音和丢弃</td>
+</tr>
+<tr>
+<td>--upper-fov</td>
+<td></td>
+<td>15.0</td>
+<td>激光雷达视场角（以度为单位）的上限值</td>
+</tr>
+<tr>
+<td>--lower-fov</td>
+<td></td>
+<td>-25.0</td>
+<td>激光雷达视场角（以度为单位）的下限值</td>
+</tr>
+<tr>
+<td>--channels</td>
+<td></td>
+<td>64.0</td>
+<td>激光雷达通道数</td>
+</tr>
+<tr>
+<td>--range</td>
+<td></td>
+<td>100.0</td>
+<td>激光雷达的最大量程（单位：米）</td>
+</tr>
+<tr>
+<td>--points-per-second</td>
+<td></td>
+<td>100000</td>
+<td>每秒激光雷达点数</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_25">载具画廊 <span id="vehicle_gallery"></span></h2>
+<ul>
+<li>脚本文件名：<a href="https://github.com/OpenHUTB/hutb/blob/hutb/PythonAPI/examples/vehicle_gallery.py">vehicle_gallery.py</a></li>
+<li>示例使用：<code>python3 vehicle_gallery.py</code></li>
+</ul>
+<p>该脚本按顺序展示所有 OpenHUTB 车辆的 360 度视图。</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

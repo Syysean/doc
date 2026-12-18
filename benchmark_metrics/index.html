@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>计算的基准性能指标 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u8ba1\u7b97\u7684\u57fa\u51c6\u6027\u80fd\u6307\u6807";
+        var mkdocs_page_input_path = "benchmark_metrics.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">计算的基准性能指标</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/benchmark_metrics.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1">计算的基准性能指标</h1>
+<p>本页介绍了性能指标模块。此模块用于根据代理在基准测试期间执行的操作计算结果摘要。</p>
+<h2 id="_2">提供性能指标</h2>
+<p>驾驶基准性能指标模块提供以下性能指标：</p>
+<ul>
+<li>
+<p><strong>成功百分比</strong>：代理成功完成的情节（任务姿势）的百分比。</p>
+</li>
+<li>
+<p><strong>平均完成度</strong>：代理能够到达目标的平均距离。</p>
+</li>
+<li>
+<p><strong>越野路口</strong>：代理驶出道路的次数。只有当车辆在道路外的面积大于阈值时，才会计算路口。</p>
+</li>
+<li>
+<p><strong>其他车道交叉口</strong>：代理进入其他车道的次数。只有当其他车道上的车辆面积大于阈值时，才会计算交叉口。</p>
+</li>
+<li>
+<p><strong>车辆碰撞</strong>：影响量大于阈值的车辆碰撞次数。</p>
+</li>
+<li>
+<p><strong>行人碰撞</strong>：与行人发生碰撞且影响大于阈值的次数。</p>
+</li>
+<li>
+<p><strong>一般碰撞</strong>：与所有其他物体发生碰撞且影响大于阈值的次数。</p>
+</li>
+</ul>
+<h2 id="_3">执行并设置参数</h2>
+<p>指标作为基准测试的最后一步进行计算，并将结果摘要存储在 json 文件中。内部执行如下：</p>
+<div class="highlight"><pre><span></span><code><span class="n">metrics_object</span> <span class="o">=</span> <span class="n">Metrics</span><span class="p">(</span><span class="n">metrics_parameters</span><span class="p">)</span>
+<span class="n">summary_dictionary</span> <span class="o">=</span> <span class="n">metrics_object</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">path_to_execution_log</span><span class="p">)</span>
+</code></pre></div>
+<p>Metric 的计算函数接收执行日志的完整路径。Metric 类应该使用一些参数进行实例化。这些参数包括：</p>
+<ul>
+<li><strong>阈值</strong>：指标使用的阈值。</li>
+<li><strong>帧重新计数</strong>：犯规后，设置代理需要继续犯规的帧数，才会将其计为另一次犯规。</li>
+<li><strong>跳过帧数</strong>：与碰撞或交叉开始后跳过的帧数有关。</li>
+</ul>
+<p>这些参数被定义为 <em>实验套件</em> 基类的属性，可以在您的 <a href="https://carla.readthedocs.io/en/stable/benchmark_creating/#defining-the-experiment-suite">自定义实验套件</a> 中重新定义。</p>
+<p>默认参数为：</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">metrics_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Property to return the parameters for the metrics module</span>
+<span class="sd">    Could be redefined depending on the needs of the user.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">{</span>
+
+        <span class="s1">'intersection_offroad'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'frames_skip'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+                                 <span class="s1">'frames_recount'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
+                                 <span class="s1">'threshold'</span><span class="p">:</span> <span class="mf">0.3</span>
+                                 <span class="p">},</span>
+        <span class="s1">'intersection_otherlane'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'frames_skip'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+                                   <span class="s1">'frames_recount'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
+                                   <span class="s1">'threshold'</span><span class="p">:</span> <span class="mf">0.4</span>
+                                   <span class="p">},</span>
+        <span class="s1">'collision_other'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'frames_skip'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+                            <span class="s1">'frames_recount'</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
+                            <span class="s1">'threshold'</span><span class="p">:</span> <span class="mi">400</span>
+                            <span class="p">},</span>
+        <span class="s1">'collision_vehicles'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'frames_skip'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+                               <span class="s1">'frames_recount'</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+                               <span class="s1">'threshold'</span><span class="p">:</span> <span class="mi">400</span>
+                               <span class="p">},</span>
+        <span class="s1">'collision_pedestrians'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'frames_skip'</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+                                  <span class="s1">'frames_recount'</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+                                  <span class="s1">'threshold'</span><span class="p">:</span> <span class="mi">300</span>
+                                  <span class="p">},</span>
+
+          <span class="p">}</span>
+</code></pre></div></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

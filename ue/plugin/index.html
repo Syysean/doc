@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Carla 插件 - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Carla \u63d2\u4ef6";
+        var mkdocs_page_input_path = "ue/plugin.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Carla 插件</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/ue/plugin.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="carla">Carla 插件</h1>
+<p><img alt="" src="../../img/ue/plugin_directory.jpg"></p>
+<ul>
+<li>Binaries：编译后的dll文件存放位置</li>
+<li>Content：游戏资源Asset文件存放位置</li>
+<li>Intermediate：编译的中间文件存放位置</li>
+<li>Resources：一般为图标的存放位置</li>
+<li>Source：代码存放位置</li>
+<li>.uplugin：插件模块配置文件，JSON格式</li>
+<li>.Build.cs：每个.Build.cs文件声明派生自<strong>ModuleRules</strong>基类的类，并设置属性控制器从构造函数进行编译的方式。由虚幻编译工具编译，并被构造来确定整体编译环境。使用C#语法。</li>
+</ul>
+<h2 id="carlauplugin">插件的描述文件 Carla.uplugin</h2>
+<p><code>Carla.uplugin</code> 是插件json格式的插件描述文件，可以在插件编辑器中进行修改。</p>
+<p><img alt="" src="../../img/ue/carla_uplugin.jpg"></p>
+<p>对应的文件内容为：
+</p><div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"FileVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"VersionName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.9.15"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"FriendlyName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CARLA"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Open-source simulator for autonomous driving research."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Science"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"CreatedBy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Computer Vision Center (CVC) at the Universitat Autonoma de Barcelona (UAB)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"CreatedByURL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://carla.org"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"DocsURL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://carla.readthedocs.io"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"MarketplaceURL"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"SupportURL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/carla-simulator/carla/issues"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"CanContainContent"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"IsBetaVersion"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Installed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Modules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Carla"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"Type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Runtime"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"LoadingPhase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PreDefault"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"AdditionalDependencies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"Engine"</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"Plugins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PhysXVehicles"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"Name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ProceduralMeshComponent"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>模块描述符Modules</strong> 必须有Name和Type字段。</p>
+<ul>
+<li>Name：是插件模块的唯一命名，将随着插件而加载。在运行时，插件的Binaries文件夹中需存在正确的插件二进制文件，并带有指定模块命名。</li>
+<li>Type：是模块的类型，决定了该插件<strong>适合于那种类型的应用程序加载</strong>。有效的几项是：Runtime、RuntimeNoCommandlet、Developer、Editor；其中 <strong>Runtime</strong> 的模块在无论何时都会被加载，哪怕是在最终发行的游戏版本中也会。Developer 的模块只会在 <strong>Development</strong> 运行时或者编辑器版本中才会被加载，并不在在最终发行版本中加载。<strong>Editor</strong> 模块只会随着 Editor 的启动被加载。插件也可以使用几种不同类型的组合来达到所需要的目的。</li>
+<li>LoadingPhase：控制插件在引擎启动的何时被加载。</li>
+</ul>
+<h2 id="carlabuildcs">插件的编译配置文件 Carla.Build.cs 描述模块编译方法</h2>
+<details>
+<summary><b>Carla.Build.cs</b> </summary>
+
+<div class="highlight"><pre><span></span><code><span class="c1">// Copyright 1998-2017 Epic Games, Inc. All Rights Reserved.</span>
+
+<span class="err">usi</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">Sys</span><span class="kc">te</span><span class="err">m;</span>
+<span class="err">usi</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">Sys</span><span class="kc">te</span><span class="err">m.IO;</span>
+<span class="err">usi</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">U</span><span class="kc">nreal</span><span class="err">BuildTool;</span>
+
+<span class="err">public</span><span class="w"> </span><span class="err">class</span><span class="w"> </span><span class="err">Carla</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">ModuleRules</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="err">bool</span><span class="w"> </span><span class="err">Usi</span><span class="kc">n</span><span class="err">gCarSim</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">false</span><span class="err">;</span>
+<span class="w">  </span><span class="err">bool</span><span class="w"> </span><span class="err">Usi</span><span class="kc">n</span><span class="err">gChro</span><span class="kc">n</span><span class="err">o</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">false</span><span class="err">;</span>
+<span class="w">  </span><span class="err">bool</span><span class="w"> </span><span class="err">Usi</span><span class="kc">n</span><span class="err">gPy</span><span class="kc">t</span><span class="err">orch</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">false</span><span class="err">;</span>
+<span class="w">  </span><span class="err">bool</span><span class="w"> </span><span class="err">Usi</span><span class="kc">n</span><span class="err">gRos</span><span class="mi">2</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">false</span><span class="err">;</span>
+<span class="w">  </span><span class="err">priva</span><span class="kc">te</span><span class="w"> </span><span class="err">bool</span><span class="w"> </span><span class="err">IsWi</span><span class="kc">n</span><span class="err">dows(ReadO</span><span class="kc">nl</span><span class="err">yTarge</span><span class="kc">t</span><span class="err">Rules</span><span class="w"> </span><span class="err">Targe</span><span class="kc">t</span><span class="err">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="err">re</span><span class="kc">turn</span><span class="w"> </span><span class="err">(Targe</span><span class="kc">t</span><span class="err">.Pla</span><span class="kc">tf</span><span class="err">orm</span><span class="w"> </span><span class="err">==</span><span class="w"> </span><span class="err">U</span><span class="kc">nreal</span><span class="err">Targe</span><span class="kc">t</span><span class="err">Pla</span><span class="kc">tf</span><span class="err">orm.Wi</span><span class="kc">n</span><span class="mi">64</span><span class="err">)</span><span class="w"> </span><span class="err">||</span><span class="w"> </span><span class="err">(Targe</span><span class="kc">t</span><span class="err">.Pla</span><span class="kc">tf</span><span class="err">orm</span><span class="w"> </span><span class="err">==</span><span class="w"> </span><span class="err">U</span><span class="kc">nreal</span><span class="err">Targe</span><span class="kc">t</span><span class="err">Pla</span><span class="kc">tf</span><span class="err">orm.Wi</span><span class="kc">n</span><span class="mi">32</span><span class="err">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="err">public</span><span class="w"> </span><span class="err">Carla(ReadO</span><span class="kc">nl</span><span class="err">yTarge</span><span class="kc">t</span><span class="err">Rules</span><span class="w"> </span><span class="err">Targe</span><span class="kc">t</span><span class="err">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">base(Targe</span><span class="kc">t</span><span class="err">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="err">Priva</span><span class="kc">te</span><span class="err">PCHHeaderFile</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="s2">"Carla.h"</span><span class="err">;</span>
+
+<span class="w">    </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(IsWi</span><span class="kc">n</span><span class="err">dows(Targe</span><span class="kc">t</span><span class="err">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="err">bE</span><span class="kc">na</span><span class="err">bleExcep</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">true</span><span class="err">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Read config about carsim</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">CarlaPlugi</span><span class="kc">n</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Pa</span><span class="kc">t</span><span class="err">h.Ge</span><span class="kc">t</span><span class="err">FullPa</span><span class="kc">t</span><span class="err">h(</span><span class="w"> </span><span class="err">ModuleDirec</span><span class="kc">t</span><span class="err">ory</span><span class="w"> </span><span class="err">);</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">Co</span><span class="kc">nf</span><span class="err">igDir</span><span class="w"> </span><span class="err">=</span><span class="w">  </span><span class="err">Pa</span><span class="kc">t</span><span class="err">h.Ge</span><span class="kc">t</span><span class="err">FullPa</span><span class="kc">t</span><span class="err">h(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(CarlaPlugi</span><span class="kc">n</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"../../../../Config/"</span><span class="err">));</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">Op</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">ModulesFile</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(Co</span><span class="kc">nf</span><span class="err">igDir</span><span class="p">,</span><span class="w"> </span><span class="s2">"OptionalModules.ini"</span><span class="err">);</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span><span class="w"> </span><span class="kc">te</span><span class="err">x</span><span class="kc">t</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Sys</span><span class="kc">te</span><span class="err">m.IO.File.ReadAllLi</span><span class="kc">nes</span><span class="err">(Op</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">ModulesFile);</span>
+<span class="w">    </span><span class="kc">f</span><span class="err">oreach</span><span class="w"> </span><span class="err">(s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">li</span><span class="kc">ne</span><span class="w"> </span><span class="err">i</span><span class="kc">n</span><span class="w"> </span><span class="kc">te</span><span class="err">x</span><span class="kc">t</span><span class="err">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(li</span><span class="kc">ne</span><span class="err">.Co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ns</span><span class="err">(</span><span class="s2">"CarSim ON"</span><span class="err">))</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">Co</span><span class="kc">ns</span><span class="err">ole.Wri</span><span class="kc">te</span><span class="err">Li</span><span class="kc">ne</span><span class="err">(</span><span class="s2">"Enabling carsim"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Usi</span><span class="kc">n</span><span class="err">gCarSim</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">true</span><span class="err">;</span>
+<span class="w">        </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"WITH_CARSIM"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Priva</span><span class="kc">te</span><span class="err">De</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"WITH_CARSIM"</span><span class="err">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(li</span><span class="kc">ne</span><span class="err">.Co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ns</span><span class="err">(</span><span class="s2">"Chrono ON"</span><span class="err">))</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">Co</span><span class="kc">ns</span><span class="err">ole.Wri</span><span class="kc">te</span><span class="err">Li</span><span class="kc">ne</span><span class="err">(</span><span class="s2">"Enabling chrono"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Usi</span><span class="kc">n</span><span class="err">gChro</span><span class="kc">n</span><span class="err">o</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">true</span><span class="err">;</span>
+<span class="w">        </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"WITH_CHRONO"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Priva</span><span class="kc">te</span><span class="err">De</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"WITH_CHRONO"</span><span class="err">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(li</span><span class="kc">ne</span><span class="err">.Co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ns</span><span class="err">(</span><span class="s2">"Pytorch ON"</span><span class="err">))</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">Co</span><span class="kc">ns</span><span class="err">ole.Wri</span><span class="kc">te</span><span class="err">Li</span><span class="kc">ne</span><span class="err">(</span><span class="s2">"Enabling pytorch"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Usi</span><span class="kc">n</span><span class="err">gPy</span><span class="kc">t</span><span class="err">orch</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">true</span><span class="err">;</span>
+<span class="w">        </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"WITH_PYTORCH"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Priva</span><span class="kc">te</span><span class="err">De</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"WITH_PYTORCH"</span><span class="err">);</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(li</span><span class="kc">ne</span><span class="err">.Co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ns</span><span class="err">(</span><span class="s2">"Ros2 ON"</span><span class="err">))</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">Co</span><span class="kc">ns</span><span class="err">ole.Wri</span><span class="kc">te</span><span class="err">Li</span><span class="kc">ne</span><span class="err">(</span><span class="s2">"Enabling ros2"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Usi</span><span class="kc">n</span><span class="err">gRos</span><span class="mi">2</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">true</span><span class="err">;</span>
+<span class="w">        </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"WITH_ROS2"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Priva</span><span class="kc">te</span><span class="err">De</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"WITH_ROS2"</span><span class="err">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="err">PublicI</span><span class="kc">n</span><span class="err">cludePa</span><span class="kc">t</span><span class="err">hs.AddRa</span><span class="kc">n</span><span class="err">ge(</span>
+<span class="w">      </span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// ... add public include paths required here ...</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">);</span>
+
+<span class="w">    </span><span class="err">Priva</span><span class="kc">te</span><span class="err">I</span><span class="kc">n</span><span class="err">cludePa</span><span class="kc">t</span><span class="err">hs.AddRa</span><span class="kc">n</span><span class="err">ge(</span>
+<span class="w">      </span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// ... add other private include paths required here ...</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">);</span>
+
+<span class="w">    </span><span class="err">PublicDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cyModuleNames.AddRa</span><span class="kc">n</span><span class="err">ge(</span>
+<span class="w">      </span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Core"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"RenderCore"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"RHI"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Renderer"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ProceduralMeshComponent"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"MeshDescription"</span>
+<span class="w">        </span><span class="c1">// ... add other public dependencies that you statically link with here ...</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">);</span>
+<span class="w">    </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(Usi</span><span class="kc">n</span><span class="err">gCarSim)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="err">PublicDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cyModuleNames.AddRa</span><span class="kc">n</span><span class="err">ge(</span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"CarSim"</span><span class="w"> </span><span class="p">}</span><span class="err">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">     </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(Targe</span><span class="kc">t</span><span class="err">.Type</span><span class="w"> </span><span class="err">==</span><span class="w"> </span><span class="err">Targe</span><span class="kc">t</span><span class="err">Type.Edi</span><span class="kc">t</span><span class="err">or)</span>
+<span class="w">     </span><span class="p">{</span>
+<span class="w">        </span><span class="err">PublicDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cyModuleNames.AddRa</span><span class="kc">n</span><span class="err">ge(</span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"UnrealEd"</span><span class="w"> </span><span class="p">}</span><span class="err">);</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">    </span><span class="err">Priva</span><span class="kc">te</span><span class="err">Depe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cyModuleNames.AddRa</span><span class="kc">n</span><span class="err">ge(</span>
+<span class="w">      </span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"AIModule"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"AssetRegistry"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"CoreUObject"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Engine"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Foliage"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"HTTP"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"StaticMeshDescription"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ImageWriteQueue"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Json"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"JsonUtilities"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Landscape"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"PhysX"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"PhysXVehicles"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"PhysXVehicleLib"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Slate"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"SlateCore"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"PhysicsCore"</span>
+<span class="w">        </span><span class="c1">// ... add private dependencies that you statically link with here ...</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">);</span>
+<span class="w">    </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(Usi</span><span class="kc">n</span><span class="err">gCarSim)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="err">Priva</span><span class="kc">te</span><span class="err">Depe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cyModuleNames.AddRa</span><span class="kc">n</span><span class="err">ge(</span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"CarSim"</span><span class="w"> </span><span class="p">}</span><span class="err">);</span>
+<span class="w">      </span><span class="err">Priva</span><span class="kc">te</span><span class="err">I</span><span class="kc">n</span><span class="err">cludePa</span><span class="kc">t</span><span class="err">hModuleNames.AddRa</span><span class="kc">n</span><span class="err">ge(</span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"CarSim"</span><span class="w"> </span><span class="p">}</span><span class="err">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+
+<span class="w">    </span><span class="err">Dy</span><span class="kc">na</span><span class="err">micallyLoadedModuleNames.AddRa</span><span class="kc">n</span><span class="err">ge(</span>
+<span class="w">      </span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// ... add any modules that your module loads dynamically here ...</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">);</span>
+
+<span class="w">    </span><span class="err">AddCarlaServerDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cy(Targe</span><span class="kc">t</span><span class="err">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="err">priva</span><span class="kc">te</span><span class="w"> </span><span class="err">bool</span><span class="w"> </span><span class="err">UseDebugLibs(ReadO</span><span class="kc">nl</span><span class="err">yTarge</span><span class="kc">t</span><span class="err">Rules</span><span class="w"> </span><span class="err">Targe</span><span class="kc">t</span><span class="err">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(IsWi</span><span class="kc">n</span><span class="err">dows(Targe</span><span class="kc">t</span><span class="err">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// In Windows, Unreal uses the Release C++ Runtime (CRT) even in debug</span>
+<span class="w">      </span><span class="c1">// mode, so unless we recompile the engine we cannot link the debug</span>
+<span class="w">      </span><span class="c1">// libraries.</span>
+<span class="w">      </span><span class="err">re</span><span class="kc">turn</span><span class="w"> </span><span class="kc">false</span><span class="err">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="err">else</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="err">re</span><span class="kc">turn</span><span class="w"> </span><span class="kc">false</span><span class="err">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="err">priva</span><span class="kc">te</span><span class="w"> </span><span class="err">void</span><span class="w"> </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">library)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(library);</span>
+<span class="w">    </span><span class="err">Ru</span><span class="kc">nt</span><span class="err">imeDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cies.Add(library);</span>
+<span class="w">    </span><span class="err">PublicDelayLoadDLLs.Add(library);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="err">priva</span><span class="kc">te</span><span class="w"> </span><span class="err">void</span><span class="w"> </span><span class="err">AddDllDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cy(s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">Pa</span><span class="kc">t</span><span class="err">hToFolder</span><span class="p">,</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">DllName)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">Source</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(Pa</span><span class="kc">t</span><span class="err">hToFolder</span><span class="p">,</span><span class="w"> </span><span class="err">DllName);</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">Des</span><span class="kc">t</span><span class="err">i</span><span class="kc">nat</span><span class="err">io</span><span class="kc">n</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(</span><span class="s2">"$(BinaryOutputDir)"</span><span class="p">,</span><span class="w"> </span><span class="err">DllName);</span>
+<span class="w">    </span><span class="err">Ru</span><span class="kc">nt</span><span class="err">imeDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cies.Add(Des</span><span class="kc">t</span><span class="err">i</span><span class="kc">nat</span><span class="err">io</span><span class="kc">n</span><span class="p">,</span><span class="w"> </span><span class="err">Source);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="err">delega</span><span class="kc">te</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">ADelega</span><span class="kc">te</span><span class="err">(s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">s);</span>
+
+<span class="w">  </span><span class="err">priva</span><span class="kc">te</span><span class="w"> </span><span class="err">void</span><span class="w"> </span><span class="err">AddBoos</span><span class="kc">t</span><span class="err">Libs(s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">LibPa</span><span class="kc">t</span><span class="err">h)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="kc">f</span><span class="err">iles</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Direc</span><span class="kc">t</span><span class="err">ory.Ge</span><span class="kc">t</span><span class="err">Files(LibPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"*boost*.lib"</span><span class="err">);</span>
+<span class="w">    </span><span class="kc">f</span><span class="err">oreach</span><span class="w"> </span><span class="err">(s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="kc">f</span><span class="err">ile</span><span class="w"> </span><span class="err">i</span><span class="kc">n</span><span class="w"> </span><span class="kc">f</span><span class="err">iles)</span><span class="w"> </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="kc">f</span><span class="err">ile);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="err">priva</span><span class="kc">te</span><span class="w"> </span><span class="err">void</span><span class="w"> </span><span class="err">AddCarlaServerDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cy(ReadO</span><span class="kc">nl</span><span class="err">yTarge</span><span class="kc">t</span><span class="err">Rules</span><span class="w"> </span><span class="err">Targe</span><span class="kc">t</span><span class="err">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Pa</span><span class="kc">t</span><span class="err">h.Ge</span><span class="kc">t</span><span class="err">FullPa</span><span class="kc">t</span><span class="err">h(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(ModuleDirec</span><span class="kc">t</span><span class="err">ory</span><span class="p">,</span><span class="w"> </span><span class="s2">"../../CarlaDependencies"</span><span class="err">));</span>
+
+<span class="w">    </span><span class="err">ADelega</span><span class="kc">te</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">(s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">BaseName)</span><span class="w"> </span><span class="err">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(IsWi</span><span class="kc">n</span><span class="err">dows(Targe</span><span class="kc">t</span><span class="err">))</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">re</span><span class="kc">turn</span><span class="w"> </span><span class="err">BaseName</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="s2">".lib"</span><span class="err">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">else</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">re</span><span class="kc">turn</span><span class="w"> </span><span class="s2">"lib"</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="err">BaseName</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="s2">".a"</span><span class="err">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="err">;</span>
+
+<span class="w">    </span><span class="c1">// Link dependencies.</span>
+<span class="w">    </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(IsWi</span><span class="kc">n</span><span class="err">dows(Targe</span><span class="kc">t</span><span class="err">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="err">AddBoos</span><span class="kc">t</span><span class="err">Libs(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="err">));</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"rpc"</span><span class="err">)));</span>
+
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(UseDebugLibs(Targe</span><span class="kc">t</span><span class="err">))</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"carla_server_debug"</span><span class="err">)));</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">else</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"carla_server"</span><span class="err">)));</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(Usi</span><span class="kc">n</span><span class="err">gChro</span><span class="kc">n</span><span class="err">o)</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"ChronoEngine"</span><span class="err">)));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"ChronoEngine_vehicle"</span><span class="err">)));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"ChronoModels_vehicle"</span><span class="err">)));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"ChronoModels_robot"</span><span class="err">)));</span>
+<span class="w">        </span><span class="err">AddDllDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cy(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"dll"</span><span class="err">)</span><span class="p">,</span><span class="w"> </span><span class="s2">"ChronoEngine.dll"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">AddDllDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cy(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"dll"</span><span class="err">)</span><span class="p">,</span><span class="w"> </span><span class="s2">"ChronoEngine_vehicle.dll"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">AddDllDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cy(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"dll"</span><span class="err">)</span><span class="p">,</span><span class="w"> </span><span class="s2">"ChronoModels_vehicle.dll"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">AddDllDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cy(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"dll"</span><span class="err">)</span><span class="p">,</span><span class="w"> </span><span class="s2">"ChronoModels_robot.dll"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">bUseRTTI</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">true</span><span class="err">;</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="c1">//OsmToODR</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"sqlite3.lib"</span><span class="err">));</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"xerces-c_3.lib"</span><span class="err">));</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"proj.lib"</span><span class="err">));</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"osm2odr.lib"</span><span class="err">));</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"zlibstatic.lib"</span><span class="err">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="err">else</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"rpc"</span><span class="err">)));</span>
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(UseDebugLibs(Targe</span><span class="kc">t</span><span class="err">))</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"carla_server_debug"</span><span class="err">)));</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">else</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"carla_server"</span><span class="err">)));</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(Usi</span><span class="kc">n</span><span class="err">gChro</span><span class="kc">n</span><span class="err">o)</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libChronoEngine.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libChronoEngine_vehicle.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libChronoModels_vehicle.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libChronoModels_robot.so"</span><span class="err">));</span>
+
+<span class="w">        </span><span class="err">bUseRTTI</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">true</span><span class="err">;</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(Usi</span><span class="kc">n</span><span class="err">gPy</span><span class="kc">t</span><span class="err">orch)</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"carla_pytorch"</span><span class="err">)));</span>
+
+<span class="w">        </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h;</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libonnx_proto.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libfbgemm.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libgloo.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libXNNPACK.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libprotobuf-lite.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libprotobuf.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libasmjit.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libcpuinfo_internals.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libclog.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="c1">// PublicAdditionalLibraries.Add(Path.Combine(LibTorchPath, "lib", "libbreakpad_common.a"));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libbenchmark.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtensorpipe.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libpytorch_qnnpack.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtensorpipe_cuda.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libnnpack_reference_layers.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libgmock.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libdnnl.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libpthreadpool.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libcpuinfo.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libqnnpack.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="c1">// PublicAdditionalLibraries.Add(Path.Combine(LibTorchPath, "lib", "libbreakpad.a"));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libkineto.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libprotoc.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libgtest.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libgmock_main.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libgtest_main.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libbenchmark_main.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libfmt.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtensorpipe_uv.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libfoxi_loader.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libgloo_cuda.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libnnpack.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libcaffe2_protos.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libonnx.a"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorch.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libnnapi_backend.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libbackend_with_compiler.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libcaffe2_nvrtc.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorch_cuda_cpp.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libc10_cuda.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorchbind_test.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libjitbackend_test.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libc10.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorch_cuda.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorch_global_deps.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorch_cpu.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libshm.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorch_cuda_cu.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorchscatter.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libtorchcluster.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="c1">// AddDynamicLibrary("/usr/local/cuda/lib64/stubs/libcuda.so");</span>
+<span class="w">        </span><span class="c1">// AddDynamicLibrary("/usr/local/cuda/lib64/libnvrtc.so");</span>
+<span class="w">        </span><span class="c1">// AddDynamicLibrary("/usr/local/cuda/lib64/libnvToolsExt.so");</span>
+<span class="w">        </span><span class="c1">// AddDynamicLibrary("/usr/local/cuda/lib64/libcudart.so");</span>
+<span class="w">        </span><span class="c1">// AddDynamicLibrary("/usr/lib/llvm-10/lib/libgomp.so");</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"/usr/local/cuda/lib64/stubs/libcuda.so"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"/usr/local/cuda/lib64/libnvrtc.so"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"/usr/local/cuda/lib64/libnvToolsExt.so"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"/usr/local/cuda/lib64/libcudart.so"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"/usr/lib/llvm-10/lib/libgomp.so"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">Ru</span><span class="kc">nt</span><span class="err">imeDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cies.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libcudart-a7b20f20.so.11.0"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">Ru</span><span class="kc">nt</span><span class="err">imeDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cies.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libgomp-a34b3233.so.1"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">Ru</span><span class="kc">nt</span><span class="err">imeDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cies.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libnvrtc-builtins-4730a239.so.11.3"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">Ru</span><span class="kc">nt</span><span class="err">imeDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cies.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libnvrtc-1ea278b5.so.11.2"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">Ru</span><span class="kc">nt</span><span class="err">imeDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cies.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibTorchPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libnvToolsExt-24de1d56.so.1"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"stdc++"</span><span class="err">);</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"/usr/lib/x86_64-linux-gnu/libpython3.9.so"</span><span class="err">);</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="err">i</span><span class="kc">f</span><span class="w"> </span><span class="err">(Usi</span><span class="kc">n</span><span class="err">gRos</span><span class="mi">2</span><span class="err">)</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="err">Ge</span><span class="kc">t</span><span class="err">LibName(</span><span class="s2">"carla_fastdds"</span><span class="err">)));</span>
+
+<span class="w">        </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">LibFas</span><span class="kc">t</span><span class="err">DDSPa</span><span class="kc">t</span><span class="err">h</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h;</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibFas</span><span class="kc">t</span><span class="err">DDSPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libfoonathan_memory-0.7.3.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibFas</span><span class="kc">t</span><span class="err">DDSPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libfastcdr.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">AddDy</span><span class="kc">na</span><span class="err">micLibrary(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibFas</span><span class="kc">t</span><span class="err">DDSPa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libfastrtps.so"</span><span class="err">));</span>
+<span class="w">        </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"stdc++"</span><span class="err">);</span>
+<span class="w">      </span><span class="p">}</span>
+
+
+<span class="w">      </span><span class="c1">//OsmToODR</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(</span><span class="s2">"/usr/lib/x86_64-linux-gnu/libc.so"</span><span class="err">);</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libsqlite3.so"</span><span class="err">));</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libxerces-c.a"</span><span class="err">));</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libproj.a"</span><span class="err">));</span>
+<span class="w">      </span><span class="err">PublicAddi</span><span class="kc">t</span><span class="err">io</span><span class="kc">nal</span><span class="err">Libraries.Add(Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"libosm2odr.a"</span><span class="err">));</span>
+
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="err">bE</span><span class="kc">na</span><span class="err">bleExcep</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="kc">true</span><span class="err">;</span>
+
+<span class="w">    </span><span class="c1">// Include path.</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span><span class="err">LibCarlaI</span><span class="kc">n</span><span class="err">cludePa</span><span class="kc">t</span><span class="err">h</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Pa</span><span class="kc">t</span><span class="err">h.Combi</span><span class="kc">ne</span><span class="err">(LibCarlaI</span><span class="kc">nstall</span><span class="err">Pa</span><span class="kc">t</span><span class="err">h</span><span class="p">,</span><span class="w"> </span><span class="s2">"include"</span><span class="err">);</span>
+
+<span class="w">    </span><span class="err">PublicI</span><span class="kc">n</span><span class="err">cludePa</span><span class="kc">t</span><span class="err">hs.Add(LibCarlaI</span><span class="kc">n</span><span class="err">cludePa</span><span class="kc">t</span><span class="err">h);</span>
+<span class="w">    </span><span class="err">Priva</span><span class="kc">te</span><span class="err">I</span><span class="kc">n</span><span class="err">cludePa</span><span class="kc">t</span><span class="err">hs.Add(LibCarlaI</span><span class="kc">n</span><span class="err">cludePa</span><span class="kc">t</span><span class="err">h);</span>
+
+<span class="w">    </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"ASIO_NO_EXCEPTIONS"</span><span class="err">);</span>
+<span class="w">    </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"BOOST_NO_EXCEPTIONS"</span><span class="err">);</span>
+<span class="w">    </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"LIBCARLA_NO_EXCEPTIONS"</span><span class="err">);</span>
+<span class="w">    </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"PUGIXML_NO_EXCEPTIONS"</span><span class="err">);</span>
+<span class="w">    </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"BOOST_DISABLE_ABI_HEADERS"</span><span class="err">);</span>
+<span class="w">    </span><span class="err">PublicDe</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">ns</span><span class="err">.Add(</span><span class="s2">"BOOST_TYPE_INDEX_FORCE_NO_RTTI_COMPATIBILITY"</span><span class="err">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</details>
+
+<p>PublicDefinitions 添加需要设置的宏。</p>
+<p>PublicIncludePaths 添加插件的包含路径</p>
+<h3 id="buildcsvs">Build.cs与VS的关系</h3>
+<p>该插件模块编译配置，与配置VS中的项目属性类似，包含进了依赖库等。包括虚幻引擎、VS、Windows Kits的头文件目录：
+<img alt="" src="../../img/ue/Carla.Build.cs.jpg"></p>
+<p>读取配置文件<code>Unreal/CarlaUE4/Config/OptionalModules.ini</code>，决定是否加载某一模块，包括 Carsim、Chrono、Pytorch、Ros2。</p>
+<h3 id="carlah">插件头文件 Carla.h</h3>
+<p>插件的头文件中，一般只有一个类，而且以F开头，Module结尾。比如：<a href="https://github.com/OpenHUTB/carla/blob/ue4-dev/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Carla.h">FCarlaModule</a> 。
+还有两个函数
+</p><div class="highlight"><pre><span></span><code><span class="err">vir</span><span class="kc">tual</span><span class="w"> </span><span class="err">void</span><span class="w"> </span><span class="err">S</span><span class="kc">tartu</span><span class="err">pModule()</span><span class="w"> </span><span class="err">override;</span><span class="c1">//插件加载</span>
+<span class="err">vir</span><span class="kc">tual</span><span class="w"> </span><span class="err">void</span><span class="w"> </span><span class="err">Shu</span><span class="kc">t</span><span class="err">dow</span><span class="kc">n</span><span class="err">Module()</span><span class="w"> </span><span class="err">override;</span><span class="c1">//插件卸载</span>
+</code></pre></div>
+<h2 id="_1">使用引擎插件</h2>
+<p>直接包含插件头文件是不行的。打开插件的 Carla.Build.cs 文件，在 PublicDependencyModuleNames 中，填入使用的插件名称：
+</p><div class="highlight"><pre><span></span><code><span class="err">PublicDepe</span><span class="kc">n</span><span class="err">de</span><span class="kc">n</span><span class="err">cyModuleNames.AddRa</span><span class="kc">n</span><span class="err">ge(</span>
+<span class="w">      </span><span class="kc">ne</span><span class="err">w</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">[]</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"Core"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"RenderCore"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"RHI"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Renderer"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"ProceduralMeshComponent"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"MeshDescription"</span>
+<span class="w">        </span><span class="c1">// ... add other public dependencies that you statically link with here ...</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="err">);</span>
+</code></pre></div>
+<h2 id="_2">参考</h2>
+<ul>
+<li><a href="https://www.jianshu.com/p/e41a810b10ca">Unreal 插件</a></li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

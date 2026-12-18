@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>add BYD seal - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "add BYD seal";
+        var mkdocs_page_input_path = "tutorial/add_BYD_seal.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">add BYD seal</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/tutorial/add_BYD_seal.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h2 id="_1">步骤</h2>
+<p>1.在<strong>内容浏览器</strong>中，
+将<code>Unreal/CarlaUE4/Content/Carla/Static/Car/4Wheeled/Tesla</code>复制到当前文件夹并重命名为<code>BYD</code>，
+将<code>Unreal/CarlaUE4/Content/Carla/Blueprints/Vehicles/Tesla</code>复制到当前文件夹并重命名为<code>BYD</code>。</p>
+<p>2.添加车辆到蓝图库并测试。</p>
+<ul>
+<li>在 <code>内容(Content)/Carla/Blueprint/Vehicles</code> 中，打开 <code>VehicleFactory</code> 文件。</li>
+<li>在 <strong><em>Generate Definitions</em></strong> 选项卡中，双击 <strong><em>Vehicles</em></strong> 。</li>
+<li>在 <strong><em>细节(Details)</em></strong> 面板中，展开 <strong><em>默认值(Default Value)</em></strong> 部分并向车辆数组添加一个新元素。 </li>
+<li>填写您车辆的品牌 <strong><em>Make</em></strong>(BYD) 和型号 <strong><em>Model</em></strong>(seal) 。 </li>
+<li>使用您的 <code>BP_&lt;vehicle_name&gt;</code> 文件填写 <strong><em>Class</em></strong> 值(BP_BYDseal)。</li>
+<li>Number of Wheels 填 <code>4</code>，Generation 填 <code>0</code></li>
+<li>编译并保存。</li>
+</ul>
+<p>测试代码：
+</p><div class="highlight"><pre><span></span><code>python<span class="w"> </span>manual_control.py<span class="w"> </span>--filter<span class="w"> </span>vehicle.BYD.seal
+python<span class="w"> </span>manual_control.py<span class="w"> </span>--filter<span class="w"> </span>vehicle.tesla.model3
+</code></pre></div>
+<p>如果车辆配置不对，生成玩家的代码一致返回为空：
+</p><div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">player</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">try_spawn_actor</span><span class="p">(</span><span class="n">blueprint</span><span class="p">,</span> <span class="n">spawn_point</span><span class="p">)</span>
+</code></pre></div>
+<p>方法<code>try_spawn_actor()</code>是从<code>carla/PythonAPI/carla/source/libcarla/World.cpp</code> 的<code>.def("try_spawn_actor", SPAWN_ACTOR_WITHOUT_GIL(TrySpawnActor))</code> 传递给 C++ 端的。</p>
+<p>LibCarla的调用过程：
+</p><div class="highlight"><pre><span></span><code>LibCarla/source/carla/client/World.cpp
+SharedPtr&lt;Actor&gt; World::TrySpawnActor()
+SharedPtr&lt;Actor&gt; World::SpawnActor()
+
+LibCarla/source/carla/client/detail/Simulator.cpp
+SharedPtr&lt;Actor&gt; Simulator::SpawnActor()
+actor = _client.SpawnActor()
+
+LibCarla/source/carla/client/detail/Client.cpp
+rpc::Actor Client::SpawnActor()
+_pimpl-&gt;CallAndWait&lt;rpc::Actor&gt;("spawn_actor", description, transform);
+auto CallAndWait(const std::string &amp;function, Args &amp;&amp; ... args)
+auto object = RawCall(function, std::forward&lt;Args&gt;(args) ...);
+auto RawCall(const std::string &amp;function, Args &amp;&amp; ... args)
+return rpc_client.call(function, std::forward&lt;Args&gt;(args) ...);
+
+LibCarla/source/carla/rpc/Client.h
+auto call(const std::string &amp;function, Args &amp;&amp;... args)
+// 远程调用（_client里保存了IP地址和端口号）
+return _client.call(function, Metadata::MakeSync(), std::forward&lt;Args&gt;(args)...);
+</code></pre></div>
+<p>CarlaUE4的调用过程：
+</p><div class="highlight"><pre><span></span><code>Server/CarlaServer.cpp
+auto Result = Episode-&gt;SpawnActorWithInfo(Transform, std::move(Description));
+
+Game/CarlaEpisode.cpp
+auto result = ActorDispatcher-&gt;SpawnActor(LocalTransform, thisActorDescription, DesiredId);
+
+Actor/ActorDispatcher.cpp
+// 在哪调用生成函数导致生成失败
+FActorSpawnResult Result = SpawnFunctions[Description.UId - 1](Transform, Description);
+
+// 这里的ActorFactory.SpawnActor函数似乎是ue4里的
+void UActorDispatcher::Bind(ACarlaActorFactory &amp;ActorFactory)
+{
+  for (const auto &amp;Definition : ActorFactory.GetDefinitions())
+  {
+    Bind(Definition, [&amp;](const FTransform &amp;Transform, const FActorDescription &amp;Description) {
+      return ActorFactory.SpawnActor(Transform, Description);
+    });
+  }
+}
+</code></pre></div>
+<h2 id="_2">新加内容的分析</h2>
+<h3 id="static">Static 资产</h3>
+<p>新加的车辆静态资产位于<code>Carla\Static\Car\4Wheeled\BYD</code>，包括：
+* SM_sc_BYDseal.uasset (SMC_BYDseal.uasset) ：静态网格(Static Mesh)</p>
+<h3 id="_3">蓝图</h3>
+<p>新加的车辆蓝图位于<code>Carla\Blueprints\Vehicles\BYD</code>，包括：</p>
+<ul>
+<li>BP_BYDseal.uasset ：车辆蓝图</li>
+<li>BP_BYD_FLW.uasset ：左前轮（Front Left Wheel）</li>
+<li>BP_BYD_FRW.uasset ：右前轮（Front Right Wheel）</li>
+<li>BP_BYD_RLW.uasset ：左后轮（Rear Left Wheel）</li>
+<li>BP_BYD_RRW.uasset ： 右后轮（Rear Right Wheel）</li>
+</ul>
+<h2 id="_4">问题</h2>
+<h6 id="_5">轮子不旋转</h6>
+<p>目录<code>Carla\Static\Car\4Wheeled\BYD</code>下有两个动画蓝图，删除其中的一个并参考 <a href="">8. 配置车辆蓝图</a> 重新将动画蓝图 <code>BYD_Animation</code> 绑定到车辆蓝图<code>Carla/Blueprints/Vehicles/{Vehicle_Name}/BP_BYDseal</code>。</p>
+<h2 id="_6">参考</h2>
+<p><a href="https://www.dongchedi.com/article/7119344427587813891">比亚迪海豹PK特斯拉Model 3</a></p>
+<p><a href="https://blog.csdn.net/csdncyn/article/details/136691547">跟踪和解决spawn_actor指令引发的问题：UnknownError while spawning the actor</a></p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

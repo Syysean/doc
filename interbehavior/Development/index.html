@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>DReyeVR 开发 - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "DReyeVR \u5f00\u53d1";
+        var mkdocs_page_input_path = "interbehavior/Development.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">DReyeVR 开发</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/interbehavior/Development.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="dreyevr"><code>DReyeVR</code> 开发</h1>
+<p>对于想要深入了解 DReyeVR 内部运作原理以及如何开始开发和编写代码的用户来说，无需再四处寻找了！</p>
+<p>（本指南假设您已阅读 <a href="../Usage.md"><code>Usage.md</code></a> 文档并已安装 <code>DReyeVR</code> ）。</p>
+<h1 id="_1">入门</h1>
+<p>我们建议您采用一种开发环境，以便能够快速识别您对 DReyeVR 的更改与上游更改之间的差异。为此，我们提供了一个预装（并已提交）DReyeVR 的 CARLA 分支，这样您就可以使用一个干净的初始代码库：
+</p><div class="highlight"><pre><span></span><code><span class="c1"># 克隆我们的分支并替换你原有的 CARLA 仓库。</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/harplab/carla<span class="w"> </span>-b<span class="w"> </span>DReyeVR-0.9.13
+<span class="nb">cd</span><span class="w"> </span>carla
+<span class="c1"># ./Update.sh # Linux / macOS 执行：./Update.sh</span>
+Update.bat<span class="w"> </span><span class="c1"># Windows 执行：Update.bat</span>
+
+<span class="nb">cd</span><span class="w"> </span>../DReyeVR/<span class="w"> </span><span class="c1"># 假设 DReyeVR 代码库与 carla 代码库相邻。</span>
+
+<span class="c1"># (在 DReyeVR 仓库)</span>
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla<span class="w"> </span><span class="c1"># 安装未被 Git 跟踪的内容，例如蓝图/二进制文件</span>
+
+<span class="nb">cd</span><span class="w"> </span>../carla<span class="w"> </span><span class="c1"># 切换回 carla 目录</span>
+git<span class="w"> </span>status
+<span class="c1"># 现在，git 应该显示相对于我们上游 DReyeVR 分支的更改，而不是相对于 CARLA 0.9.13 分支的更改。</span>
+</code></pre></div>
+<h2 id="_2">反向安装</h2>
+<p>一旦您对 Carla 代码库中与 DReyeVR 相关的部分进行了更改，手动将所有这些更改复制回 DReyeVR 代码库（如果您想将其提交到上游）将非常繁琐。作为我们构建系统的一部分，我们提供了一个“反向安装”（r-install）<strong>工具</strong>，用于镜像安装 <code>install</code> 功能，并将 DReyeVR（通过 <code>make install</code>）安装的所有相应文件复制回 DReyeVR：</p>
+<details>
+
+<summary> 点击打开示例以生成输出</summary>
+
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>r-install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla<span class="w"> </span><span class="c1"># 相当于 "make rev"</span>
+make<span class="w"> </span>rev<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla<span class="w">       </span><span class="c1"># r-install 的别名</span>
+
+Proceeding<span class="w"> </span>on<span class="w"> </span>/PATH/TO/CARLA<span class="w"> </span><span class="o">(</span>git<span class="w"> </span>branch<span class="o">)</span>
+/PATH/TO/CARLA/Unreal/CarlaUE4/Source/DReyeVR/<span class="w"> </span>--<span class="w"> </span>found
+/PATH/TO/CARLA/Unreal/CarlaUE4/Source/DReyeVR/EgoVehicle.h<span class="w"> </span>--<span class="w"> </span>found
+/PATH/TO/CARLA/Unreal/CarlaUE4/Source/DReyeVR/EgoVehicle.h<span class="w"> </span>-&gt;<span class="w"> </span>/Users/gustavo/carla/DReyeVR-Dev/DReyeVR/EgoVehicle.h
+/PATH/TO/CARLA/Unreal/CarlaUE4/Source/DReyeVR/FlatHUD.cpp<span class="w"> </span>--<span class="w"> </span>found
+/PATH/TO/CARLA/Unreal/CarlaUE4/Source/DReyeVR/FlatHUD.cpp<span class="w"> </span>-&gt;<span class="w"> </span>/Users/gustavo/carla/DReyeVR-Dev/DReyeVR/FlatHUD.cpp
+...etc.
+...
+Done<span class="w"> </span>Reverse<span class="w"> </span>Install!
+</code></pre></div>
+</details>
+<p><br></p>
+<p>请注意，复制回 DReyeVR 的文件遵循 <a href="../Scripts/Paths/"><code>Paths/*.csv</code></a> 中定义的 DReyeVR &lt;--&gt; Carla 文件对应关系，因此，如果您修改了一个全新的文件（DReyeVR 未跟踪的文件），则需要手动将该文件添加到 DReyeVR 存储库并更新对应关系文件 (.csv)。</p>
+<h2 id="_3">典型工作流程</h2>
+<p>我们在 DReyeVR 上设计的开发流程包括使用我们 fork 的 carla（<code>DReyeVR-0.9.13</code> 分支）以及一个克隆的 <code>DReyeVR</code> 仓库，我们可以使用该仓库从上游推送和拉取代码。</p>
+<details>
+
+<summary>点击打开终端命令示例</summary>
+
+<div class="highlight"><pre><span></span><code>&gt;<span class="w"> </span>ls
+carla.harp/<span class="w">    </span><span class="c1"># 我们为主要开发项目创建了 HarpLab 分支</span>
+DReyeVR<span class="w">        </span><span class="c1"># 我们的 DReyeVR 安装</span>
+
+<span class="nb">cd</span><span class="w"> </span>carla.harp
+...<span class="w"> </span><span class="c1"># 对 carla.harp 进行一些更改</span>
+make<span class="w"> </span>launch<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>package<span class="w"> </span><span class="c1"># 确保 carla 在这些变化后仍然能够正常工作</span>
+
+<span class="nb">cd</span><span class="w"> </span>../DReyeVR
+make<span class="w"> </span>rev<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla.harp<span class="w"> </span><span class="c1"># "reverse-install" changes from carla.harp to DReyeVR</span>
+git<span class="w"> </span>stuff<span class="w"> </span><span class="c1"># do all sorts of upstreaming and whatnot.</span>
+
+-----------------<span class="w"> </span><span class="c1"># 如果上游已进行更改，则需要您进行安装。</span>
+<span class="nb">cd</span><span class="w"> </span>DReyeVR/
+git<span class="w"> </span>pull<span class="w"> </span><span class="c1"># 上游变化</span>
+make<span class="w"> </span>clean<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla.harp<span class="w">   </span><span class="c1"># （可选）将 carla.harp 重置为干净的 git 状态</span>
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla.harp<span class="w"> </span><span class="c1"># 安装新的 DReyeVR 更改</span>
+<span class="nb">cd</span><span class="w"> </span>../carla.harp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>launch<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>package<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>etc.
+
+<span class="c1"># 您也可以选择保留一个 carla.vanilla 文件，以便测试您更新后的 DReyeVR 仓库的全新安装是否能在 carla 上运行。</span>
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla.vanilla
+</code></pre></div>
+
+</details>
+<p><br></p>
+<p><img alt="Directories" src="../Figures/Dev/Directories.jpg"></p>
+<h1 id="carla-dreyevr">了解 Carla + DReyeVR 代码库的位置</h1>
+<p>在 Carla 上进行开发时，您需要重点关注以下几个方面：</p>
+<ol>
+<li><code>Unreal/CarlaUE4/Source/CarlaUE4/DReyeVR/</code><ul>
+<li>这包含了我们所有的自定义 DReyeVR C++ 代码，这些代码通常是在现有的 Carla 代码基础上构建的。</li>
+</ul>
+</li>
+<li><code>Unreal/CarlaUE4/Plugins/Carla/Source/Carla/</code><ul>
+<li>这里定义了 UE4 C++ Carla 的主要逻辑，涵盖了从传感器到车辆，再到记录器/回放器和天气等所有内容。</li>
+<li>这里有一些代码，例如用于自定义传感器和小功能补丁的代码。</li>
+</ul>
+</li>
+<li><code>LibCarla/source/carla/</code><ul>
+<li>这里存放了几乎所有与 <code>Python</code> 交互的 Carla C++ 代码。其中大部分是对 <code>CarlaUE4/Plugins</code> 代码的重新实现，但没有使用 Unreal C++ API，并且非常注重向 Python API 传输数据流逻辑。</li>
+<li>这里有一小段代码，用于确保传感器数据能够正确地传输到 Python。</li>
+</ul>
+</li>
+<li><code>PythonAPI/examples/</code><ul>
+<li>在这里您可以找到与 Carla 交互的大部分重要 Python 脚本。</li>
+<li>这里有一些文件，用于改善 DReyeVR 和 Carla 的 PythonAPI 的使用体验。</li>
+</ul>
+</li>
+</ol>
+<h1 id="_4">内部运作</h1>
+<p>本节将讨论 DReyeVR 的内部运作，包括设计范式以及与 Carla 的相应握手。</p>
+<h2 id="egovehicle">EgoVehicle</h2>
+<ul>
+<li>相关文件： <a href="../DReyeVR/EgoVehicle.h">EgoVehicle.h</a>, <a href="../DReyeVR/EgoVehicle.cpp">EgoVehicle.cpp</a>, <a href="../DReyeVR/EgoInputs.cpp">EgoInputs.cpp</a>, <a href="../Content/DReyeVR/EgoVehicle/">Content/DReyeVR/EgoVehicle/BP_*.uasset</a></li>
+</ul>
+<p>EgoVehicle 是我们的“英雄车”，也是我们的主要载体。为了提升 Carla 中人类驾驶员的沉浸感，EgoVehicle 包含许多普通 Carla 车辆所不具备的以人为中心的功能。例如，EgoVehicle 定义了车内后视镜、动态方向盘、仪表盘、人为输入、音频等的逻辑。这些都是人工智能车辆无需关注的功能，因此 Carla 在其他所有车辆中都省略了这些功能。</p>
+<p>不过，EgoVehicle 只是标准 <a href="https://github.com/OpenHUTB/hutb/blob/hutb/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Vehicle/CarlaWheeledVehicle.h"><code>ACarlaWheeledVehicle</code></a> 的一个封装（子类），因此它会自动继承所有 Carla 车辆操作，并兼容所有 CarlaVehicle 功能。值得注意的是，EgoVehicle 并非由玩家拥有，而是由默认的 <a href="https://github.com/OpenHUTB/hutb/blob/hutb/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Vehicle/WheeledVehicleAIController.h"><code>AWheeledVehicleAIController</code></a> 拥有。这样做是为了允许玩家和内置的 Carla 自动驾驶系统同时进行输入。我们将在下文的 <code>DReyeVRPawn</code> 部分对此进行更详细的讨论。</p>
+<p>重要的是，我们所有的节拍同步逻辑都基于 EgoVehicle，其 <code>Tick</code> 方法会调用 DReyeVR 中许多其他关键组件的 <code>Tick</code> 方法。这确保了模拟器中更新的顺序是确定且一致的，并且将来可以依赖这种顺序。</p>
+<p>在这里，我们也手动管理 EgoVehicle 的回放行为，它会遵循从 EgoSensor 捕获的值，而不是 Carla 的默认行为，这样我们就可以更精确地重现从 EgoSensor 收集的确切数据，例如眼睛凝视、相机方向、车辆输入和姿态等。 </p>
+<p>我们还定义了车辆中三个后视镜的生成和管理逻辑，因为它们默认情况下并未包含在蓝图网格中。将它们分开处理是明智之举，因为在模拟引擎中，使用平面反射实现的后视镜会严重影响性能，因此应谨慎使用。我们还可以为每个后视镜定义画质设置，以动态调整其分辨率及其相应的性能影响。</p>
+<p>EgoVehicle 包含指向几乎所有其他主要 DReyeVR 对象的指针，以便它们能够无缝通信。这些指针在构造时设置，并在这些对象的整个生命周期内保持不变。重要的是，EgoVehicle 会生成并附加 EgoSensor，因此它们本质上是相互关联的，彼此不可或缺。</p>
+<p>此外，EgoVehicle 的所有输入逻辑都保存在 <code>EgoInputs.cpp</code> 源文件中，这样做纯粹是为了将该逻辑与 EgoVehicle 源代码的其余部分分离。</p>
+<p>最后，我们在 Carla 世界中生成 EgoVehicle 的方法是：复制一个现有的 Carla 载具蓝图，并将蓝图中的基类 <a href="https://forums.unrealengine.com/t/how-to-change-parent-class-of-blueprint-asset/281843">重新父级化 reparenting</a> 到我们的 EgoVehicle。该蓝图位于 <code>EgoVehicle</code> 的 <code>内容(Content)</code> 文件夹中，所有相关的蓝图都整理在这里。</p>
+<h2 id="egosensor">EgoSensor</h2>
+<ul>
+<li>相关文件： <a href="../DReyeVR/EgoSensor.h">EgoSensor.h</a>, <a href="../DReyeVR/EgoSensor.cpp">EgoSensor.cpp</a>, <a href="../Carla/Sensor/DReyeVRSensor.h">DReyeVRSensor.h|cpp</a>, <a href="../Carla/Sensor/DReyeVRData.h">DReyeVRData.h|cpp</a></li>
+</ul>
+<p>EgoSensor 是我们用于追踪各种我们可能感兴趣的以人为中心的数据的虚拟 Carla 传感器。它可以被视为一个<strong>在 Carla 世界中运行的隐形数据采集器</strong>。与其他大多数具有物理描述并安装在 Actor 上的 Carla 传感器不同，EgoSensor 会随 EgoVehicle 自动生成和销毁，并在其整个生命周期内绑定到 EgoVehicle 实例。</p>
+<p>EgoSensor 是 <code>DReyeVRSensor</code> 的子类，而 DReyeVRSensor 又是通用 <code>CarlaSensor</code> 的子类，后者源自 Carla 的“<a href="https://openhutb.github.io/doc/tuto_D_create_sensor/">"添加传感器教程(add a sensor tutorial)"</a>”。<code>DReyeVRSensor</code> 父类位于代码库的 <code>CarlaUE4/Plugin/Source</code> 区域，因为它遵循了 Carla 的规范实现。重要的是，该类是虚类<code>virtual</code>（抽象类），这意味着它应该被另一个提供实现的类（即 <code>EgoSensor</code>）继承。</p>
+<p>由于 DReyeVR 引入了一些 Carla 本身并不依赖的组件（例如用于眼动追踪的 SRanipal 和用于方向盘硬件的 LogitechWheelPlugin），因此我们在 <code>EgoSensor</code> 中实现了它们的接口，而不是在 <code>CarlaUE4/Plugin/Source</code> 区域（该区域仅供 Carla 使用）。EgoSensor 随后实现了从 SRanipal 和 Logitech 获取数据并将其格式化为适用于当前模拟器时间步的 <code>DReyeVRData</code> 数据包所需的方法。</p>
+<p><code>DReyeVRData</code> 类是 <code>CarlaUE4/Plugin/Source/Carla/DReyeVRData.h</code> 中定义的一系列结构体，它定义了 DReyeVR 跟踪的各种数据类型的结构。例如，它包含了眼睛凝视数据、车辆输入、其他自车变量等结构体。这样的设计旨在鼓励未来的数据类型遵循类似的结构体设计，并与 DReyeVR 进行接口集成，以便将所有数据收集到 <code>AggregateData</code> 中，然后作为一个完整的数据包发送到 Python API 进行流式传输，或发送到记录器进行序列化。</p>
+<p>EgoSensor 还实现了其他一些不错的功能，例如相机屏幕截图和启用后带有注视点渲染的可变速率着色。</p>
+<h3 id="_5">继承关系图：</h3>
+<p>为了阐明这里涉及的继承结构（从老一代到年轻一代）：</p>
+<ol>
+<li><a href="https://docs.unrealengine.com/4.27/en-US/API/Runtime/Engine/GameFramework/AActor/"><code>AActor</code></a> (UE4): 用于在世界中生成任何对象的底层虚幻类</li>
+<li><a href="https://github.com/carla-simulator/carla/blob/0.9.13/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/Sensor.h"><code>ASensor</code></a> (Carla): Carla 参与者为Carla 世界中的传感器表现提供了结构模板</li>
+<li><a href="../Carla/Sensor/DReyeVRSensor.h"><code>ADReyeVRSensor</code></a> (DReyeVR): 该抽象基类 DReyeVRSensor 封装所有和 CARLA 相关的任务逻辑 <ul>
+<li>流式传输到 PythonAPI</li>
+<li>从回放器接收数据以进行重放</li>
+<li>包含 <code>DReyeVR::AggregateData</code> 实例，其中包含所有数据</li>
+</ul>
+</li>
+<li><a href="../DReyeVR/EgoSensor.h"><code>AEgoSensor</code></a> (DReyeVR): EgoSensor（派生类）包含全部 DReyeVR 自定义数据成员与业务逻辑。<ul>
+<li>眼动追踪逻辑（SRanipal）、自车状态采集等。</li>
+</ul>
+</li>
+</ol>
+<h2 id="dreyevrpawn">DReyeVRPawn</h2>
+<ul>
+<li>相关文件： <a href="../DReyeVR/DReyeVRPawn.h">DreyeVRPawn.h</a>, <a href="../DReyeVR/DReyeVRPawn.cpp">DreyeVRPawn.cpp</a></li>
+</ul>
+<p>回到我们之前关于玩家与 AI 同时输入 EgoVehicle 的讨论，DReyeVRPawn 是玩家在关卡期间实际控制的实体。与 EgoVehicle/EgoSensor 不同，DReyeVRPawn 不绑定任何特定物体，可以将其视为 <strong>一个定义玩家视口的隐形浮动摄像机</strong> 。</p>
+<p>因此，DReyeVRPawn 负责管理游戏内的 <a href="https://docs.unrealengine.com/4.27/en-US/API/Runtime/Engine/Camera/UCameraComponent/"><code>UCameraComponent</code></a> 组件以及玩家所需的视觉和输入逻辑。<a href="https://docs.unrealengine.com/4.27/en-US/SharingAndReleasing/XRDevelopment/VR/VRPlatforms/SteamVR/QuickStart/">SteamVR</a> 集成和 LogiWheel 控制方案映射也由它管理，因为这是玩家拥有的对象，因此具有最高的输入优先级。我们还添加了一些视觉效果逻辑，例如用于显示注视轨迹的可视化指示器，该指示器以准星的形式绘制在 <a href="https://docs.unrealengine.com/4.26/en-US/SharingAndReleasing/XRDevelopment/VR/DevelopVR/VRSpectatorScreen/">观众屏幕(SpectatorScreen)</a> （VR 玩家不可见）或平面屏幕 HUD 上。</p>
+<p>EgoVehicle <em>AI 和玩家</em> 的双输入逻辑源于 DReyeVRPawn 的实现方式：它只是将指令转发给 EgoVehicle，而不直接控制它，因此 Carla AI 仍然可以控制 EgoVehicle。这使得玩家和 Carla AI 控制器能够同时“控制”EgoVehicle，因为所有玩家的输入仍然会到达 EgoVehicle，并且优先级高于 AI 的输入。</p>
+<h2 id="dreyevrgamemode">DReyeVRGameMode</h2>
+<ul>
+<li>相关文件： <a href="../DReyeVR/DReyeVRGameMode.h">DReyeVRGameMode.h</a>, <a href="../DReyeVR/DReyeVRGameMode.cpp">DReyeVRGameMode.cpp</a></li>
+</ul>
+<p>UE4 中的 <a href="https://docs.unrealengine.com/4.27/en-US/InteractiveExperiences/HowTo/SettingUpAGameMode/"><code>GameMode</code></a> 用于定义跨关卡的游戏逻辑，这可以通过代码轻松完成（与 <a href="https://docs.unrealengine.com/4.27/en-US/API/Runtime/Engine/Engine/ALevelScriptActor/"><code>LevelScripts</code></a> 不同，LevelScripts 与单个关卡蓝图绑定）。</p>
+<p>游戏模式(gamemode)类很有用，因为 <strong>我们可以依靠它在任何关卡实例中始终存在</strong>，因此我们可以定义超出单个 EgoVehicle/EgoSensor 生命周期的逻辑，并在更全局的层面上进行操作。</p>
+<p>例如，我们有代码可以改变游戏内音效的音量，在特定位置生成 EgoVehicle，将控制权转移给默认的浮动观察者（从 EgoVehicle 分离），以及管理记录播放的媒体控制（播放/暂停/单步/倒带等）。</p>
+<p>DReyeVR 游戏模式最重要的功能是生成 DReyeVRPawn，这样玩家就可以控制某个角色并与游戏世界进行互动。</p>
+<h2 id="dreyevrfactory">DReyeVRFactory</h2>
+<ul>
+<li>相关： <a href="../DReyeVR/DReyeVRFactory.h">DReyeVRFactory.h</a>, <a href="../DReyeVR/DReyeVRFactory.cpp">DReyeVRFactory.cpp</a></li>
+</ul>
+<p>Carla 使用工厂（Factory）来生成所有相关的 Actor（参见 <a href="https://github.com/carla-simulator/carla/blob/master/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Actor/CarlaActorFactory.h"><code>CarlaActorFactory</code></a>、<a href="https://github.com/carla-simulator/carla/blob/master/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Actor/CarlaActorFactoryBlueprint.h"><code>CarlaActorFactoryBlueprint</code></a>、<a href="https://github.com/carla-simulator/carla/blob/master/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/SensorFactory.h"><code>SensorFactory</code></a> 等），这些 Actor 可以生成从车辆、行人到传感器和道具等各种对象。这种设计使得 Carla 能够处理向 LibCarla 注册 Actor 的所有繁琐工作，从而使 LibCarla 能够识别每个 Actor，并允许在 Python 中与它们进行交互。</p>
+<p>我们在 <code>DReyeVRFactory</code> 中采用了类似的设计，它定义了 DReyeVR 参与者的重要特征，并提供了生成这些参与者所需的逻辑。例如，我们为角色定义了唯一的标签，例如<code>"harplab.dreyevr_vehicle.model3"</code>，以避免与现有的 Carla <code>"vehicle.*"</code> 查询冲突。</p>
+<p>如果您想创建新的 DReyeVR 参与者（例如新的车辆模型）、步行者、传感器等，则需要修改此类。</p>
+<hr>
+<h1 id="ego-sensor">向自我传感器(ego-sensor)添加自定义数据</h1>
+<p>虽然我们的 DReyeVRSensor 提供了一套相当全面的数据，但您可能也有兴趣跟踪我们目前尚未启用的其他数据。</p>
+<p>首先要查看的文件是 <code>Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/</code><a href="../Carla/Sensor/DReyeVRData.h"><code>DReyeVRData.h</code></a> ，其中包含构成自我传感器内容的数据结构。在这里，您需要定义变量及其序列化方法（读/写/打印）。</p>
+<div class="highlight"><pre><span></span><code><span class="c1">/// DReyeVRData.h</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AggregateData</span><span class="w"> </span><span class="c1">// 所有 DReyeVR 传感器数据都保存在这里。</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">GetNewVariable</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">////////////////////:SETTERS://////////////////////</span>
+
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">SetNewVariable</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">NewVariableIn</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">////////////////////:SERIALIZATION://////////////////////</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Read</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ifstream</span><span class="w"> </span><span class="o">&amp;</span><span class="n">InFile</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Write</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ofstream</span><span class="w"> </span><span class="o">&amp;</span><span class="n">OutFile</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">FString</span><span class="w"> </span><span class="nf">ToString</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w"> </span><span class="c1">// 此打印方式用于显示记录器信息</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="p">...</span><span class="w"> </span><span class="c1">// existing code</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">NewVariable</span><span class="p">;</span><span class="w"> </span><span class="c1">// &lt;-- 新变量</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>然后，您需要将实现代码编写为 <code>Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/</code><a href="../Carla/Sensor/DReyeVRData.cpp"><code>DReyeVRData.cpp</code></a> 中的内联函数。</p>
+<p></p><div class="highlight"><pre><span></span><code><span class="c1">/// DReyeVRData.cpp</span>
+<span class="p">...</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">AggregateData</span><span class="o">::</span><span class="n">GetNewVariable</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">NewVariable</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="p">...</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">AggregateData</span><span class="o">::</span><span class="n">SetNewVariable</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">NewVariableIn</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="n">NewVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NewVariableIn</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">AggregateData</span><span class="o">::</span><span class="n">Read</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ifstream</span><span class="w"> </span><span class="o">&amp;</span><span class="n">InFile</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">/// CAUTION: 确保读写操作的顺序相同</span>
+<span class="w">    </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">    </span><span class="n">ReadValue</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">InFile</span><span class="p">,</span><span class="w"> </span><span class="n">NewVariable</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">AggregateData</span><span class="o">::</span><span class="n">Write</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ofstream</span><span class="w"> </span><span class="o">&amp;</span><span class="n">OutFile</span><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">/// CAUTION: 确保读写操作的顺序相同</span>
+<span class="w">    </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">   </span><span class="n">WriteValue</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">OutFile</span><span class="p">,</span><span class="w"> </span><span class="n">GetNewVariable</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="n">FString</span><span class="w"> </span><span class="n">AggregateData</span><span class="o">::</span><span class="n">ToString</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="c1">// 此打印方式用于显示记录器信息</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">FString</span><span class="w"> </span><span class="n">print</span><span class="p">;</span>
+<span class="w">    </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">    </span><span class="n">print</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">FString</span><span class="o">::</span><span class="n">Printf</span><span class="p">(</span><span class="n">TEXT</span><span class="p">(</span><span class="s">"[DReyeVR]NewVariable:%.3f,</span><span class="se">\n</span><span class="s">"</span><span class="p">),</span><span class="w"> </span><span class="n">GetNewVariable</span><span class="p">());</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">print</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="p">...</span>
+</code></pre></div>
+注意：
+- 将相关的变量集合放在结构体中便于更好地组织。为此，我们将 DReyeVRData 设计为包含多个 <code>DReyeVR::DataSerializer</code> 对象，每个对象都实现了各自的序列化方法。我们的 <code>AggregateData</code> 实例包含了所有结构体以及一个用于访问成员变量的轻量级 API。 
+- 以上示例展示了如何直接修改/添加新变量到 <code>DReyeVR::AggregateData</code> 对象。但更好的做法是修改现有的 <code>DReyeVR::DReyeVRSerializer</code> 对象，或者创建一个新的对象（继承自虚类），并自行定义所有抽象方法。这样可以实现更细粒度的子类/结构体抽象，就像我们大多数变量那样。
+<p>完成这一步后，你可以调用 EgoSensor 的 GetData() 获取 EgoSensor 所持有的 DReyeVR::AggregateData 实例，读写新增变量，如下所示：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 例如，在其他文件中，例如 EgoVehicle.cpp：</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">NewVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EgoSensor</span><span class="o">-&gt;</span><span class="n">GetData</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">GetNewVariable</span><span class="p">();</span>
+<span class="p">...</span><span class="w"> </span><span class="c1">// 你的代码</span>
+<span class="n">EgoSensor</span><span class="o">-&gt;</span><span class="n">GetData</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">SetNewVariable</span><span class="p">(</span><span class="n">NewVariable</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">5.f</span><span class="p">);</span><span class="w"> </span><span class="c1">// 更新新变量</span>
+</code></pre></div>
+<h2 id="pythonapi">[可选] 向 PythonAPI 客户端传输数据：</h2>
+<p>要从 PythonAPI 客户端查看新数据，您需要将代码复制到 LibCarla 序列化器中。这需要查看  <code>LibCarla/Sensor/s11n/</code><a href="../LibCarla/Sensor/s11n/DReyeVRSerializer.h"><code>DReyeVRSerializer.h</code></a> 文件，并遵循与其他变量相同的模板：</p>
+<p></p><div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">DReyeVRSerializer</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Data</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">NewVariable</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">MSGPACK_DEFINE_ARRAY</span><span class="p">(</span>
+<span class="w">        </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">        </span><span class="n">NewVariable</span><span class="p">,</span><span class="w"> </span><span class="c1">// &lt;-- 新变量</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">};</span>
+<span class="c1">///注意：您还需要与这个更新后的结构体进行交互：</span>
+</code></pre></div>
+然后，要真正与 DReyeVR 传感器进行交互，您需要修改对 LibCarla 流的调用，以包含您的 <code>NewVariable</code>。
+<div class="highlight"><pre><span></span><code><span class="c1">// in Carla/Sensor/DReyeVRSensor.cpp</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">ADReyeVRSensor::PostPhysTick</span><span class="p">(</span><span class="n">UWorld</span><span class="w"> </span><span class="o">*</span><span class="n">W</span><span class="p">,</span><span class="w"> </span><span class="n">ELevelTick</span><span class="w"> </span><span class="n">TickType</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">DeltaSeconds</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">    </span><span class="n">Stream</span><span class="p">.</span><span class="n">Send</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span>
+<span class="w">                </span><span class="n">carla</span><span class="o">::</span><span class="n">sensor</span><span class="o">::</span><span class="n">s11n</span><span class="o">::</span><span class="n">DReyeVRSerializer</span><span class="o">::</span><span class="n">Data</span><span class="p">{</span>
+<span class="w">                    </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">                    </span><span class="n">Data</span><span class="o">-&gt;</span><span class="n">GetNewVariable</span><span class="p">(),</span><span class="w"> </span><span class="c1">// &lt;-- 新变量</span>
+<span class="w">                </span><span class="p">});</span>
+<span class="p">}</span><span class="w"> </span>
+</code></pre></div>
+最后，要实际从 PythonAPI 调用中获取数据，您需要按如下方式修改 DReyeVR 传感器对象的可用属性列表：
+<div class="highlight"><pre><span></span><code><span class="c1">// in LibCarla/source/carla/sensor/data/DReyeVREvent.h</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DReyeVREvent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">SensorData</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">GetNewVariable</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="c1">// &lt;-- 新代码</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">InternalData</span><span class="p">.</span><span class="n">NewVariable</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">carla</span><span class="o">::</span><span class="n">sensor</span><span class="o">::</span><span class="n">s11n</span><span class="o">::</span><span class="n">DReyeVRSerializer</span><span class="o">::</span><span class="n">Data</span><span class="w"> </span><span class="n">InternalData</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+最后，在这里您将定义要调用哪个函数（变量获取器）来从 PythonAPI 客户端获取数据。
+<div class="highlight"><pre><span></span><code><span class="c1">// in PythonAPI/carla/source/libcarla/SensorData.cpp</span>
+<span class="n">class_</span><span class="o">&lt;</span><span class="n">csd</span><span class="o">::</span><span class="n">DReyeVREvent</span><span class="p">,</span><span class="w"> </span><span class="n">bases</span><span class="o">&lt;</span><span class="n">cs</span><span class="o">::</span><span class="n">SensorData</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">boost</span><span class="o">::</span><span class="n">noncopyable</span><span class="p">,</span><span class="w"> </span><span class="n">boost</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">csd</span><span class="o">::</span><span class="n">DReyeVREvent</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="s">"DReyeVREvent"</span><span class="p">,</span><span class="w"> </span><span class="n">no_init</span><span class="p">)</span>
+<span class="w">    </span><span class="p">...</span><span class="w"> </span><span class="c1">// 现有代码</span>
+<span class="w">    </span><span class="p">.</span><span class="n">add_property</span><span class="p">(</span><span class="s">"new_variable"</span><span class="p">,</span><span class="w"> </span><span class="n">CALL_RETURNING_COPY</span><span class="p">(</span><span class="n">csd</span><span class="o">::</span><span class="n">DReyeVREvent</span><span class="p">,</span><span class="w"> </span><span class="n">GetNewVariable</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">def</span><span class="p">(</span><span class="n">self_ns</span><span class="o">::</span><span class="n">str</span><span class="p">(</span><span class="n">self_ns</span><span class="o">::</span><span class="n">self</span><span class="p">))</span>
+<span class="p">;</span>
+</code></pre></div>
+修改 <code>PythonAPI</code> 或 <code>LibCarla</code> 中的文件后，需要重新构建 PythonAPI 才能使更改生效：
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>activate<span class="w"> </span>carla<span class="w">   </span><span class="c1"># 环境名按实际环境调整</span>
+<span class="o">(</span>carla<span class="o">)</span><span class="w"> </span>make<span class="w"> </span>PythonAPI
+<span class="c1"># 请务必修复可能出现的任何构建错误！</span>
+</code></pre></div>
+<h1 id="todo">TODO: 添加更多开发笔记</h1>
+<h1 id="_6">技巧与诀窍</h1>
+<h2 id="1">1. 启用交付模式下的日志记录</h2>
+<p>在发布模式下查看 CarlaUE4.log 文件非常有用，但这可能是出于性能方面的考虑，Carla（或 Unreal）默认不会这样做？</p>
+<p>如果你想启用这些功能，那么你需要在 <code>Carla/Unreal/CarlaUE4/Source/CarlaUE4.Target.cs</code> 文件中添加 <code>bUseLoggingInShipping</code> 标志。</p>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CarlaUE4Target</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TargetRules</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">CarlaUE4Target</span><span class="p">(</span><span class="n">TargetInfo</span><span class="w"> </span><span class="n">Target</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">Target</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TargetType</span><span class="p">.</span><span class="n">Game</span><span class="p">;</span>
+<span class="w">        </span><span class="n">ExtraModuleNames</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"CarlaUE4"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">bUseLoggingInShipping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span><span class="c1">//  &lt;--- added here</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>然后您应该可以在 <code>C:\Users\%YOUR_USER_NAME%\AppData\Local\CarlaUE4\Saved\Logs\CarlaUE4.log</code> 找到 CarlaUE4.log 文件（已添加时间戳以避免覆盖）（Windows 系统）。此方法也适用于 Mac/Linux 系统。更多信息请参见 <a href="https://forums.unrealengine.com/t/how-to-debug-shipping-build-exclusive-crash/411138">此处</a> 。</p>
+<hr>
+<h2 id="2-log">2. 如何执行 <code>LOG</code></h2>
+<p>日志记录对于跟踪代码逻辑和调试非常有用（尤其是在调试 UE4 代码时，调试起来可能比较棘手）。在 Unreal C++ 中，您始终可以使用 <code>UE_LOG(LogTemp, Log, TEXT("some text and %d here"), 55);</code>，但我们针对 DReyeVR 的日志记录进行了简化。您可以在编辑 <code>CarlaUE4/DReyeVR/*.[cpp|h]</code> 文件时使用我们的 <code>LOG</code> 宏（定义在 <a href="../CarlaUE4/CarlaUE4.h"><code>CarlaUE4.h</code></a> 中）。</p>
+<p>主要优势包括：
+- 减少程序员（也就是你！）需要编写的样板代码！
+- 所有日志都以 <code>DReyeVRLog</code> 为前缀，因此可以轻松地在 <code>CarlaUE4.log</code> 文件中进行筛选。
+- 我们还添加了清晰的编译时前缀，例如<code>"[{INVOKED_FILE}::{INVOKED_FUNCTION}:{LINE_NUMBER}] {message}"</code>，以便您可以快速找到此日志的调用位置并将其与其他日志区分开来。 
+    - 使用我们宏生成的典型 DReyeVR 日志如下所示：
+        </p><div class="highlight"><pre><span></span><code>LogDReyeVR: [DReyeVRUtils.h::ReadConfigValue:141] "your message here"
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">...</span><span class="w"> </span><span class="c1">// 在 CarlaUE4/DReyeVR 文件中</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">example</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LOG</span><span class="p">(</span><span class="s">"some text and %d (this text is grey)"</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">);</span>
+<span class="w">    </span><span class="n">FString</span><span class="w"> </span><span class="n">warning_str</span><span class="p">(</span><span class="s">"warning"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LOG_WARN</span><span class="p">(</span><span class="s">"some %s here (this text is yellow!)"</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">warning_str</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LOG_ERROR</span><span class="p">(</span><span class="s">"this text is red!"</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="p">...</span>
+</code></pre></div>
+<p>如果您使用的是 <code>CarlaUE4/Plugins/Source/Carla</code> 代码库，则可以使用类似的宏，但要加上 <code>DReyeVR_</code> 前缀：<code>DReyeVR_</code>: <code>DReyeVR_LOG("blah blah")</code>、<code>DReyeVR_LOG_WARN("blah blah warning")</code> 等。</p>
+<hr>
+<h2 id="3-carladreyevr">3. 管理多个 Carla/DReyeVR 版本</h2>
+<ul>
+<li>使用独立的 <code>python</code> 环境（例如 <code>conda</code>）对于在同一台机器上运行不同版本的 Carla Python 包（例如 <code>LibCarla</code>）非常有用。为此，您可以按照<a href="../Usage.md"><code>Usage.md</code></a>（或对应安装指南）中的说明，为每个 Carla 版本创建一个单独的 conda 环境。请记住，需要针对每个 shell 激活新的 <code>conda</code> 环境！</li>
+<li>如果您计划安装多个 CARLA 版本，则需要使用相应的 <code>Content</code> 更新它们。与其每次都调用<code>Update</code>脚本来更新，不如保存 <code>Content.tar.gz</code> 文件，并在每次创建新仓库时将其复制到新的 <code>Unreal/CarlaUE4/Content/Carla</code> 目录中。</li>
+</ul>
+<hr>
+<h2 id="4-todo">4. TODO 添加更多技巧和诀窍</h2></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
